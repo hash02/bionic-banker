@@ -136,28 +136,76 @@ const controlLanes = [
         </a>
       ))}
     </div>
+    <div id="archive-pagination" style="display:flex; justify-content:center; align-items:center; gap:12px; margin-top:2rem; flex-wrap:wrap;">
+      <button type="button" id="pg-prev" class="filter-btn">← Prev</button>
+      <span id="pg-status" style="color:var(--text-muted, #9a9aaa); font-size:0.9rem;">Page 1</span>
+      <button type="button" id="pg-next" class="filter-btn">Next →</button>
+    </div>
   </div>
 
   <script is:inline>
     var activeFilter = 'all';
+    var currentPage = 1;
+    var pageSize = 12;
+    var pagefindApi = null;
+    var pagefindUrls = null;
     var searchInput = document.getElementById('blog-search');
-    function applyArchiveFilters() {
+    var prevBtn = document.getElementById('pg-prev');
+    var nextBtn = document.getElementById('pg-next');
+    var statusEl = document.getElementById('pg-status');
+
+    function renderArchive() {
       var query = (searchInput && searchInput.value || '').trim().toLowerCase();
-      document.querySelectorAll('.article-card').forEach(function(card) {
+      var cards = Array.from(document.querySelectorAll('.article-card'));
+      var matched = cards.filter(function(card) {
         var matchesFilter = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
-        var matchesSearch = !query || (card.getAttribute('data-search') || '').includes(query);
-        card.style.display = matchesFilter && matchesSearch ? '' : 'none';
+        var href = card.getAttribute('href') || '';
+        var matchesSearch = !query || (pagefindUrls ? pagefindUrls.has(href) : (card.getAttribute('data-search') || '').includes(query));
+        return matchesFilter && matchesSearch;
       });
+      var totalPages = Math.max(1, Math.ceil(matched.length / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      var start = (currentPage - 1) * pageSize;
+      var end = start + pageSize;
+      var visibleSet = new Set(matched.slice(start, end));
+      cards.forEach(function(card) {
+        card.style.display = visibleSet.has(card) ? '' : 'none';
+      });
+      if (statusEl) statusEl.textContent = 'Page ' + currentPage + ' of ' + totalPages + ' (' + matched.length + ' posts)';
+      if (prevBtn) prevBtn.disabled = currentPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
     }
-    document.querySelectorAll('.filter-btn').forEach(function(btn) {
+
+    async function applyArchiveFilters() {
+      currentPage = 1;
+      var query = (searchInput && searchInput.value || '').trim();
+      if (query.length >= 2) {
+        try {
+          if (!pagefindApi) pagefindApi = await import('/pagefind/pagefind.js');
+          var res = await pagefindApi.search(query);
+          var items = await Promise.all(res.results.slice(0, 40).map(function(r) { return r.data(); }));
+          pagefindUrls = new Set(items.map(function(d) { return new URL(d.url, window.location.origin).pathname; }));
+        } catch (e) {
+          pagefindUrls = null;
+        }
+      } else {
+        pagefindUrls = null;
+      }
+      renderArchive();
+    }
+
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(function(btn) {
       btn.addEventListener('click', function() {
-        document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+        document.querySelectorAll('.filter-btn[data-filter]').forEach(function(b) { b.classList.remove('active'); });
         btn.classList.add('active');
         activeFilter = btn.getAttribute('data-filter');
         applyArchiveFilters();
       });
     });
     if (searchInput) searchInput.addEventListener('input', applyArchiveFilters);
+    if (prevBtn) prevBtn.addEventListener('click', function() { if (currentPage > 1) { currentPage--; renderArchive(); } });
+    if (nextBtn) nextBtn.addEventListener('click', function() { currentPage++; renderArchive(); });
+    renderArchive();
   </script>
   <style>
 
