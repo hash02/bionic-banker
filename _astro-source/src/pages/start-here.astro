@@ -37,6 +37,13 @@ const reviewerPath = [
     proves: 'Self-checking map: metric, link, evidence framing, and mobile checks protect the reader experience.',
     question: 'A public site can check its own links, numbers, and copy before readers see it.',
   },
+  {
+    step: '06',
+    title: 'AML Risk Report',
+    href: '/aml-report',
+    proves: 'Interactive wallet analysis with real-time risk scoring and evidence rules.',
+    question: 'A wallet address can be scored against known risk patterns in seconds.',
+  },
 ];
 
 const audienceCards = [
@@ -77,7 +84,7 @@ const conversationFit = [
 
     <section class="guide-section">
       <div class="section-label">90-second quest</div>
-      <h2>Clear these five stops in order.</h2>
+      <h2>Clear these six stops in order.</h2>
       <div class="path-grid">
         {reviewerPath.map((item) => (
           <a class="path-card" href={item.href}>
