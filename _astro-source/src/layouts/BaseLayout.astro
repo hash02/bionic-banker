@@ -109,7 +109,8 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
     <a href="/" class="nav-logo">Bionic <span>Banker</span></a>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="/articles">Blog</a></li>
+        <li><a href="/articles">Articles</a></li>
+        <li><a href="/blog" class="nav-subitem">Blog</a></li>
         <li><a href="/ai-models">AI Models</a></li>
         <li><a href="/ai-intelligence/">AI Intelligence</a></li>
         <li><a href="/projects/">Projects</a></li>
@@ -152,7 +153,7 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
       <div class="footer-links">
         <div class="footer-col">
           <h4>Explore</h4>
-          <a href="/articles">Blog</a>
+          <a href="/articles">Articles</a>
           <a href="/ai-models">AI Models</a>
           <a href="/ai-intelligence/">AI Intelligence</a>
           <a href="/projects/">Projects</a>
@@ -186,7 +187,8 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
     panel.id = 'bb-panel';
     panel.innerHTML =
       '<button id="bb-panel-close" aria-label="Close menu">&times;</button>' +
-      '<a href="/articles" class="bb-panel-primary">Blog</a>' +
+      '<a href="/articles" class="bb-panel-primary">Articles</a>' +
+      '<a href="/blog" class="bb-panel-primary">Blog</a>' +
       '<a href="/ai-models" class="bb-panel-primary">AI Models</a>' +
       '<a href="/ai-intelligence/" class="bb-panel-primary">AI Intelligence</a>' +
       '<a href="/projects/" class="bb-panel-primary">Projects</a>' +

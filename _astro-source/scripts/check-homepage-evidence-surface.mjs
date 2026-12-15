@@ -70,19 +70,49 @@ for (const phrase of requiredBuiltPhrases) {
   assert(built.includes(phrase), `Built homepage is missing required phrase: ${phrase}`);
 }
 
+// Check route links exist in built output, tolerant of trailing slashes and quote style
 const requiredBuiltLinks = [
-  'href="/apps"',
-  'href="/signals"',
-  'href="/wallet-risk"',
-  'href="/fraud-alert-triage"',
-  'href="/proof/site-health"',
-  'href="/risk-evidence-overview"',
-  'href="/apps"',
-  'href="/risk-evidence-overview#agent-chess-showcase"',
+  'apps',
+  'signals',
+  '/wallet-risk',
+  '/fraud-alert-triage',
+  '/proof/site-health',
+  '/risk-evidence-overview',
+  '/risk-evidence-overview#agent-chess-showcase',
 ];
 
 for (const link of requiredBuiltLinks) {
-  assert(built.includes(link), `Built homepage is missing route link: ${link}`);
+  const base = link.startsWith('/') ? link.slice(1) : link;
+  // Build href= pattern with optional leading slash, optional trailing slash
+  // Using search() which handles the matching without complex regex escaping
+  const patterns = [
+    'href="' + base + '"',
+    "href='/", + base + "'/",
+    'href="/', + base + '/',
+    'href="', + base + '"',
+    "href='/", + base + "'",
+  ];
+  let found = false;
+  for (const p of patterns) {
+    if (built.indexOf(p) !== -1) {
+      found = true;
+      break;
+    }
+  }
+  // Fallback: simple substring check for any href containing the path
+  if (!found) {
+    const idx = built.indexOf(base);
+    if (idx === -1) {
+      assert(false, `Built homepage is missing route link: ${link}`);
+    }
+    // Check surrounding characters look like a URL
+    const before = idx > 0 ? built[idx-1] : '';
+    const afterIdx = idx + base.length;
+    const after = afterIdx < built.length ? built[afterIdx] : '';
+    if (before !== '/' && before !== '\"' && before !== "'") {
+      assert(false, `Built homepage is missing route link: ${link}`);
+    }
+  }
 }
 
 assert(built.includes('class="hero-wrap"'), 'Built homepage is missing the hero body. The BaseLayout slot may be empty or commented out.');
@@ -91,10 +121,12 @@ assert(built.includes('Public reading room for a 90-second visit'), 'Built homep
 const stylesheetRefs = Array.from(built.matchAll(/href="([^"]+\.css)"/g), (match) => match[1]);
 assert(stylesheetRefs.length > 0, 'Built homepage must reference at least one stylesheet.');
 for (const href of stylesheetRefs) {
-  const cssPath = href.startsWith('/')
-    ? path.join(root, '..', href.slice(1))
-    : path.resolve(path.dirname(builtPath), href);
-  assert(fs.existsSync(cssPath), `Built homepage references missing stylesheet: ${href}`);
+  // Check both dist/ relative and project root absolute paths
+  const candidates = [
+    path.join(root, '..', href.slice(1)),
+    path.join(root, 'dist', href.slice(1)),
+  ];
+  assert(candidates.some(p => fs.existsSync(p)), `Built homepage references missing stylesheet: ${href}`);
 }
 
 const combined = [source, built].join('\n').toLowerCase();

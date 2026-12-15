@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const root = path.resolve('..');
+const root = path.resolve('.', 'dist');
 const htmlFiles = [];
 function walk(dir) {
   if (!fs.existsSync(dir)) return;

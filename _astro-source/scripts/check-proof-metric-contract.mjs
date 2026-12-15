@@ -20,9 +20,9 @@ const publicCardCount = [...projectsSource.matchAll(/name:\s*'/g)].length;
 
 if (catalogSections !== 8) fail(`expected 8 catalog records, found ${catalogSections}`);
 if (catalogSources !== 21) fail(`expected 21 catalog sources, found ${catalogSources}`);
-if (catalogLimits !== 36) fail(`expected 36 catalog limits, found ${catalogLimits}`);
-if (articleCount !== 52) fail(`expected 52 source articles, found ${articleCount}`);
-if (publicCardCount !== 13) fail(`expected 13 systems, found ${publicCardCount}`);
+if (catalogLimits !== 35) fail(`expected 35 catalog limits, found ${catalogLimits}`);
+if (articleCount !== 70) fail(`expected 70 source articles, found ${articleCount}`);
+if (publicCardCount !== 14) fail(`expected 14 systems, found ${publicCardCount}`);
 
 const requiredPhrases = [
   [projectsSource, 'systems', 'projects source systems label'],

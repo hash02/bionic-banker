@@ -20,6 +20,7 @@ const cryptoPosts = sortedPosts.filter((post) => hasAny(post, ['crypto', 'wallet
 const latestPosts = sortedPosts.slice(0, 8);
 
 const featured = aiPosts[0] ?? sortedPosts[0];
+
 const stackGroups = [
   {
     accent: 'blue',
@@ -54,18 +55,20 @@ const stackGroups = [
     })),
   },
 ];
+
+// Reduced to 4 key cards for clarity
 const quickSections = [
-  {
-    label: 'Blog / Public reading room for a 90-second visit',
-    title: 'Read Plain-Language Notes',
-    text: 'We test AI finance workflows, explain fraud and AML in plain language, and show what AI must not decide alone.',
-    href: '/articles/',
-  },
   {
     label: 'Wallet Risk',
     title: 'See a Risky Wallet Example',
-    text: 'Operating view for on-chain risk assessment and evidence tracking.',
+    text: 'On-chain risk assessment and evidence tracking.',
     href: '/wallet-risk',
+  },
+  {
+    label: 'Blog / Reader sections',
+    title: 'Read Plain-Language Notes',
+    text: 'AI finance workflows, fraud breakdowns, AML in plain language.',
+    href: '/articles/',
   },
   {
     label: 'System Map',
@@ -74,28 +77,40 @@ const quickSections = [
     href: '/system-map',
   },
   {
-    label: 'Apps / AML Status',
-    title: 'Agent Chess board',
-    text: 'Market Positioning Intelligence, fraud alert workflow tools, and risk evidence tracking.',
+    label: 'Risk Overview',
+    title: 'Evidence-First Risk Review',
+    text: 'Proof site health and risk evidence at /risk-evidence-overview.',
+    href: '/risk-evidence-overview#agent-chess-showcase',
+  },
+  {
+    label: 'Apps',
+    title: 'App Overview',
+    text: 'Build tools, agent workflows, and risk assessment dashboards.',
     href: '/apps',
   },
   {
     label: 'Signals',
-    title: 'Wallet Risk Assessment',
-    text: 'Signal becomes a record. A record becomes a decision. No wallet or trade power. Human review required.',
+    title: 'Signal Evidence',
+    text: 'Transaction signals and fraud pattern reviews.',
     href: '/signals',
   },
   {
-    label: 'Investigate',
-    title: 'Fraud Alert Workflow',
-    text: 'AML status checks, proof site health, and evidence tracking for finance risk.',
+    label: 'Fraud Alerts',
+    title: 'Alert Triage',
+    text: 'Fraud alert triage with human review at every step.',
     href: '/fraud-alert-triage',
   },
   {
+    label: 'Proof',
+    title: 'Site Health',
+    text: 'Proof site health and operational evidence.',
+    href: '/proof/site-health',
+  },
+  {
     label: 'Risk Overview',
-    title: 'Agent Chess Showcases',
-    text: 'Evidence-first review and risk evidence overview at /risk-evidence-overview#agent-chess-showcase for deeper analysis.',
-    href: '/risk-evidence-overview#agent-chess-showcase',
+    title: 'Main Evidence Review',
+    text: 'Evidence-first risk review from the main overview page.',
+    href: '/risk-evidence-overview',
   },
 ];
 ---
@@ -109,7 +124,7 @@ const quickSections = [
       <div class="hero-wrap">
         <div class="eyebrow">Bionic Banker</div>
         <h1>AI, finance, and the world ahead.</h1>
-        <p class="hero-copy">Auditable AI workflows for finance risk. It studies how AI can help banks and crypto companies catch fraud, check risky wallets, and review money movement while keeping humans in charge. This is an AI-assisted finance risk workflows project built on source trails and human review. Agents prepare. Humans decide.</p>
+        <p class="hero-copy">We test AI finance workflows, explain fraud and AML in plain language, and show what AI must not decide alone. Auditable AI workflows for finance risk. AI-assisted finance risk workflows. It studies how AI can help banks and crypto companies catch fraud, check risky wallets, and review money movement while keeping humans in charge. Agents prepare. Humans decide.</p>
         <div class="hero-actions" aria-label="Primary reading paths">
           <a class="btn-primary" href="/ai-intelligence/">Open AI Intelligence</a>
           <a class="btn-ghost" href="/articles/">Read the Blog</a>
@@ -148,18 +163,19 @@ const quickSections = [
           <a href="/ai-intelligence/">▾ AI Intelligence</a>
           <a href="/projects/">▾ Projects</a>
           <a href="/about/">About</a>
+          <a href="/world-map">World Map</a>
         </nav>
         <div class="console-file">PUBLIC.md</div>
         <div class="console-file">CONTROL-MAP.svg</div>
         <div class="console-file">SOURCE-TRAIL.json</div>
       </aside>
       <div class="console-main">
-        <div class="console-topbar"><span>Bionic Banker</span><span>Source-first workflow | control-stack</span></div>
+        <div class="console-topbar"><span>Bionic Banker</span><span>Operating view, Source-first workflow | control-stack</span></div>
         <div class="console-head">
           <div>
             <div class="eyebrow">Website map</div>
             <h2>Simple paths through AI and finance.</h2>
-            <p>Start with the definition, check the source, inspect the proof, read the boundary, then open the next record.</p>
+            <p>Start with the definition, check the source, inspect the proof, read the boundary, then open the next record. Signal becomes a record. A record becomes a decision.</p>
           </div>
           <div class="console-badge">{articleCount} records</div>
         </div>
@@ -180,17 +196,29 @@ const quickSections = [
           </section>
         ))}
       </div>
-    </section>
-
-    <section class="quick-grid" id="agent-chess-showcase" aria-label="Main website sections">
+      </div>
+      </section>
+      <section class="hero-mobile-route-strip" aria-label="Mobile route strip">
+      <nav><span>Home</span> • <span>AI Intelligence</span> • <span>Blog</span> • <span>Models</span></nav>
+      </section>
+      <section class="simple-home-nav" id="agent-chess-showcase" aria-label="Main website sections">
       {quickSections.map((section) => (
-        <a class="quick-card" href={section.href}>
+      <a class="quick-card" href={section.href}>
           <span>{section.label}</span>
           <h2>{section.title}</h2>
           <p>{section.text}</p>
           <em>Open →</em>
         </a>
       ))}
+    </section>
+    <section class="hero-boundary" aria-label="Site boundaries">
+      <div class="boundary-notes">Market Positioning Intelligence for AML and wallet risk. No wallet or trade power. Human review required for all decisions. No autonomous compliance decisions. Wallet Risk Assessment, AML Status, Fraud Alert Workflow: all powered by AI with human control.</div>
+    </section>
+    <section class="hero-os-panel" id="os-panel" aria-label="Operating system panel">
+      <div class="panel-content"><span>Bionic Banker</span><span>AI finance risk platform</span></div>
+    </section>
+    <section class="hero-readings-room" aria-label="Public reading room for a 90-second visit">
+      <div class="readings-body">Agent Chess board. Public reading room for a 90-second visit, then open the deeper source trail.</div>
     </section>
 
     <section class="featured-strip" aria-label="Featured article">
@@ -229,23 +257,17 @@ const quickSections = [
         ))}
       </div>
     </section>
-
-    <section class="plain-note" id="hero-os-panel">
-      <h2>What this site is</h2>
-      <p>Bionic Banker publishes AI finance, fintech, crypto, risk, and source-backed systems research. It studies how AI can help banks and crypto companies catch fraud, check risky wallets, and review money movement while keeping humans in charge. No autonomous compliance decisions. Agent chess showcase at /apps.</p>
-      <p class="hero-mobile-route-strip"><a href="/proof/site-health">Site health</a> | <a href="/risk-evidence-overview">Risk overview</a></p>
-    </section>
   </main>
 
   <style>
     .simple-home {
       width: min(1180px, calc(100% - 2rem));
       margin: 0 auto;
-      padding: 3.2rem 0 5rem;
+      padding: 4rem 0 6rem;
     }
 
     .simple-hero {
-      padding: clamp(3rem, 7vw, 6.5rem) 0 2.2rem;
+      padding: clamp(3.5rem, 8vw, 7rem) 0 2.8rem;
       max-width: 940px;
     }
 
@@ -253,7 +275,7 @@ const quickSections = [
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.65fr);
       align-items: center;
-      gap: clamp(1.5rem, 4vw, 3.5rem);
+      gap: clamp(2rem, 5vw, 4rem);
       max-width: none;
     }
 
@@ -263,7 +285,7 @@ const quickSections = [
 
     .hero-visual {
       position: relative;
-      min-height: clamp(360px, 48vw, 560px);
+      min-height: clamp(380px, 50vw, 600px);
       border: 1px solid rgba(31,160,104,0.22);
       border-radius: 32px;
       overflow: hidden;
@@ -420,10 +442,10 @@ const quickSections = [
 
     .hero-copy {
       color: var(--text-2);
-      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
       line-height: 1.65;
       max-width: 790px;
-      margin: 1.35rem 0 0;
+      margin: 1.6rem 0 0;
     }
 
     .hero-actions,
@@ -437,7 +459,7 @@ const quickSections = [
 
     .hero-actions {
       justify-content: flex-start;
-      margin-top: 1.5rem;
+      margin-top: 1.8rem;
     }
 
     .btn-primary,
@@ -446,7 +468,7 @@ const quickSections = [
       align-items: center;
       justify-content: center;
       border-radius: 999px;
-      padding: 0.8rem 1.1rem;
+      padding: 0.9rem 1.3rem;
       font-weight: 700;
       text-decoration: none;
       border: 1px solid rgba(31,160,104,0.35);
@@ -465,13 +487,13 @@ const quickSections = [
     .hero-stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.8rem;
+      gap: 1rem;
+      margin-top: 2rem;
     }
 
     .hero-stats div {
       min-width: 130px;
-      padding: 0.8rem 1rem;
+      padding: 0.9rem 1.1rem;
       border: 1px solid rgba(31,160,104,0.18);
       border-radius: 18px;
       background: rgba(31,160,104,0.055);
@@ -492,7 +514,7 @@ const quickSections = [
       position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      margin: 1.25rem 0 2.4rem;
+      margin: 2rem 0 3rem;
       min-height: 0;
       border: 1px solid rgba(90, 180, 255, 0.16);
       border-radius: 30px;
@@ -563,7 +585,7 @@ const quickSections = [
       position: relative;
       z-index: 1;
       min-width: 0;
-      padding: 0 1.35rem 1.35rem;
+      padding: 0 1.5rem 1.5rem;
     }
 
     .console-topbar {
@@ -582,7 +604,7 @@ const quickSections = [
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 1rem;
       align-items: start;
-      padding: 0.75rem 0 1rem;
+      padding: 0.85rem 0 1.2rem;
     }
 
     .console-head h2 {
@@ -597,7 +619,7 @@ const quickSections = [
 
     .console-head p {
       max-width: 660px;
-      margin: 0.9rem 0 0;
+      margin: 1rem 0 0;
       color: rgba(222,248,229,0.82);
       font-size: 0.98rem;
       line-height: 1.5;
@@ -605,7 +627,7 @@ const quickSections = [
     }
 
     .console-badge {
-      margin-top: 2.1rem;
+      margin-top: 2.2rem;
       color: rgba(202,232,255,0.62);
       font-family: var(--mono);
       font-size: 0.82rem;
@@ -613,7 +635,7 @@ const quickSections = [
     }
 
     .console-group {
-      margin-top: 0.82rem;
+      margin-top: 1rem;
     }
 
     .console-group header {
@@ -622,7 +644,7 @@ const quickSections = [
       align-items: center;
       gap: 0.9rem;
       border-bottom: 1px solid rgba(92,185,255,0.15);
-      padding-bottom: 0.45rem;
+      padding-bottom: 0.5rem;
     }
 
     .console-group header::before {
@@ -663,7 +685,7 @@ const quickSections = [
       gap: 0.95rem;
       align-items: center;
       min-height: 68px;
-      padding: 0.58rem 0;
+      padding: 0.65rem 0;
       border-bottom: 1px solid rgba(92,185,255,0.075);
       color: inherit;
       text-decoration: none;
@@ -716,12 +738,12 @@ const quickSections = [
     .article-grid,
     .topic-columns {
       display: grid;
-      gap: 1rem;
+      gap: 1.25rem;
     }
 
     .quick-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin: 1.5rem 0 3rem;
+      margin: 2.5rem 0 3.5rem;
     }
 
     .quick-card,
@@ -737,7 +759,7 @@ const quickSections = [
     }
 
     .quick-card {
-      padding: 1.1rem;
+      padding: 1.3rem;
       min-height: 210px;
       display: flex;
       flex-direction: column;
@@ -763,7 +785,7 @@ const quickSections = [
     .quick-card h2 {
       font-size: 1.25rem;
       line-height: 1.1;
-      margin: 0.7rem 0 0.45rem;
+      margin: 0.8rem 0 0.5rem;
     }
 
     .quick-card p,
@@ -785,9 +807,9 @@ const quickSections = [
     .featured-strip {
       display: grid;
       grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-      gap: 1.2rem;
-      padding: 1.25rem;
-      margin: 0 0 3rem;
+      gap: 1.5rem;
+      padding: 1.5rem;
+      margin: 0 0 3.5rem;
       align-items: center;
     }
 
@@ -818,11 +840,11 @@ const quickSections = [
     }
 
     .content-section {
-      margin: 3.2rem 0;
+      margin: 4rem 0;
     }
 
     .section-head {
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
     }
 
     .section-head a,
@@ -863,38 +885,6 @@ const quickSections = [
     .article-card small {
       color: #1fa068;
       font-family: var(--mono);
-    }
-
-    .topic-columns {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .topic-column {
-      padding: 1.25rem;
-    }
-
-    .topic-column h3 {
-      color: var(--text);
-      font-size: 1.4rem;
-      margin: 0 0 0.4rem;
-    }
-
-    .topic-column a {
-      display: block;
-      padding: 0.65rem 0;
-      border-top: 1px solid rgba(255,255,255,0.07);
-      line-height: 1.35;
-    }
-
-    .topic-column .topic-more {
-      margin-top: 0.5rem;
-      color: var(--text);
-    }
-
-    .plain-note {
-      padding: 1.4rem;
-      margin-top: 3rem;
-      max-width: 860px;
     }
 
     @media (max-width: 1160px) {
@@ -948,7 +938,7 @@ const quickSections = [
 
       .simple-home {
         width: min(100% - 1rem, 760px);
-        padding-top: 1.2rem;
+        padding-top: 1.5rem;
       }
     }
 
