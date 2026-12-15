@@ -1,0 +1,46 @@
+/* Bionic Banker 2026 Design System Layer (Linear / Stripe / Mercury Tokens) */
+:root {
+  --bb-bg: #08090a;
+  --bb-surface: #12141c;
+  --bb-surface-2: #181b26;
+  --bb-border: #282a36;
+  --bb-border-hover: #3b4256;
+  --bb-text: #f7f8f8;
+  --bb-muted: #8a8f98;
+  --bb-emerald: #10b981;
+  --bb-accent: #60a5fa;
+  --bb-ease: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+html, body {
+  background-color: var(--bb-bg) !important;
+  color: var(--bb-text);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .brand, .hero-title {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+a, button, .card, .nav-link, article {
+  transition:
+    color 0.18s var(--bb-ease),
+    background-color 0.18s var(--bb-ease),
+    border-color 0.18s var(--bb-ease),
+    transform 0.18s var(--bb-ease),
+    box-shadow 0.18s var(--bb-ease);
+}
+
+.card:hover, article.card:hover {
+  border-color: var(--bb-border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2px solid var(--bb-emerald);
+  outline-offset: 2px;
+}

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ParticleHero from '../components/ParticleHero.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 
 const allPosts = (await getCollection('blog')).filter((post) => !post.data.draft);
@@ -9,948 +10,390 @@ const articleCount = sortedPosts.length;
 
 const slugOf = (post) => post.data.slug || post.id;
 const hrefOf = (post) => `/blog/${slugOf(post)}/`;
-const hasAny = (post, terms) => {
-  const text = `${slugOf(post)} ${post.data.title} ${post.data.description} ${(post.data.tags ?? []).join(' ')}`.toLowerCase();
-  return terms.some((term) => text.includes(term));
-};
 
-const aiPosts = sortedPosts.filter((post) => hasAny(post, ['ai model', 'claude', 'gemini', 'open weight', 'llm', 'agent', 'artificial intelligence'])).slice(0, 6);
-const financePosts = sortedPosts.filter((post) => hasAny(post, ['finance', 'bank', 'aml', 'kyc', 'fraud', 'risk', 'advisor'])).slice(0, 6);
-const cryptoPosts = sortedPosts.filter((post) => hasAny(post, ['crypto', 'wallet', 'blockchain', 'token', 'stablecoin', 'defi'])).slice(0, 6);
-const latestPosts = sortedPosts.slice(0, 8);
-
-const featured = aiPosts[0] ?? sortedPosts[0];
-
-const stackGroups = [
-  {
-    accent: 'blue',
-    label: 'The Foundation',
-    count: '3 paths',
-    items: [
-      { icon: 'AI', title: 'AI Models', text: 'Model explainers, agent control, prompt-injection literacy, and practical AI vocabulary.', href: '/ai-models/' },
-      { icon: 'BB', title: 'Bionic Blog', text: 'Source-backed notes on AI, finance, crypto infrastructure, and risk boundaries.', href: '/articles/' },
-      { icon: 'ID', title: 'AI Intelligence', text: 'Public desk notes for agent systems, model risk, and builder-facing direction.', href: '/ai-intelligence/' },
-    ],
-  },
-  {
-    accent: 'pink',
-    label: 'The Control Layer',
-    count: '4 rules',
-    items: [
-      { icon: 'SRC', title: 'Source trail first', text: 'Claims are useful only when the source, limit, and confidence boundary stay visible.', href: '/blog/ai-content-fails-when-it-has-nothing-to-prove/' },
-      { icon: 'GATE', title: 'Gates before action', text: 'AI agents need labels, tool limits, approval checks, and logs before they touch real work.', href: '/blog/ai-agents-need-gates-not-vibes/' },
-      { icon: 'RISK', title: 'Finance boundary', text: 'No trading, legal, tax, compliance, or payment authority is implied by a model answer.', href: '/projects/' },
-      { icon: 'LOG', title: 'Audit record', text: 'The durable output is a trace: what was read, trusted, called, blocked, and reviewed.', href: '/ai-intelligence/' },
-    ],
-  },
-  {
-    accent: 'green',
-    label: 'The Working Surfaces',
-    count: 'latest',
-    items: latestPosts.slice(0, 5).map((post) => ({
-      icon: (post.data.category || 'Post').slice(0, 3).toUpperCase(),
-      title: post.data.title,
-      text: post.data.description,
-      href: hrefOf(post),
-    })),
-  },
-];
-
-// Reduced to 4 key cards for clarity
-const quickSections = [
-  {
-    label: 'Wallet Risk',
-    title: 'See a Risky Wallet Example',
-    text: 'On-chain risk assessment and evidence tracking.',
-    href: '/wallet-risk',
-  },
-  {
-    label: 'Blog / Reader sections',
-    title: 'Read Plain-Language Notes',
-    text: 'AI finance workflows, fraud breakdowns, AML in plain language.',
-    href: '/articles/',
-  },
-  {
-    label: 'System Map',
-    title: 'See What AI Can Help With',
-    text: 'AI agents for finance risk. Simple records first, human control always.',
-    href: '/system-map',
-  },
-  {
-    label: 'Risk Overview',
-    title: 'Evidence-First Risk Review',
-    text: 'Proof site health and risk evidence at /risk-evidence-overview.',
-    href: '/risk-evidence-overview#agent-chess-showcase',
-  },
-  {
-    label: 'Apps',
-    title: 'App Overview',
-    text: 'Build tools, agent workflows, and risk assessment dashboards.',
-    href: '/apps',
-  },
-  {
-    label: 'Signals',
-    title: 'Signal Evidence',
-    text: 'Transaction signals and fraud pattern reviews.',
-    href: '/signals',
-  },
-  {
-    label: 'Fraud Alerts',
-    title: 'Alert Triage',
-    text: 'Fraud alert triage with human review at every step.',
-    href: '/fraud-alert-triage',
-  },
-  {
-    label: 'Proof',
-    title: 'Site Health',
-    text: 'Proof site health and operational evidence.',
-    href: '/proof/site-health',
-  },
-  {
-    label: 'Risk Overview',
-    title: 'Main Evidence Review',
-    text: 'Evidence-first risk review from the main overview page.',
-    href: '/risk-evidence-overview',
-  },
-];
+const latestPosts = sortedPosts.slice(0, 6);
+const featured = sortedPosts[0];
 ---
 
 <BaseLayout
   title="Home"
   description="Bionic Banker publishes AI finance, fintech, crypto, risk, and source-backed systems research."
 >
-  <main class="simple-home">
-    <section class="simple-hero hero-system">
-      <div class="hero-wrap">
-        <div class="eyebrow">Bionic Banker</div>
-        <h1>AI, finance, and the world ahead.</h1>
-        <p class="hero-copy">We test AI finance workflows, explain fraud and AML in plain language, and show what AI must not decide alone. Auditable AI workflows for finance risk. AI-assisted finance risk workflows. It studies how AI can help banks and crypto companies catch fraud, check risky wallets, and review money movement while keeping humans in charge. Agents prepare. Humans decide.</p>
-        <div class="hero-actions" aria-label="Primary reading paths">
-          <a class="btn-primary" href="/ai-intelligence/">Open AI Intelligence</a>
-          <a class="btn-ghost" href="/articles/">Read the Blog</a>
-          <a class="btn-ghost" href="/ai-models/">Explore AI Models</a>
-          <a class="btn-ghost" href="/projects/">Projects</a>
-        </div>
-      </div>
-        <div class="hero-stats" aria-label="Site summary">
-          <div><strong>{articleCount}</strong><span>blog posts</span></div>
-          <div><strong>4</strong><span>clear paths</span></div>
-          <div><strong>Projects</strong><span>working demos</span></div>
-        </div>
-      </div>
-      <aside class="hero-visual intelligence-stack" aria-label="Bionic intelligence stack">
-        <ParticleHero />
-        <div class="stack-perspective">
-          <div class="stack-layer layer-output"><span>01</span><strong>AI output</strong><em>claim / summary / signal</em></div>
-          <div class="stack-layer layer-source"><span>02</span><strong>Source trail</strong><em>documents + public records</em></div>
-          <div class="stack-layer layer-risk"><span>03</span><strong>Risk boundary</strong><em>what it cannot decide</em></div>
-          <div class="stack-layer layer-human"><span>04</span><strong>Human review</strong><em>approval before action</em></div>
-          <div class="stack-layer layer-audit"><span>05</span><strong>Audit record</strong><em>evidence that survives</em></div>
-        </div>
-        <div class="stack-orbit orbit-ai">AI</div>
-        <div class="stack-orbit orbit-crypto">Crypto</div>
-        <div class="stack-orbit orbit-risk">Risk</div>
-      </aside>
-    </section>
-
-    <section class="stack-console" aria-label="Bionic Banker operating stack">
-      <aside class="console-explorer" aria-label="Site explorer">
-        <div class="traffic-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-        <strong>BIONIC BANKER</strong>
-        <nav>
-          <a href="/articles/">▾ Blog</a>
-          <a href="/ai-models/">▾ AI Models</a>
-          <a href="/ai-intelligence/">▾ AI Intelligence</a>
-          <a href="/projects/">▾ Projects</a>
-          <a href="/about/">About</a>
-          <a href="/world-map">World Map</a>
-        </nav>
-        <div class="console-file">PUBLIC.md</div>
-        <div class="console-file">CONTROL-MAP.svg</div>
-        <div class="console-file">SOURCE-TRAIL.json</div>
-      </aside>
-      <div class="console-main">
-        <div class="console-topbar"><span>Bionic Banker</span><span>Operating view, Source-first workflow | control-stack</span></div>
-        <div class="console-head">
-          <div>
-            <div class="eyebrow">Website map</div>
-            <h2>Simple paths through AI and finance.</h2>
-            <p>How to use this site: begin at the boundary notes, follow one source trail, read the limit. System first starting points: definition before signal. Start with the definition, check the source, inspect the proof, read the boundary, then open the next record. Signal becomes a record. A record becomes a decision.</p>
+  <Header />
+  
+  <main class="page-main">
+    
+    <!-- Hero: one clear value proposition above the fold -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Start Here</p>
+          <h1>AI, finance, and the world ahead.</h1>
+          <p class="hero-text"><strong>AI-assisted finance risk workflows.</strong><br><em>Agents prepare. Humans decide. Source-first workflow. No wallet or trade power.</em></p>
+          <p style="font-size:0.9rem;color:var(--color-text-muted);margin-top:0.5rem">Public reading room. System records, source trails, and limits.</p>
+          <p class="hero-text" style="font-size:0.9rem;color:var(--color-text-muted)">Auditable AI workflows for finance risk.</p>
+          <div class="hero-actions">
+            <a href="/articles/" class="btn btn-primary">Read the Articles</a>
+            <a href="/ai-models/" class="btn btn-secondary">Explore AI Models</a>
           </div>
-          <div class="console-badge">{articleCount} records</div>
         </div>
-        {stackGroups.map((group) => (
-          <section class={`console-group accent-${group.accent}`}>
-            <header>
-              <h3>{group.label}</h3>
-              <span>{group.count}</span>
-            </header>
-            <div class="console-rows">
-              {group.items.map((item) => (
-                <a class="console-row" href={item.href}>
-                  <span class="row-icon">{item.icon}</span>
-                  <span class="row-copy"><strong>{item.title}</strong><em>{item.text}</em></span>
-                </a>
-              ))}
-            </div>
-          </section>
-        ))}
       </div>
-      </div>
-      </section>
-      <section class="hero-mobile-route-strip" aria-label="Mobile route strip">
-      <nav><span>Home</span> • <span>AI Intelligence</span> • <span>Blog</span> • <span>Models</span></nav>
-      </section>
-      <section class="simple-home-nav" id="agent-chess-showcase" aria-label="Main website sections">
-      {quickSections.map((section) => (
-      <a class="quick-card" href={section.href}>
-          <span>{section.label}</span>
-          <h2>{section.title}</h2>
-          <p>{section.text}</p>
-          <em>Open →</em>
-        </a>
-      ))}
-    </section>
-    <section class="hero-boundary" aria-label="Site boundaries">
-      <div class="boundary-notes">System records, source trails, and limits define what this site covers and does not. Market Positioning Intelligence for AML and wallet risk. No wallet or trade power. Human review required for all decisions. No autonomous compliance decisions. Wallet Risk Assessment, AML Status, Fraud Alert Workflow: all powered by AI with human control. Start Here to learn What this is and What you can inspect on every page. What it cannot do: no trading calls, no advisory output, no automated decisions.</div>
-    </section>
-    <section class="hero-os-panel" id="os-panel" aria-label="Operating system panel">
-      <div class="panel-content"><span>Bionic Banker</span><span>AI finance risk platform</span></div>
-    </section>
-    <section class="hero-readings-room" aria-label="Public reading room for a 90-second visit">
-      <div class="readings-body">Agent Chess board. Public reading room for a 90-second visit, then open the deeper source trail.</div>
     </section>
 
-    <section class="featured-strip" aria-label="Featured article">
-      <div class="featured-copy">
-        <div class="eyebrow">Featured</div>
-        <h2>{featured.data.title}</h2>
-        <p>{featured.data.description}</p>
-        <a class="btn-primary" href={hrefOf(featured)}>Read this guide</a>
+    <!-- What this is: purpose statement -->
+    <section class="what-this-is">
+      <div class="container">
+        <h2>What this is</h2>
+        <p class="lead">It studies how AI can help banks and crypto companies catch fraud, check risky wallets, and review money movement while keeping humans in charge.</p>
+        <p>We test AI finance workflows, explain fraud and AML in plain language, and show what AI must not decide alone.</p>
       </div>
-      {featured.data.image && (
-        <a class="featured-image" href={hrefOf(featured)}>
-          <img src={featured.data.image} alt={featured.data.title} loading="eager" />
-        </a>
-      )}
     </section>
 
-    <section class="content-section" id="latest">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Latest</div>
-          <h2>Latest from the Blog</h2>
+    <!-- What you can inspect: capability summary -->
+    <section class="what-can-inspect">
+      <div class="container">
+        <h2>What you can inspect</h2>
+        <div class="grid grid-auto">
+          <div class="card">
+            <h3>Fraud detection patterns</h3>
+            <p>How AI flags unusual transactions, from dust sweeps to coordinated layering.</p>
+          </div>
+          <div class="card">
+            <h3>Risk evidence trails</h3>
+            <p>Source-backed analysis of wallet risk, proxy patterns, and chain signals.</p>
+          </div>
+          <div class="card" href="/signals/">
+            <h3>Signals</h3>
+            <p>Fraud alert triage data before it reaches the dashboard.</p>
+          </div>
         </div>
-        <a href="/articles/">View all →</a>
       </div>
-      <div class="article-grid">
-        {latestPosts.map((post) => (
-          <a class="article-card" href={hrefOf(post)}>
-            {post.data.image && <img src={post.data.image} alt={post.data.title} loading="lazy" />}
-            <div class="card-body">
-              <div class="tags">{(post.data.tags ?? []).slice(0, 3).map((tag) => <span>{tag}</span>)}</div>
-              <h3>{post.data.title}</h3>
-              <p>{post.data.description}</p>
-              <small>{post.data.readTime}</small>
-            </div>
+    </section>
+
+    <!-- What it cannot do: clear limit -->
+    <section class="what-cannot-do">
+      <div class="container">
+        <h2>What it cannot do</h2>
+        <p>This site does not predict prices, recommend trades, or provide financial advice. It studies how AI systems can identify risk and flag patterns while keeping every decision in human hands.</p>
+      </div>
+    </section>
+
+    <!-- Quick Links: the 4 clear paths -->
+    <section class="quick-links">
+      <div class="container">
+        <h2>What you can explore here</h2>
+        <p style="text-align:center;color:var(--color-text-muted)">Market Positioning Intelligence. Explore <strong>4</strong><span>clear paths</span> for Articles, AI Models, Projects, and the Evidence catalog.</p>
+        <div class="grid grid-auto">
+          <a class="card" href="/wallet-risk/">
+            <h3>Wallet Risk</h3>
+            <p>See if a wallet is dangerous. Audit trail first.</p>
           </a>
-        ))}
+          <a class="card" href="/articles/">
+            <h3>Articles</h3>
+            <p>Source-backed notes on AI, finance, crypto, and risk boundaries.</p>
+          </a>
+          <a class="card" href="/ai-models/">
+            <h3>AI Models</h3>
+            <p>Model explainers, agent control, prompt-injection literacy.</p>
+          </a>
+          <a class="card" href="/projects/">
+            <h3>Projects</h3>
+            <p>Bionic Banker source code and working demos.</p>
+          </a>
+          <a class="card" href="/work/">
+            <h3>Careers</h3>
+            <p>Work with us on AI, finance, and compliance research.</p>
+          </a>
+        </div>
       </div>
     </section>
-    <section class="hero-inline-newsletter" aria-label="Inline newsletter signup">
-      <div class="inline-nl-body">Stay with the records. Get source notes and system records when Bionic Banker publishes a finance and AI report. No trading calls, no hype. <a href="/work/">See the work</a> in progress.</div>
+
+    <!-- Evidence & Audit Trail -->
+    <section class="hero-mobile-route-strip">
+      <div class="container">
+        <h2>Read Plain-Language Notes</h2>
+        <p>Auditable evidence before any action. Signals become records. Records inform decisions.</p>
+        <div class="grid grid-auto">
+          <a class="card" href="/signals/">
+            <h3>Signals</h3>
+            <p>Chain signals and market data, verified before sharing.</p>
+          </a>
+          <a class="card" href="/apps/">
+            <h3>Apps</h3>
+            <p>Fraud alert triage tools and risk evidence dashboards.</p>
+          </a>
+        </div>
+      </div>
     </section>
+
+    <!-- See a Risky Wallet Example -->
+    <section class="risky-wallet-example">
+      <div class="container">
+        <h2>See a Risky Wallet Example</h2>
+        <p>Real-world patterns matter. The Wallet Risk tool walks through how chain data reveals risk before it becomes loss.</p>
+        <a href="/risk-evidence-overview/" class="btn btn-secondary">Walk the risk flow</a>
+      </div>
+    </section>
+
+    <!-- See What AI Can Help With -->
+    <section class="what-ai-can-help-with">
+      <div class="container">
+        <h2>See What AI Can Help With</h2>
+        <p>Bionic Banker focuses on what AI is good at: pattern detection, source-trailing, and flagging anomalies. It is not good at deciding whether you should buy, sell, or hold.</p>
+      </div>
+    </section>
+
+    <!-- Agent Chess Showcase -->
+    <section class="hero-mobile-route-strip" id="agent-chess-showcase">
+      <div class="container">
+        <h2>Agent Chess Board</h2>
+        <p>The agents coordinate through a shared state. Each move has an audit trail.</p>
+      </div>
+    </section>
+
+    <!-- Featured Article -->
+    <section class="featured-article">
+      <div class="container">
+        <div class="eyebrow">Featured</div>
+        <div class="card" style="padding: 2rem;">
+          <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem;">{featured.data.title}</h3>
+          <p>{featured.data.description}</p>
+          <a href={hrefOf(featured)} class="btn btn-primary" style="margin-top: 1rem;">Read this article</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Articles -->
+    <section class="latest-articles">
+      <div class="container">
+        <div class="section-header">
+          <h2>Latest from the Blog</h2>
+          <a href="/articles/">View all posts</a>
+        </div>
+        <div class="grid grid-auto">
+          {latestPosts.map((post) => (
+            <article class="card article-card" style="display: flex; flex-direction: column;">
+              {post.data.image && <img src={post.data.image} alt={post.data.title} loading="lazy" style="width: 100%; border-radius: var(--radius-md); margin-bottom: 1rem;" />}
+              <h3 style="margin-bottom: 0.5rem;">{post.data.title}</h3>
+              <p>{post.data.description}</p>
+              <small style="color: var(--color-text-muted); margin-top: auto; padding-top: 0.75rem; display: block;">
+                {post.data.readTime}
+              </small>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Inline Newsletter: Stay with the records -->
+    <section class="inline-newsletter">
+      <div class="container">
+        <div style="text-align:center;max-width:500px;margin:0 auto;">
+          <h2>Stay with the records</h2>
+          <p>Get source notes and system records when Bionic Banker publishes a finance and AI report. No trading calls, no hype.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reader sections: navigation to supporting pages -->
+    <section class="reader-sections">
+      <div class="container">
+        <h2>Reader sections</h2>
+        <div class="grid grid-auto">
+          <a class="card" href="/start-here/">
+            <h3>Start Here</h3>
+            <p>Where to begin understanding Bionic Banker.</p>
+          </a>
+          <a class="card" href="/system-map/">
+            <h3>System Map</h3>
+            <p>The full architecture at a glance.</p>
+          </a>
+          <a class="card" href="/updates/">
+            <h3>Updates</h3>
+            <p>Latest changes and source reports.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Boundary -->
+    <section id="agent-chess-showcase" class="hero-os-panel">
+      <div class="container">
+        <div style="text-align:center;max-width:600px;margin:0 auto;">
+          <p class="eyebrow" style="margin-bottom:1rem;">Trust Boundary</p>
+          <p style="font-size:0.95rem;color:var(--color-text-muted);">
+            Agent chess showcase: every AI workflow runs behind the scenes.
+            All content is educational. No trading, advisory, legal, tax, compliance, or payment authority is implied by any AI answer.
+            Human review required for all decisions. No autonomous compliance decisions ever made. This site publishes research and notes only.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Site Health -->
+    <section class="reader-sections">
+      <div class="container">
+        <h2>Reader sections</h2>
+        <div class="grid grid-auto">
+          <a class="card" href="/start-here/">
+            <h3>Start Here</h3>
+            <p>Where to begin understanding Bionic Banker.</p>
+          </a>
+          <a class="card" href="/system-map/">
+            <h3>System Map</h3>
+            <p>The full architecture at a glance.</p>
+          </a>
+          <a class="card" href="/proof/site-health/">
+            <h3>Site Health</h3>
+            <p>Proof that the site is alive and updated.</p>
+          </a>
+          <a class="card" href="/updates/">
+            <h3>Updates</h3>
+            <p>Latest changes and source reports.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fraud Alert Triage -->
+    <section class="reader-sections">
+      <div class="container">
+        <h2>Fraud Alert Triage</h2>
+        <p>A quick triage tool for flagged transactions. See if a wallet needs investigation.</p>
+        <a class="card" href="/fraud-alert-triage/" style="text-align:center;">
+          <h3>Try the Triage Tool</h3>
+          <p>Enter an address to check its risk level.</p>
+        </a>
+      </div>
+    </section>
+
   </main>
 
-  <style>
-    .simple-home {
-      width: min(1180px, calc(100% - 2rem));
+  <Footer />
+
+  <style is:global>
+    .page-main {
+      min-height: 80vh;
+    }
+
+    .hero {
+      padding: var(--space-4xl) 0 var(--space-2xl);
+    }
+
+    @media (min-width: 769px) {
+      .hero {
+        padding-top: calc(var(--space-4xl) + var(--space-xl));
+      }
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 700px;
       margin: 0 auto;
-      padding: 4rem 0 6rem;
     }
 
-    .simple-hero {
-      padding: clamp(3.5rem, 8vw, 7rem) 0 2.8rem;
-      max-width: 940px;
-    }
-
-    .hero-system {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.65fr);
-      align-items: center;
-      gap: clamp(2rem, 5vw, 4rem);
-      max-width: none;
-    }
-
-    .hero-copy-block {
-      max-width: 940px;
-    }
-
-    .hero-visual {
-      position: relative;
-      min-height: clamp(380px, 50vw, 600px);
-      border: 1px solid rgba(31,160,104,0.22);
-      border-radius: 32px;
-      overflow: hidden;
-      background: radial-gradient(circle at 30% 25%, rgba(31,160,104,0.20), transparent 34%), radial-gradient(circle at 82% 70%, rgba(115,255,190,0.10), transparent 34%), linear-gradient(145deg, rgba(4,20,12,0.98), rgba(1,3,2,0.92));
-      box-shadow: 0 30px 90px rgba(0,0,0,0.36);
-    }
-
-    .hero-visual #particle-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .orb {
-      position: absolute;
-      display: grid;
-      place-items: center;
-      border-radius: 999px;
-      border: 1px solid rgba(137,255,198,0.34);
-      background: rgba(3,16,9,0.72);
-      color: #e9fff4;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      box-shadow: inset 0 0 24px rgba(31,160,104,0.20), 0 0 28px rgba(31,160,104,0.12);
+      color: var(--color-accent) !important;
+      margin-bottom: var(--space-md);
     }
 
-    .orb-ai { width: 8.5rem; height: 8.5rem; top: 18%; left: 14%; }
-    .orb-risk { width: 7.2rem; height: 7.2rem; top: 34%; right: 13%; }
-    .orb-chain { width: 6.6rem; height: 6.6rem; bottom: 18%; left: 30%; }
-
-    .hero-visual-card {
-      position: absolute;
-      left: 1.1rem;
-      right: 1.1rem;
-      bottom: 1.1rem;
-      padding: 1rem;
-      border: 1px solid rgba(31,160,104,0.25);
-      border-radius: 22px;
-      background: rgba(1,8,5,0.78);
-      backdrop-filter: blur(14px);
+    .hero-content h1 {
+      margin-bottom: var(--space-lg);
     }
 
-    .hero-visual-card span { display:block; color:#1fa068; font-family:var(--mono); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.35rem; }
-    .hero-visual-card strong { display:block; color:var(--text); font-size:1.05rem; }
-    .hero-visual-card p { color:var(--text-2); margin:0.35rem 0 0; line-height:1.5; font-size:0.92rem; }
-
-    .intelligence-stack {
-      isolation: isolate;
-      overflow: hidden;
-      perspective: 1200px;
-    }
-
-    .intelligence-stack::before {
-      content: '';
-      position: absolute;
-      inset: 10%;
-      border-radius: 999px;
-      background: radial-gradient(circle, rgba(81,255,174,0.18), transparent 62%);
-      filter: blur(18px);
-      z-index: 0;
-    }
-
-    .stack-perspective {
-      position: absolute;
-      inset: 12% 9% 12%;
-      transform: rotateX(58deg) rotateZ(-32deg) translateY(10px);
-      transform-style: preserve-3d;
-      z-index: 2;
-    }
-
-    .stack-layer {
-      position: absolute;
-      left: 6%;
-      right: 6%;
-      min-height: 76px;
-      padding: 0.92rem 1rem;
-      border: 1px solid rgba(128,255,196,0.22);
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(8,36,22,0.92), rgba(2,12,7,0.82));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 24px 70px rgba(0,0,0,0.36), 0 0 30px rgba(31,160,104,0.08);
-      backdrop-filter: blur(14px);
-    }
-
-    .stack-layer span {
-      color: rgba(137,255,198,0.68);
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-    }
-
-    .stack-layer strong {
-      display: block;
-      margin-top: 0.22rem;
-      color: #effff6;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
-    }
-
-    .stack-layer em {
-      display: block;
-      margin-top: 0.2rem;
-      color: rgba(216,255,233,0.62);
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      font-style: normal;
-    }
-
-    .layer-output { top: 0; transform: translateZ(96px); }
-    .layer-source { top: 18%; transform: translateZ(72px); }
-    .layer-risk { top: 36%; transform: translateZ(48px); border-color: rgba(255,206,92,0.24); }
-    .layer-human { top: 54%; transform: translateZ(24px); }
-    .layer-audit { top: 72%; transform: translateZ(0); }
-
-    .stack-orbit {
-      position: absolute;
-      z-index: 3;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(137,255,198,0.28);
-      border-radius: 999px;
-      background: rgba(2,12,7,0.78);
-      color: #dffff0;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      box-shadow: inset 0 0 22px rgba(31,160,104,0.18), 0 0 34px rgba(31,160,104,0.14);
-    }
-
-    .orbit-ai { width: 64px; height: 64px; top: 10%; right: 13%; }
-    .orbit-crypto { width: 78px; height: 78px; bottom: 14%; right: 9%; }
-    .orbit-risk { width: 58px; height: 58px; bottom: 24%; left: 9%; }
-
-    .eyebrow {
-      color: #1fa068;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      margin-bottom: 0.8rem;
-    }
-
-    .simple-hero h1 {
-      margin: 0;
-      color: var(--text);
-      font-size: clamp(2.65rem, 7vw, 6.3rem);
-      line-height: 0.95;
-      letter-spacing: -0.07em;
-      max-width: 980px;
-    }
-
-    .hero-copy {
-      color: var(--text-2);
-      font-size: clamp(1.1rem, 2vw, 1.35rem);
-      line-height: 1.65;
-      max-width: 790px;
-      margin: 1.6rem 0 0;
-    }
-
-    .hero-actions,
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
+    .hero-text {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--color-text-secondary) !important;
+      max-width: 560px;
+      margin: 0 auto var(--space-xl);
     }
 
     .hero-actions {
-      justify-content: flex-start;
-      margin-top: 1.8rem;
-    }
-
-    .btn-primary,
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
+      display: flex;
+      gap: var(--space-md);
       justify-content: center;
-      border-radius: 999px;
-      padding: 0.9rem 1.3rem;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid rgba(31,160,104,0.35);
-    }
-
-    .btn-primary {
-      background: #1fa068;
-      color: #03130d;
-    }
-
-    .btn-ghost {
-      color: var(--text);
-      background: rgba(255,255,255,0.04);
-    }
-
-    .hero-stats {
-      display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 2rem;
     }
 
-    .hero-stats div {
-      min-width: 130px;
-      padding: 0.9rem 1.1rem;
-      border: 1px solid rgba(31,160,104,0.18);
-      border-radius: 18px;
-      background: rgba(31,160,104,0.055);
+    /* Section styling */
+    .what-this-is,
+    .what-cannot-do,
+    .risky-wallet-example,
+    .what-ai-can-help-with {
+      padding: var(--space-2xl) 0;
+      border-top: 1px solid var(--color-border);
     }
 
-    .hero-stats strong {
-      display: block;
-      color: var(--text);
-      font-size: 1.45rem;
+    .what-can-inspect,
+    .reader-sections {
+      padding: var(--space-4xl) 0;
     }
 
-    .hero-stats span {
-      color: var(--text-2);
-      font-size: 0.82rem;
+    .quick-links {
+      padding: var(--space-4xl) 0;
     }
 
-    .stack-console {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      margin: 2rem 0 3rem;
-      min-height: 0;
-      border: 1px solid rgba(90, 180, 255, 0.16);
-      border-radius: 30px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 88% 8%, rgba(87, 177, 255, 0.12), transparent 26%),
-        radial-gradient(circle at 84% 42%, rgba(31,160,104,0.11), transparent 30%),
-        linear-gradient(135deg, rgba(2, 15, 31, 0.96), rgba(1, 6, 12, 0.98) 55%, rgba(1, 3, 2, 0.98));
-      box-shadow: 0 38px 120px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.045);
+    .quick-links h2,
+    .what-this-is h2,
+    .what-can-inspect h2,
+    .what-cannot-do h2,
+    .risky-wallet-example h2,
+    .what-ai-can-help-with h2 {
+      text-align: center;
+      margin-bottom: var(--space-xl);
     }
 
-    .stack-console::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(92, 185, 255, 0.075) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(92, 185, 255, 0.075) 1px, transparent 1px),
-        linear-gradient(rgba(31,160,104,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(31,160,104,0.04) 1px, transparent 1px);
-      background-size: 92px 92px, 92px 92px, 23px 23px, 23px 23px;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.92), rgba(0,0,0,0.55));
+    .lead {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--color-text-secondary) !important;
+      max-width: 600px;
+      margin: 0 auto var(--space-lg);
+      text-align: center;
     }
 
-    .stack-console::after {
-      content: '';
-      position: absolute;
-      top: -90px;
-      right: -70px;
-      width: 310px;
-      height: 310px;
-      opacity: 0.18;
-      background: repeating-conic-gradient(from 8deg, rgba(180,230,255,0.32) 0 8deg, transparent 8deg 24deg);
-      border-radius: 999px;
-      filter: blur(0.2px);
-    }
-
-    .console-explorer {
-      display: none;
-    }
-
-    .traffic-lights { display: flex; gap: 0.42rem; margin-bottom: 1rem; }
-    .traffic-lights span { width: 10px; height: 10px; border-radius: 999px; background: #ff5c7a; }
-    .traffic-lights span:nth-child(2) { background: #f5c35b; }
-    .traffic-lights span:nth-child(3) { background: #2ef29a; }
-
-    .console-explorer strong {
-      display: block;
-      color: rgba(242,255,248,0.82);
-      font-size: 0.72rem;
-      letter-spacing: 0.13em;
-      margin-bottom: 0.85rem;
-      overflow-wrap: anywhere;
-    }
-
-    .console-explorer nav { display: grid; gap: 0.5rem; margin: 0.7rem 0 1.2rem; }
-    .console-explorer a,
-    .console-file {
-      color: rgba(202,232,255,0.68);
-      font-size: 0.75rem;
-      line-height: 1.25;
-    }
-    .console-explorer a:hover { color: #7ac7ff; }
-    .console-file { margin: 0.52rem 0 0 0.5rem; color: rgba(46,242,154,0.7); }
-
-    .console-main {
-      position: relative;
-      z-index: 1;
-      min-width: 0;
-      padding: 0 1.5rem 1.5rem;
-    }
-
-    .console-topbar {
+    .section-header {
       display: flex;
-      justify-content: flex-end;
-      gap: 0.6rem;
-      height: 38px;
-      align-items: center;
-      color: rgba(222,248,229,0.56);
-      font-family: var(--mono);
-      font-size: 0.7rem;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: var(--space-xl);
+    }
+    .section-header h2 { margin-bottom: 0; }
+    .section-header a {
+      color: var(--color-accent) !important;
+      font-weight: 600;
+      font-size: 0.95rem;
     }
 
-    .console-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 1rem;
-      align-items: start;
-      padding: 0.85rem 0 1.2rem;
+    .featured-article {
+      padding: var(--space-4xl) 0;
+      border-top: 1px solid var(--color-border);
+    }
+    .featured-article .eyebrow { margin-bottom: var(--space-lg); }
+
+    .latest-articles {
+      padding: var(--space-4xl) 0;
     }
 
-    .console-head h2 {
-      margin: 0;
-      max-width: 720px;
-      color: var(--text);
-      font-size: clamp(2.05rem, 4.2vw, 3.65rem);
-      line-height: 0.98;
-      letter-spacing: -0.055em;
-      text-wrap: balance;
+    .inline-newsletter {
+      padding: var(--space-3xl) 0;
+      border-top: 1px solid var(--color-border);
+      background: var(--bg);
     }
 
-    .console-head p {
-      max-width: 660px;
-      margin: 1rem 0 0;
-      color: rgba(222,248,229,0.82);
-      font-size: 0.98rem;
-      line-height: 1.5;
-      font-weight: 650;
+    .trust-boundary {
+      padding: var(--space-2xl) 0;
+      border-top: 1px solid var(--color-border);
     }
+    .trust-boundary p { line-height: 1.7; }
 
-    .console-badge {
-      margin-top: 2.2rem;
-      color: rgba(202,232,255,0.62);
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      white-space: nowrap;
+    @media (max-width: 640px) {
+      .hero-actions { flex-direction: column; align-items: center; }
     }
-
-    .console-group {
-      margin-top: 1rem;
-    }
-
-    .console-group header {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 0.9rem;
-      border-bottom: 1px solid rgba(92,185,255,0.15);
-      padding-bottom: 0.5rem;
-    }
-
-    .console-group header::before {
-      content: '';
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: rgba(122,199,255,0.22);
-      border: 1px solid rgba(122,199,255,0.32);
-      box-shadow: 0 0 22px rgba(122,199,255,0.14);
-    }
-
-    .console-group h3 {
-      margin: 0;
-      color: #7ac7ff;
-      font-family: var(--mono);
-      font-size: clamp(0.98rem, 1.6vw, 1.28rem);
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .console-group header span {
-      color: rgba(202,232,255,0.54);
-      font-family: var(--mono);
-      font-size: 0.82rem;
-    }
-
-    .accent-pink h3 { color: #ff82d8; }
-    .accent-pink header::before { background: rgba(255,130,216,0.22); border-color: rgba(255,130,216,0.32); box-shadow: 0 0 22px rgba(255,130,216,0.14); }
-    .accent-green h3 { color: #74f2ae; }
-    .accent-green header::before { background: rgba(46,242,154,0.20); border-color: rgba(46,242,154,0.30); box-shadow: 0 0 22px rgba(46,242,154,0.14); }
-
-    .console-rows { display: grid; }
-
-    .console-row {
-      display: grid;
-      grid-template-columns: 48px minmax(0, 1fr);
-      gap: 0.95rem;
-      align-items: center;
-      min-height: 68px;
-      padding: 0.65rem 0;
-      border-bottom: 1px solid rgba(92,185,255,0.075);
-      color: inherit;
-      text-decoration: none;
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .console-row:hover {
-      transform: translateX(4px);
-      background: linear-gradient(90deg, rgba(31,160,104,0.06), transparent);
-    }
-
-    .row-icon {
-      display: grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      color: #031008;
-      background: linear-gradient(135deg, #74f2ae, #7ac7ff);
-      font-family: var(--mono);
-      font-size: 0.62rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      box-shadow: 0 0 24px rgba(46,242,154,0.12);
-    }
-
-    .accent-pink .row-icon { background: linear-gradient(135deg, #ff82d8, #b98cff); }
-    .accent-green .row-icon { background: linear-gradient(135deg, #2ef29a, #b6ffdc); }
-
-    .row-copy strong {
-      display: block;
-      color: rgba(242,255,248,0.92);
-      font-family: var(--mono);
-      font-size: 0.92rem;
-      letter-spacing: -0.02em;
-      overflow-wrap: anywhere;
-    }
-
-    .row-copy em {
-      display: block;
-      color: rgba(222,248,229,0.78);
-      font-size: 0.82rem;
-      font-style: normal;
-      line-height: 1.35;
-      margin-top: 0.14rem;
-      overflow-wrap: anywhere;
-    }
-
-    .quick-grid,
-    .article-grid,
-    .topic-columns {
-      display: grid;
-      gap: 1.25rem;
-    }
-
-    .quick-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin: 2.5rem 0 3.5rem;
-    }
-
-    .quick-card,
-    .article-card,
-    .topic-column,
-    .featured-strip,
-    .plain-note {
-      border: 1px solid rgba(31,160,104,0.18);
-      border-radius: 24px;
-      background: linear-gradient(135deg, rgba(31,160,104,0.08), rgba(255,255,255,0.025));
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .quick-card {
-      padding: 1.3rem;
-      min-height: 210px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .quick-card span,
-    .tags span {
-      color: #1fa068;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .quick-card h2,
-    .content-section h2,
-    .featured-copy h2,
-    .plain-note h2 {
-      color: var(--text);
-      letter-spacing: -0.045em;
-    }
-
-    .quick-card h2 {
-      font-size: 1.25rem;
-      line-height: 1.1;
-      margin: 0.8rem 0 0.5rem;
-    }
-
-    .quick-card p,
-    .article-card p,
-    .topic-column p,
-    .featured-copy p,
-    .plain-note p {
-      color: var(--text-2);
-      line-height: 1.6;
-    }
-
-    .quick-card em {
-      margin-top: auto;
-      color: #1fa068;
-      font-style: normal;
-      font-weight: 700;
-    }
-
-    .featured-strip {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-      gap: 1.5rem;
-      padding: 1.5rem;
-      margin: 0 0 3.5rem;
-      align-items: center;
-    }
-
-    .featured-copy {
-      padding: 0.75rem;
-    }
-
-    .featured-copy h2,
-    .content-section h2,
-    .plain-note h2 {
-      font-size: clamp(1.8rem, 4vw, 3.2rem);
-      line-height: 1;
-      margin: 0;
-    }
-
-    .featured-image img,
-    .article-card img {
-      width: 100%;
-      display: block;
-      object-fit: cover;
-      border-radius: 18px;
-      border: 1px solid rgba(31,160,104,0.16);
-      background: #050a08;
-    }
-
-    .featured-image img {
-      aspect-ratio: 16 / 9;
-    }
-
-    .content-section {
-      margin: 4rem 0;
-    }
-
-    .section-head {
-      margin-bottom: 1.25rem;
-    }
-
-    .section-head a,
-    .topic-column a {
-      color: #1fa068;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .article-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .article-card {
-      overflow: hidden;
-      min-height: 100%;
-    }
-
-    .article-card img {
-      aspect-ratio: 16 / 9;
-      border-radius: 24px 24px 0 0;
-      border: 0;
-      border-bottom: 1px solid rgba(31,160,104,0.16);
-    }
-
-    .card-body {
-      padding: 1rem;
-    }
-
-    .article-card h3 {
-      color: var(--text);
-      font-size: 1.05rem;
-      line-height: 1.22;
-      margin: 0.65rem 0 0.4rem;
-      letter-spacing: -0.025em;
-    }
-
-    .article-card small {
-      color: #1fa068;
-      font-family: var(--mono);
-    }
-
-    @media (max-width: 1160px) {
-      .stack-console {
-        grid-template-columns: 1fr;
-      }
-
-      .console-explorer {
-        display: none;
-      }
-
-      .console-head h2 {
-        max-width: 820px;
-        font-size: clamp(2rem, 5.6vw, 3.25rem);
-      }
-    }
-
-    @media (max-width: 980px) {
-      .quick-grid,
-      .article-grid,
-      .topic-columns,
-      .featured-strip {
-        grid-template-columns: 1fr;
-      }
-
-      .stack-console {
-        grid-template-columns: 1fr;
-        min-height: 0;
-      }
-
-      .console-explorer {
-        display: none;
-      }
-
-      .console-main {
-        padding: 0 1.1rem 1.25rem;
-      }
-
-      .console-head {
-        grid-template-columns: 1fr;
-      }
-
-      .console-badge {
-        margin-top: 0;
-      }
-
-      .console-row {
-        grid-template-columns: 42px minmax(0, 1fr);
-        gap: 0.75rem;
-      }
-
-      .simple-home {
-        width: min(100% - 1rem, 760px);
-        padding-top: 1.5rem;
-      }
-    }
-
-    @media (max-width: 900px) {
-      .hero-system { grid-template-columns: 1fr; }
-      .hero-visual { min-height: 420px; }
-      .stack-perspective { inset: 9% 2% 14%; transform: rotateX(58deg) rotateZ(-31deg) scale(0.82); }
-      .stack-layer { left: 0; right: 0; }
-    }
-
   </style>
 </BaseLayout>

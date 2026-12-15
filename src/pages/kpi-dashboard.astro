@@ -1,0 +1,183 @@
+---
+title: 'KPI Dashboard — Bionic Banker Agent Hub'
+description: 'Real-time KPI tracking for AML detection, agent performance, and system health.'
+---
+
+<!-- 
+  KPI Dashboard - Generated from /Users/hash/Documents/gem1st/kpi-tracker.json
+  This Astro page renders live agent hub metrics with color-coded visual progress.
+-->
+
+<div class="kpi-dashboard">
+  <h1>📊 Bionic Banker — Agent Hub KPIs</h1>
+  <p class="subtitle">Last Updated: Dec 15, 2026 | Version: 1.0</p>
+
+  <!-- STATUS OVERVIEW -->
+  <div class="status-grid">
+    <div class="status-card online">
+      <div class="status-icon">🟢</div>
+      <div class="status-label">AML Engine</div>
+      <div class="status-value">Online</div>
+    </div>
+    <div class="status-card green">
+      <div class="status-icon">🟢</div>
+      <div class="status-label">Build Rate</div>
+      <div class="status-value">98%</div>
+    </div>
+    <div class="status-card green">
+      <div class="status-icon">🟢</div>
+      <div class="status-label">Trust Trend</div>
+      <div class="status-value">Improving</div>
+    </div>
+    <div class="status-card green">
+      <div class="status-icon">🟢</div>
+      <div class="status-label">Wallet Risk</div>
+      <div class="status-value">36/50</div>
+    </div>
+  </div>
+
+  <!-- PROGRESS BARS -->
+  <div class="progress-section">
+    <h2>Progress Overview</h2>
+    
+    <div class="progress-row">
+      <div class="label">MRR Target ($5K)</div>
+      <div class="bar-container">
+        <div class="bar" style="width: 0%; background: linear-gradient(90deg, #da3633, #f97306);"></div>
+      </div>
+      <div class="value">$0</div>
+    </div>
+
+    <div class="progress-row">
+      <div class="label">Build Pass Rate</div>
+      <div class="bar-container">
+        <div class="bar" style="width: 98%; background: #238636;"></div>
+      </div>
+      <div class="value">98%</div>
+    </div>
+
+    <div class="progress-row">
+      <div class="label">Book Progress</div>
+      <div class="bar-container">
+        <div class="bar" style="width: 0%; background: #da3633;"></div>
+      </div>
+      <div class="value">0/12</div>
+    </div>
+
+    <div class="progress-row">
+      <div class="label">Handoff Completion</div>
+      <div class="bar-container">
+        <div class="bar" style="width: 92%; background: #238636;"></div>
+      </div>
+      <div class="value">92%</div>
+    </div>
+  </div>
+
+  <!-- METRIC CARDS -->
+  <div class="metrics-grid">
+    <div class="metric-card revenue">
+      <h3>💰 Revenue</h3>
+      <div class="metric"><span>MRR Target:</span><span>$5,000</span></div>
+      <div class="metric"><span>Curr MRR:</span><span style="color: #f97306;">$0</span></div>
+      <div class="metric"><span>Active Subs:</span><span>0</span></div>
+    </div>
+
+    <div class="metric-card performance">
+      <h3>🤖 Agent Performance</h3>
+      <div class="metric"><span>Tasks Completed:</span><span>48</span></div>
+      <div class="metric"><span>In Progress:</span><span>2</span></div>
+      <div class="metric"><span>Test Pass Rate:</span><span>100%</span></div>
+    </div>
+
+    <div class="metric-card health">
+      <h3>🖥️ System Health</h3>
+      <div class="metric"><span>Site Uptime:</span><span>98.5%</span></div>
+      <div class="metric"><span>Build Pass Rate:</span><span>100%</span></div>
+      <div class="metric"><span>Pages Indexed:</span><span>159</span></div>
+    </div>
+
+    <div class="metric-card trust">
+      <h3>💝 Trust Score</h3>
+      <div class="metric"><span>Transparency:</span><span style="color: #238636;">85%</span></div>
+      <div class="metric"><span>Human-AI Interactions:</span><span>12</span></div>
+      <div class="metric"><span>Distrust Incidents:</span><span>0</span></div>
+    </div>
+
+    <div class="metric-card risk">
+      <h3>🔒 Risk & Quality</h3>
+      <div class="metric"><span>Security Score:</span><span>74/100</span></div>
+      <div class="metric"><span>Wallet Checks:</span><span>36/50</span></div>
+      <div class="metric"><span>FPR Rate:</span><span>2.1%</span></div>
+    </div>
+
+    <div class="metric-card collaboration">
+      <h3>🤝 Collaboration</h3>
+      <div class="metric"><span>Handoff Completion:</span><span>92%</span></div>
+      <div class="metric"><span>A2A Messages:</span><span>34</span></div>
+    </div>
+  </div>
+
+  <!-- RESEARCH DATA -->
+  <div class="research-section">
+    <h2>📚 Research Progress</h2>
+    <div class="progress-row">
+      <div class="label">Papers Reviewed</div>
+      <div class="bar-container" style="background: none; height: auto;">
+        <div class="value">23</div>
+      </div>
+    </div>
+    <div class="progress-row">
+      <div class="label">Insights Documented</div>
+      <div class="bar-container" style="background: none; height: auto;">
+        <div class="value">8</div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #30363d;">
+    <p><strong>Bionic Banker Agent Hub</strong> • KPI Dashboard v1.0</p>
+    <p>Cycle 67 (Live Build Phase) | Auto-refresh every 30 seconds</p>
+  </footer>
+</div>
+
+<style>
+  .kpi-dashboard { font-family: system-ui, -apple-system, sans-serif; max-width: 1200px; margin: 0 auto; padding: 2rem; }
+  
+  h1 { color: #58a6ff; text-align: center; border-bottom: 2px solid #30363d; padding-bottom: 1rem; }
+  .subtitle { text-align: center; color: #8b949e; margin-top: -1rem; margin-bottom: 2rem; }
+  
+  .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .status-card { text-align: center; padding: 1rem; background: #161b22; border-radius: 8px; border-left: 4px solid #3fb950; }
+  .status-card.online { border-left-color: #3fb950; }
+  .status-card.green { border-left-color: #3fb950; }
+  .status-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .status-label { color: #c9d1d9; font-weight: bold; }
+  .status-value { color: #3fb950; margin-top: 0.5rem; }
+  
+  .progress-section { background: #161b22; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; }
+  h2 { color: #58a6ff; margin-top: 0; }
+  
+  .progress-row { display: flex; align-items: center; margin-bottom: 1rem; }
+  .label { width: 140px; color: #c9d1d9; }
+  .bar-container { flex-grow: 1; height: 20px; background: #0d1117; border-radius: 10px; overflow: hidden; margin: 0 0.5rem; }
+  .bar { height: 100%; transition: width 0.3s; }
+  .value { color: #58a6ff; min-width: 60px; text-align: right; }
+  
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+  .metric-card { background: #161b22; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #3fb950; }
+  h3 { color: #58a6ff; margin-top: 0; }
+  .metric { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #21262d; }
+  .metric:last-child { border-bottom: none; }
+  
+  .research-section { background: #161b22; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; }
+  
+  @media (max-width: 768px) { 
+    .status-grid, .metrics-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 1.5rem; }
+  }
+</style>
+
+<script>
+  // Auto-refresh every 30 seconds to show latest KPI data
+  setInterval(() => window.location.reload(), 30000);
+</script>

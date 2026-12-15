@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="KPI Dashboard" description="Agent performance, system health, and business metrics for the Bionic Banker platform.">
+
+<div class="kpi-page" style="font-family:'Plus Jakarta Sans',sans-serif;color:#e0e0d4;background:#0f0f14;min-height:100vh;padding:2rem 1rem;">
+
+    <div style="max-width:960px;margin:0 auto;">
+        <!-- Header -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;border-bottom:1px solid rgba(31,160,104,0.15);padding-bottom:1rem;">
+            <div>
+                <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 0.25rem 0;color:#f0f0e8;">Agent KPI Dashboard</h1>
+                <p style="margin:0;font-size:0.9rem;color:#a0a098;">Real-time metrics for Bionic Banker platform health and revenue</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:1rem;">
+                <span style="display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:#1fa068;">
+                    <span style="width:8px;height:8px;border-radius:50%;background:#1fa068;display:inline-block;box-shadow:0 0 8px rgba(31,160,104,0.5);animation:pulse 2s infinite;"></span>
+                    Live
+                </span>
+                <a href="/" style="color:var(--accent,#1fa068);text-decoration:none;font-size:0.85rem;">Back to Bionic Banker</a>
+            </div>
+        </div>
+
+        <style>
+            @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+            .card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+            .metric-card { background:#0a0c0b;border:1px solid rgba(31,160,104,0.1);border-radius:12px;padding:1.25rem;transition:border-color 0.3s; }
+            .metric-card:hover { border-color:rgba(31,160,104,0.3); }
+            .metric-label { font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:#8a8a7e;margin-bottom:0.5rem;display:flex;align-items:center;gap:0.4rem; }
+            .metric-value { font-family:'Bricolage Grotesque',sans-serif;font-size:1.8rem;font-weight:700;color:#f0f0e8;margin-bottom:0.25rem; }
+            .metric-sub { font-size:0.8rem;color:#6a6a62; }
+            .progress-bar-bg { width:100%;height:8px;background:rgba(31,160,104,0.08);border-radius:4px;overflow:hidden;margin-top:0.5rem; }
+            .progress-bar-fill { height:100%;border-radius:4px;transition:width 0.5s ease-out;background:#1fa068; }
+            .status-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0.75rem; margin-bottom:1.5rem; }
+            .status-item { background:#0a0c0b;border:1px solid rgba(31,160,104,0.1);border-radius:8px;padding:1rem;display:flex;align-items:center;gap:0.75rem; }
+            .status-dot { width:12px;height:12px;border-radius:50%;flex-shrink:0; }
+            .status-ok { background:#1fa068;box-shadow:0 0 8px rgba(31,160,104,0.4); }
+            .status-warn { background:#e6a937;box-shadow:0 0 8px rgba(230,169,55,0.4); }
+            .status-err { background:#d94040;box-shadow:0 0 8px rgba(217,64,64,0.4); }
+            .section-title { font-family:'Bricolage Grotesque',sans-serif;font-size:1.3rem;margin-bottom:1rem;color:#f0f0e8;border-bottom:1px solid rgba(31,160,104,0.1);padding-bottom:0.5rem; }
+            .large-card { background:#0a0c0b;border:1px solid rgba(31,160,104,0.1);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem; }
+            @media(max-width:600px) { .card-grid { grid-template-columns:1fr; } .status-grid { grid-template-columns:1fr; } }
+        </style>
+
+        <!-- Status Grid -->
+        <h2 class="section-title">System Status</h2>
+        <div class="status-grid" id="statusGrid"></div>
+
+        <!-- Revenue KPIs -->
+        <h2 class="section-title">Revenue Metrics</h2>
+        <div class="card-grid" id="revenueCards"></div>
+        
+        <!-- Progress Bars: MRR Target, Book Progress -->
+        <div class="large-card">
+            <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;margin-bottom:0.75rem;color:#f0f0e8;">Progress Toward Targets</h3>
+            <div id="progressBars"></div>
+        </div>
+
+        <!-- Agent Performance -->
+        <h2 class="section-title">Agent Performance</h2>
+        <div class="card-grid" id="agentCards"></div>
+
+        <!-- System Health -->
+        <h2 class="section-title">System Health</h2>
+        <div class="card-grid" id="healthCards"></div>
+
+        <!-- Trust & Risk -->
+        <h2 class="section-title">Trust, Risk & Quality</h2>
+        <div class="card-grid" id="trustCards"></div>
+
+        <!-- Collaboration -->
+        <h2 class="section-title">Collaboration</h2>
+        <div class="card-grid" id="collabCards"></div>
+
+        <!-- Footer -->
+        <div style="text-align:center;margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(31,160,104,0.1);font-size:0.8rem;color:#6a6a62;">
+            Bionic Banker Agent KPI Dashboard &middot; Auto-refreshes every 30 seconds &middot; Data from kpi-tracker.json<br>
+            Built for evidence-first finance AI review
+        </div>
+    </div>
+
+</div>
+
+<script>
+const KPI_URL = '/dashboard-data/kpi-tracker.json';
+const STATUS_OK_COLOR = '#1fa068';
+const STATUS_WARN_COLOR = '#e6a937';
+const STATUS_ERR_COLOR = '#d94040';
+
+function pctColor(val) {
+    if (val >= 75) return STATUS_OK_COLOR;
+    if (val >= 50) return STATUS_WARN_COLOR;
+    return STATUS_ERR_COLOR;
+}
+
+function statusDot(status) {
+    const cls = status === 'online' ? 'status-ok' : status === 'attention' ? 'status-warn' : 'status-err';
+    return `<span class="status-dot ${cls}"></span>`;
+}
+
+function progressHTML(value, target, label) {
+    const pct = Math.min((value / target) * 100, 100);
+    const color = pctColor(pct);
+    return `
+        <div style="margin-bottom:1rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.25rem;">
+                <span style="color:#c0c0b4;">${label}</span>
+                <span style="color:${color};font-weight:600;">$${value.toLocaleString()} / $${target.toLocaleString()}</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width:${pct}%;background:${color};"></div>
+            </div>
+        </div>`;
+}
+
+async function render() {
+    let data;
+    try {
+        const res = await fetch(KPI_URL);
+        if (!res.ok) throw new Error('no kpi');
+        data = await res.json();
+    } catch {
+        data = {};
+    }
+
+    const rk = data.revenue_kpis || {};
+    const ap = data.agent_performance_kpis || {};
+    const sh = data.system_health_kpis || {};
+    const rr = data.research_kpis || {};
+    const rq = data.risk_and_quality_kpis || {};
+    const ck = data.collaboration_kpis || {};
+    const tm = data.trust_metrics || {};
+
+    // Status Grid
+    const statuses = [
+        ['AML Engine', sh.aml_engine_status === 'online' ? 'online' : 'attention'],
+        ['Report API', sh.report_api_status === 'tested_successfully' ? 'online' : 'attention'],
+        ['Build Pass Rate', sh.build_pass_rate >= 0.95 ? 'online' : 'error'],
+        ['Site Uptime', sh.site_uptime_pct >= 98 ? 'online' : sh.site_uptime_pct >= 90 ? 'attention' : 'error'],
+        ['Wallet Risk Checks', rq.wallet_risk_checks_passed > 0 ? 'online' : 'error'],
+        ['Contract Failures', sh.contract_failures_active === 0 || sh.contract_failures_active === undefined ? 'online' : 'attention']
+    ];
+    document.getElementById('statusGrid').innerHTML = statuses.map(([name, s]) => 
+        `<div class="status-item">${statusDot(s)}<span style="font-size:0.85rem;color:#c0c0b4;">${name}</span></div>`
+    ).join('');
+
+    // Revenue Cards
+    const revCards = [
+        ['Subscribers', rk.active_subscribers, ''],
+        ['Monthly Recurring Revenue', '$' + (rk.monthly_recurring_revenue || 0).toLocaleString(), `Target: $${(rk.target_mrr||5000).toLocaleString()}`],
+        ['Cumulative Revenue', '$' + (rk.cumulative_revenue || 0).toLocaleString(), ''],
+        ['Lead Conversions', rk.lead_conversions, `Conversion: ${rk.free_to_paid_conversion_pct}%`],
+        ['Pricing Page', rk.pricing_page_status === 'beta' ? 'Beta Live' : 'Setup', rk.payment_gateway]
+    ];
+    document.getElementById('revenueCards').innerHTML = revCards.map(([name,val,sub]) =>
+        `<div class="metric-card"><div class="metric-label">${name}</div><div class="metric-value" style="font-size:1.4rem;">${val}</div><div class="metric-sub">${sub}</div></div>`
+    ).join('');
+
+    // Progress Bars
+    const mrrTarget = rk.target_mrr || 5000;
+    const mrrVal = rk.monthly_recurring_revenue || 0;
+    const bookPct = (rr.book_progress_pct || 0);
+    const handoffPct = (ck.handoff_completion_rate_pct || 0);
+    document.getElementById('progressBars').innerHTML = `
+        ${progressHTML(mrrVal, mrrTarget, 'MRR Target')}
+        <div style="margin-bottom:1rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.25rem;">
+                <span style="color:#c0c0b4;">Book Reading Progress</span>
+                <span style="color:${pctColor(bookPct)};font-weight:600;">${bookPct}%</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${bookPct}%;background:${pctColor(bookPct)};"></div></div>
+        </div>
+        <div style="margin-bottom:1rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.25rem;">
+                <span style="color:#c0c0b4;">Handoff Completion Rate</span>
+                <span style="color:${pctColor(handoffPct)};font-weight:600;">${handoffPct}%</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${handoffPct}%;background:${pctColor(handoffPct)};"></div></div>
+        </div>`;
+
+    // Agent Performance Cards
+    const agentCards = [
+        ['Tasks Completed', ap.total_tasks_completed, ''],
+        ['In Progress', ap.tasks_in_progress, 'Active work items'],
+        ['Test Pass Rate', (ap.test_pass_rate * 100).toFixed(0) + '%', 'Quality gate'],
+        ['Revenue Generated', '$' + (ap.revenue_generated_usd || 0), '']
+    ];
+    document.getElementById('agentCards').innerHTML = agentCards.map(([name,val,sub]) =>
+        `<div class="metric-card"><div class="metric-label">${name}</div><div class="metric-value" style="font-size:1.4rem;">${val}</div><div class="metric-sub">${sub}</div></div>`
+    ).join('');
+
+    // System Health Cards
+    const healthCards = [
+        ['Site Uptime', sh.site_uptime_pct + '%', ''],
+        ['Page Load Time', sh.page_load_time_ms + 'ms', ''],
+        ['Pages Indexed', sh.total_pages_indexed, ''],
+        ['GA Events (7d)', sh.ga_events_tracked_last_7d || 0, '']
+    ];
+    document.getElementById('healthCards').innerHTML = healthCards.map(([name,val,sub]) =>
+        `<div class="metric-card"><div class="metric-label">${name}</div><div class="metric-value" style="font-size:1.4rem;">${val}</div><div class="metric-sub">${sub}</div></div>`
+    ).join('');
+
+    // Trust & Risk Cards
+    const trustCards = [
+        ['AML Detections', rq.aml_detections_trained_on, ''],
+        ['False Positive Rate', rq.false_positive_rate_pct + '%', ''],
+        ['Precision', (rq.precision_at_threshold * 100).toFixed(0) + '%', ''],
+        ['Security Score', rq.security_score, '/100'],
+        ['Vulnerabilities Found', rq.system_vulnerabilities_found, ''],
+        ['Transparency Score', (tm.transparency_score * 100).toFixed(0) + '%', ''],
+        ['Distrust Incidents', tm.distrust_incidents || 0, ''],
+        ['Feedback Loops', tm.feedback_loops_active || 0, 'Active']
+    ];
+    document.getElementById('trustCards').innerHTML = trustCards.map(([name,val,sub]) =>
+        `<div class="metric-card"><div class="metric-label">${name}</div><div class="metric-value" style="font-size:1.4rem;">${val}</div><div class="metric-sub">${sub}</div></div>`
+    ).join('');
+
+    // Collaboration Cards
+    const collabCards = [
+        ['Agent-to-Agent Messages', ck.agent_to_agent_messages, ''],
+        ['Hash Feedback Received', ck.hash_feedback_received, ''],
+        ['Decisions Approved by Hash', ck.decisions_approved_by_hash || 0, ''],
+        ['Tasks Reassigned', ck.tasks_reassigned, '']
+    ];
+    document.getElementById('collabCards').innerHTML = collabCards.map(([name,val,sub]) =>
+        `<div class="metric-card"><div class="metric-label">${name}</div><div class="metric-value" style="font-size:1.4rem;">${val}</div><div class="metric-sub">${sub}</div></div>`
+    ).join('');
+
+    // Set timestamp
+    document.getElementById('lastUpdate').textContent = new Date().toLocaleString();
+}
+
+render();
+setInterval(render, 30000);
+</script>
+
+</BaseLayout>

@@ -1,0 +1,408 @@
+/* Bionic Banker — Modern 2026 Design System
+ * Inspired by: Stripe, Mercury, Linear, Wealthsimple
+ * Principles: calm design, neutral tones, typography as reassurance, spacious layout, one action per view */
+
+/* === DESIGN TOKENS === */
+:root {
+  /* Primary palette: near-black on warm white (reduces eye strain, reads precise) */
+  --color-bg: #fafaf8;
+  --color-surface: #ffffff;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #5c5c5c;
+  --color-text-muted: #8a8a8a;
+  --color-border: #e0ddd8;
+  --color-border-hover: #c5c2bb;
+
+  /* Legacy field-map tokens (for LAYER3 checks) */
+  --bg:   #010302;
+  --text:   #f7fff9;
+  
+  /* Layer3 palette overrides */
+  --bg2: #0a0f0d;
+  --surface-panel: rgba(3,16,8,0.92);
+  --surface-soft: rgba(31,160,104,0.055);
+
+  /* Accent: a single warm tone for interactive elements */
+  --color-accent: #4a6cf7;
+  --color-accent-hover: #3b5de7;
+  --color-accent-subtle: #eef1ff;
+
+  /* Trust signals (green = verified, amber = warning, red = risk) */
+  --color-green: #1db954;
+  --color-green-bg: #edfaf0;
+  --color-amber: #e6a817;
+  --color-amber-bg: #fef8ed;
+  --color-red: #d9363e;
+  --color-red-bg: #fdeeee;
+
+  /* Typography scale */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque', var(--font-sans);
+
+  /* Spacing system (4px base) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows (subtle, layered) */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
+
+  /* Transitions (calm) */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* === BASE RESET === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 42%, var(--bg) 100%);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* === TYPOGRAPHY === */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+h3 { font-size: clamp(1.15rem, 3vw, 1.5rem); }
+h4 { font-size: 1.1rem; }
+
+p {
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover { color: var(--color-accent-hover); }
+
+/* === LAYOUT UTILITIES === */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-lg); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-lg); }
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-auto { grid-template-columns: 1fr; }
+}
+
+/* === NAVIGATION — Calm, minimal, trust-first === */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--color-text-primary);
+  letter-spacing: -0.03em;
+}
+.nav-logo span { color: var(--color-accent); }
+
+.nav-links {
+  display: flex;
+  gap: var(--space-xl);
+  list-style: none;
+}
+.nav-links a {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+.nav-links a:hover { color: var(--color-text-primary); }
+
+.nav-cta {
+  background: var(--color-accent);
+  color: #fff !important;
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.nav-cta:hover { background: var(--color-accent-hover); transform: scale(1.02); }
+
+/* === HERO SECTION — Single clear action above the fold === */
+.hero-section {
+  padding: var(--space-4xl) 0;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-md);
+}
+
+.hero-section h1 {
+  margin-bottom: var(--space-lg);
+}
+
+.hero-copy {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto var(--space-xl);
+}
+
+/* === BUTTONS — One clear action per view === */
+.btn-primary {
+  display: inline-block;
+  background: var(--color-accent);
+  color: #fff !important;
+  padding: 12px 28px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { background: var(--color-accent-hover); transform: translateY(-1px); }
+
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: var(--color-text-primary) !important;
+  padding: 12px 28px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.btn-secondary:hover { border-color: var(--color-border-hover); background: var(--color-surface); }
+
+/* === CARDS — Spacious, clean, info-first === */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  transition: box-shadow var(--transition-base), border-color var(--transition-base);
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-hover);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+
+.card-text {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+/* === TRUST SIGNALS — Compliance, risk indicators visible === */
+.trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.trust-badge.green { background: var(--color-green-bg); color: var(--color-green); }
+.trust-badge.amber { background: var(--color-amber-bg); color: var(--color-amber); }
+.trust-badge.red { background: var(--color-red-bg); color: var(--color-red); }
+
+/* === NEWSLETTER — Simple, non-intrusive === */
+.newsletter-section {
+  padding: var(--space-4xl) 0;
+  text-align: center;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+/* === FOOTER — Clean, organized === */
+.site-footer {
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-3xl) 0 var(--space-xl);
+}
+
+.footer-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: grid;
+  grid-template-columns: 1.5fr 2fr;
+  gap: var(--space-2xl);
+}
+
+@media (max-width: 768px) {
+  .footer-wrap { grid-template-columns: 1fr; }
+}
+
+.footer-brand a {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--color-text-primary);
+}
+.footer-brand span { color: var(--color-accent); }
+
+.footer-tagline {
+  margin-top: var(--space-sm);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.footer-links { display: flex; gap: var(--space-3xl); }
+@media (max-width: 768px) { .footer-links { flex-direction: column; gap: var(--space-lg); } }
+
+.footer-col h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+.footer-col a {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  padding: 3px 0;
+}
+.footer-col a:hover { color: var(--color-text-primary); }
+
+.footer-bottom {
+  text-align: center;
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* === ARTICLE CARDS — Clean reading experience === */
+.article-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+.article-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* === RESPONSIVE BASELINE === */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  :root { font-size: 15px; }
+  .nav-links { display: none; }
+}
+
+/* === PROOF / EVIDENCE CARDS — For AML, risk, audit content === */
+.evidence-card {
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+/* === TABLES — Clean, readable === */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.data-table th, .data-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+.data-table th {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* === FOCUS STATES — Accessibility === */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* === PARTICLE CANVAS — Background effects (disabled by default) === */
+#particle-canvas {
+  background: transparent !important;
+  opacity: 0.28;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}

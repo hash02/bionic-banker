@@ -17,8 +17,8 @@ const globalCssVersion = 'mobile-article-overflow-8b71c42e';
 const hiddenPublicRoutes = [
   '/signals/', '/risk-evidence/', '/risk-evidence-overview/', '/ai-governance/', '/reports/',
   '/system-map/', '/start-here/', '/apps/', '/intelligence/', '/dashboard/',
-  '/proof/', '/evidence/', '/gaps/', '/investigate/', '/learn/', '/world-map/', '/updates/'
-];
+  '/proof/', '/evidence/', '/gaps/', '/investigate/', '/learn/', '/world-map/', '/updates/',
+  '/kpi-dashboard/', '/portfolio/', '/report/', '/status/'];
 const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === route || Astro.url.pathname.startsWith(route));
 ---
 <!DOCTYPE html>
@@ -97,8 +97,9 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
   ) : null}
 
   <!-- Styles -->
-  <link rel="stylesheet" href={`/styles/global.css?v=${globalCssVersion}`} />
+  <style>body,html{background:#010302}canvas{background:transparent}</style>
   <link rel="stylesheet" href={`${relativeAssetRoot}styles/global.css?v=${globalCssVersion}`} />
+  <link rel="stylesheet" href={`${relativeAssetRoot}styles/tokens-2026.css`} />
 
   <!-- Lottie player (custom element, defer safe) -->
   <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>

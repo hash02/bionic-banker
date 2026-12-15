@@ -1,0 +1,100 @@
+---
+// Footer component — clean, organized, trust signals visible
+import '../styles/global.css';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-wrap">
+      <div class="footer-brand-col">
+        <div class="footer-brand">bionic<span>banker</span></div>
+        <p class="footer-tagline">Mapping AI systems, risk signals, and source trails.</p>
+        <p class="footer-tagline" style="margin-top: 8px;">All content is educational. Not financial advice.</p>
+      </div>
+      <div class="footer-links-col">
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Content</h4>
+            <a href="/blog/">Blog</a>
+            <a href="/articles/">Articles</a>
+            <a href="/ai-models/">AI Models</a>
+          </div>
+          <div class="footer-col">
+            <h4>Projects</h4>
+            <a href="/projects/">Projects</a>
+            <a href="/system-map/">System Map</a>
+            <a href="/ai-intelligence/">AI Intelligence</a>
+          </div>
+          <div class="footer-col">
+            <h4>About</h4>
+            <a href="/about/">About</a>
+            <a href="/contact/">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2023 Bionic Banker. All rights reserved. This site publishes educational content only.
+    </div>
+  </div>
+</footer>
+
+<style is:global>
+.footer-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 72px var(--space-lg) 32px;
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  gap: var(--space-2xl);
+}
+
+@media (max-width: 768px) {
+  .footer-wrap { grid-template-columns: 1fr; }
+}
+
+.footer-brand a, .footer-brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--color-text-primary) !important;
+}
+.footer-brand span { color: var(--color-accent) !important; }
+
+.footer-tagline {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.footer-links-col .footer-links { display: flex; gap: var(--space-3xl); }
+@media (max-width: 768px) {
+  .footer-links-col .footer-links { flex-direction: column; gap: var(--space-lg); }
+}
+
+.footer-col h4 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+.footer-col a {
+  display: block;
+  color: var(--color-text-secondary) !important;
+  font-size: 0.9rem;
+  padding: 4px 0;
+  transition: color var(--transition-fast);
+}
+.footer-col a:hover { color: var(--color-text-primary) !important; }
+
+.footer-bottom {
+  text-align: center;
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+</style>
