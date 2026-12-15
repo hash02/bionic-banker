@@ -4,13 +4,13 @@ description: "Enter a wallet address and run NEXUS-RISK detection rules against 
 ---
 
 <style>
-  body { font-family: system-ui; max-width: 800px; margin: 0 auto; padding: 2rem; background: #0d117; color: #c9d1d9; }
+  body { font-family: system-ui; max-width: 800px; margin: 0 auto; padding: 2rem; background: #0d1117; color: #c9d1d9; }
   h1 { color: #58a6ff; }
   h2 { color: #58a6ff; margin-top: 1.5rem; }
   .card { background: #161b22; padding: 1.5rem; margin: 1rem 0; border-left: 4px solid #58a6ff; }
   .card.warning { border-left-color: #f0883e; }
   .card.critical { border-left-color: #f85149; }
-  input[type="text"] { background: #0d117; border: 1px solid #30363d; color: #c9d1d9; padding: 0.75rem; font-size: 1rem; width: 100%; border-radius: 4px; box-sizing: border-box; }
+  input[type="text"] { background: #0d1117; border: 1px solid #30363d; color: #c9d1d9; padding: 0.75rem; font-size: 1rem; width: 100%; border-radius: 4px; box-sizing: border-box; }
   button { background: #238636; color: white; border: none; padding: 0.75rem 1.5rem; font-size: 1rem; cursor: pointer; border-radius: 4px; margin-top: 0.5rem; }
   button:hover { background: #2ea043; }
   button:disabled { background: #6e7681; cursor: not-allowed; }
@@ -21,11 +21,11 @@ description: "Enter a wallet address and run NEXUS-RISK detection rules against 
   .tag.low { background: #58a6ff33; color: #58a6ff; }
   .tag.clean { background: #2ea04333; color: #2ea043; }
   .flag-list { list-style: none; padding: 0; }
-  .flag-list li { padding: 0.75rem; margin: 0.5rem 0; background: #0d117; border-radius: 4px; }
-  pre { background: #0d117; padding: 1rem; border-radius: 4px; overflow-x: auto; font-size: 0.9rem; }
+  .flag-list li { padding: 0.75rem; margin: 0.5rem 0; background: #0d1117; border-radius: 4px; }
+  pre { background: #0d1117; padding: 1rem; border-radius: 4px; overflow-x: auto; font-size: 0.9rem; }
 </style>
 
-<h1>NEXUS-RISK — AML Report Engine</h1>
+<h1>NEXUS-RISK: AML Report Engine</h1>
 <p>Enter a wallet address below to check against our local detection engine.</p>
 
 <div class="card">
@@ -160,7 +160,7 @@ async function runAnalysis() {
     const offlineOutput = `=== NEXUS-RISK Report ===\nWallet: ${input}\nStatus: Engine Not Running\n\nThe local AML report engine (report_api.py) is not currently running.\nStart it with:\n  cd gem1st/repos/aml-wallet-report\n  uvicorn report_api:app --host 0.0.0.0 --port 8001 --reload\n\nOr visit the API directly at:\n  http://127.0.0.1:8001/healthz`;
     document.getElementById('report-output').textContent = offlineOutput;
     document.getElementById('results').style.display = 'block';
-    status.textContent = 'Local AML engine is offline — start it to run analysis.';
+    status.textContent = 'Local AML engine is offline; start it to run analysis.';
   }
 
   btn.disabled = false;
