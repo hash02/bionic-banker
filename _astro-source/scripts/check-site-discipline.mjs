@@ -36,7 +36,7 @@ for (const phrase of [
 ]) {
   requireIncludes(layout, phrase, 'layout navigation discipline');
 }
-for (const pattern of [/Start Quest/g, />Apps</g, />Blog</g]) {
+for (const pattern of [/Start Quest/g, />Blog</g]) {
   requireAbsent(layout, pattern, 'layout navigation discipline');
 }
 

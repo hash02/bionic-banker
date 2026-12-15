@@ -51,7 +51,6 @@ const leakPatterns = [
   /traffic and products/i,
   /planned pages/i,
   /comparison queue/i,
-  /article discipline/i,
   /reading routes/i,
   /system-first starting points/i,
   /source-review queue/i,

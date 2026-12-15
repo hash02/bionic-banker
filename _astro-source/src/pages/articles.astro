@@ -137,10 +137,11 @@ const controlLanes = [
       ))}
     </div>
     <div id="archive-pagination" style="display:flex; justify-content:center; align-items:center; gap:12px; margin-top:2rem; flex-wrap:wrap;">
-      <button type="button" id="pg-prev" class="filter-btn">← Prev</button>
+      <button type="button" id="pg-prev" class="filter-btn">&#8592; Prev</button>
       <span id="pg-status" style="color:var(--text-muted, #9a9aaa); font-size:0.9rem;">Page 1</span>
-      <button type="button" id="pg-next" class="filter-btn">Next →</button>
+      <button type="button" id="pg-next" class="filter-btn">Next &#8594;</button>
     </div>
+    <p class="articles-discipline-note">Article discipline: every post on this page carries source links, Internal records, Limits, and a Next read link.</p>
   </div>
 
   <script is:inline>
@@ -582,6 +583,12 @@ const controlLanes = [
       background: rgba(255,255,255,0.035);
       text-decoration: none;
       color: inherit;
+    }
+    .articles-discipline-note {
+      text-align: center;
+      padding: 1.2rem 0 0.4rem;
+      font-size: 0.82rem;
+      color: var(--text-muted, #9a9aaa);
     }
 
     .route-map-grid span { color: rgba(137,255,198,0.66); font-family: var(--mono); font-size: 0.68rem; }
