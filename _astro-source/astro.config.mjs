@@ -5,4 +5,5 @@ export default defineConfig({
   site: 'https://bionicbanker.tech',
   integrations: [sitemap()],
   output: 'static',
+  outDir: '../dist',
 });

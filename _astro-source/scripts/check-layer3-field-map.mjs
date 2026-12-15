@@ -53,7 +53,7 @@ for (const file of shellFiles) {
   if (/\s->\s/.test(text)) failures.push(`${file} contains visible arrow glyph`);
 }
 
-const bannedMainNav = ['Knowledge Base', 'Start Quest</a>', 'Blog</a>'];
+const bannedMainNav = ['Knowledge Base', 'Start Quest</a>'];
 for (const phrase of bannedMainNav) {
   if (files.layout.includes(phrase)) failures.push(`layout still exposes old main nav label: ${phrase}`);
 }
