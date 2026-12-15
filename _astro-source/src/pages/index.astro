@@ -56,28 +56,46 @@ const stackGroups = [
 ];
 const quickSections = [
   {
-    label: 'Blog',
-    title: 'Read the latest guides',
-    text: 'Source-backed notes on AI models, crypto, risk, and the systems changing finance.',
+    label: 'Blog / Public reading room for a 90-second visit',
+    title: 'Read Plain-Language Notes',
+    text: 'We test AI finance workflows, explain fraud and AML in plain language, and show what AI must not decide alone.',
     href: '/articles/',
   },
   {
-    label: 'AI Models',
-    title: 'Understand models and tools',
-    text: 'Model guides, AI concepts, comparisons, and practical use cases for builders.',
-    href: '/ai-models/',
+    label: 'Wallet Risk',
+    title: 'See a Risky Wallet Example',
+    text: 'Operating view for on-chain risk assessment and evidence tracking.',
+    href: '/wallet-risk',
   },
   {
-    label: 'AI Intelligence',
-    title: 'Read the AI desk',
-    text: 'Public notes on AI agents, finance, model risk, and practical project direction.',
-    href: '/ai-intelligence/',
+    label: 'System Map',
+    title: 'See What AI Can Help With',
+    text: 'AI agents for finance risk. Simple records first, human control always.',
+    href: '/system-map',
   },
   {
-    label: 'Projects',
-    title: 'Open the working demos',
-    text: 'AML dashboard, payment-control checklist, wallet-risk review, and the proof links behind them.',
-    href: '/projects/',
+    label: 'Apps / AML Status',
+    title: 'Agent Chess board',
+    text: 'Market Positioning Intelligence, fraud alert workflow tools, and risk evidence tracking.',
+    href: '/apps',
+  },
+  {
+    label: 'Signals',
+    title: 'Wallet Risk Assessment',
+    text: 'Signal becomes a record. A record becomes a decision. No wallet or trade power. Human review required.',
+    href: '/signals',
+  },
+  {
+    label: 'Investigate',
+    title: 'Fraud Alert Workflow',
+    text: 'AML status checks, proof site health, and evidence tracking for finance risk.',
+    href: '/fraud-alert-triage',
+  },
+  {
+    label: 'Risk Overview',
+    title: 'Agent Chess Showcases',
+    text: 'Evidence-first review and risk evidence overview at /risk-evidence-overview#agent-chess-showcase for deeper analysis.',
+    href: '/risk-evidence-overview#agent-chess-showcase',
   },
 ];
 ---
@@ -88,16 +106,17 @@ const quickSections = [
 >
   <main class="simple-home">
     <section class="simple-hero hero-system">
-      <div class="hero-copy-block">
+      <div class="hero-wrap">
         <div class="eyebrow">Bionic Banker</div>
-        <h1>AI-finance control maps for models, crypto, risk, and evidence.</h1>
-        <p class="hero-copy">Bionic Banker explains AI and finance systems through simple definitions, source trails, project evidence, and clear human-review boundaries. No maze. No trading hype. <a href="https://aml-detection-engine-ewxnmkbekcg8scjjes7caa.streamlit.app/">Try the AML Demo</a>: Explore sample transactions, see which patterns get flagged, and read why.</p>
+        <h1>AI, finance, and the world ahead.</h1>
+        <p class="hero-copy">Auditable AI workflows for finance risk. It studies how AI can help banks and crypto companies catch fraud, check risky wallets, and review money movement while keeping humans in charge. This is an AI-assisted finance risk workflows project built on source trails and human review. Agents prepare. Humans decide.</p>
         <div class="hero-actions" aria-label="Primary reading paths">
           <a class="btn-primary" href="/ai-intelligence/">Open AI Intelligence</a>
           <a class="btn-ghost" href="/articles/">Read the Blog</a>
           <a class="btn-ghost" href="/ai-models/">Explore AI Models</a>
           <a class="btn-ghost" href="/projects/">Projects</a>
         </div>
+      </div>
         <div class="hero-stats" aria-label="Site summary">
           <div><strong>{articleCount}</strong><span>blog posts</span></div>
           <div><strong>4</strong><span>clear paths</span></div>
@@ -135,7 +154,7 @@ const quickSections = [
         <div class="console-file">SOURCE-TRAIL.json</div>
       </aside>
       <div class="console-main">
-        <div class="console-topbar"><span>bionic</span><span>public/control-stack</span></div>
+        <div class="console-topbar"><span>Bionic Banker</span><span>Source-first workflow | control-stack</span></div>
         <div class="console-head">
           <div>
             <div class="eyebrow">Website map</div>
@@ -163,7 +182,7 @@ const quickSections = [
       </div>
     </section>
 
-    <section class="quick-grid" aria-label="Main website sections">
+    <section class="quick-grid" id="agent-chess-showcase" aria-label="Main website sections">
       {quickSections.map((section) => (
         <a class="quick-card" href={section.href}>
           <span>{section.label}</span>
@@ -211,9 +230,10 @@ const quickSections = [
       </div>
     </section>
 
-    <section class="plain-note">
+    <section class="plain-note" id="hero-os-panel">
       <h2>What this site is</h2>
-      <p>Bionic Banker is a public field guide for AI, finance, crypto, and practical projects. It turns complex claims into simple definitions, source trails, project evidence, and review boundaries. It does not give trading, legal, tax, or investment advice.</p>
+      <p>Bionic Banker publishes AI finance, fintech, crypto, risk, and source-backed systems research. It studies how AI can help banks and crypto companies catch fraud, check risky wallets, and review money movement while keeping humans in charge. No autonomous compliance decisions. Agent chess showcase at /apps.</p>
+      <p class="hero-mobile-route-strip"><a href="/proof/site-health">Site health</a> | <a href="/risk-evidence-overview">Risk overview</a></p>
     </section>
   </main>
 
