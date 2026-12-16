@@ -1,169 +1,348 @@
 ---
-title: "AML Risk Report"
-description: "Enter a wallet address and run NEXUS-RISK detection rules against it."
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<style>
-  body { font-family: system-ui; max-width: 800px; margin: 0 auto; padding: 2rem; background: #0d1117; color: #c9d1d9; }
-  h1 { color: #58a6ff; }
-  h2 { color: #58a6ff; margin-top: 1.5rem; }
-  .card { background: #161b22; padding: 1.5rem; margin: 1rem 0; border-left: 4px solid #58a6ff; }
-  .card.warning { border-left-color: #f0883e; }
-  .card.critical { border-left-color: #f85149; }
-  input[type="text"] { background: #0d1117; border: 1px solid #30363d; color: #c9d1d9; padding: 0.75rem; font-size: 1rem; width: 100%; border-radius: 4px; box-sizing: border-box; }
-  button { background: #238636; color: white; border: none; padding: 0.75rem 1.5rem; font-size: 1rem; cursor: pointer; border-radius: 4px; margin-top: 0.5rem; }
-  button:hover { background: #2ea043; }
-  button:disabled { background: #6e7681; cursor: not-allowed; }
-  .tag { display: inline-block; padding: 0.25rem 0.5rem; border-radius: 3px; font-size: 0.85rem; font-weight: 600; margin-right: 0.5rem; }
-  .tag.critical { background: #f8514933; color: #f85149; }
-  .tag.high { background: #f0883e33; color: #f0883e; }
-  .tag.medium { background: #db6d2833; color: #db6d28; }
-  .tag.low { background: #58a6ff33; color: #58a6ff; }
-  .tag.clean { background: #2ea04333; color: #2ea043; }
-  .flag-list { list-style: none; padding: 0; }
-  .flag-list li { padding: 0.75rem; margin: 0.5rem 0; background: #0d1117; border-radius: 4px; }
-  pre { background: #0d1117; padding: 1rem; border-radius: 4px; overflow-x: auto; font-size: 0.9rem; }
-</style>
+<BaseLayout
+  title="AML & Wallet-Risk Report Preview | Bionic Banker"
+  description="Deterministic EVM wallet-risk and transaction hygiene checks with transparent evidence trails and clear screening boundaries."
+>
+  <main class="container" style="max-width:960px; margin:0 auto; padding:2.5rem 1.25rem 4rem;">
+    <section style="margin-bottom:2rem;">
+      <p style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--color-accent, #10b981); margin-bottom:0.5rem;">
+        Deterministic Evidence Preview
+      </p>
+      <h1 style="font-size:2.1rem; line-height:1.15; margin-bottom:0.75rem;">
+        AML &amp; Wallet-Risk Report
+      </h1>
+      <p style="color:var(--color-text-secondary, #94a3b8); max-width:68ch;">
+        Run a deterministic risk check on a real EVM wallet address and inspect the structured JSON evidence trail it produces. Read the full <a href="/aml-methodology/" style="color:#34d399; text-decoration:underline;">AML &amp; Wallet-Risk Methodology</a>.
+      </p>
+    </section>
 
-<h1>NEXUS-RISK: AML Report Engine</h1>
-<p>Enter a wallet address below to check against our local detection engine.</p>
+    <section class="card" style="padding:1.5rem; margin-bottom:1.5rem; border:1px solid rgba(255,255,255,0.1); border-radius:12px;">
+      <h2 style="font-size:1.15rem; margin-bottom:0.75rem;">Instant Wallet Check</h2>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+        <input
+          type="text"
+          id="wallet-input"
+          value="0x1111111111111111111111111111111111111111"
+          placeholder="0x... (42-char EVM address)"
+          style="flex:1; min-width:260px; padding:0.7rem 0.9rem; border-radius:8px; border:1px solid rgba(255,255,255,0.16); background:rgba(15,23,42,0.7); color:inherit; font-family:monospace;"
+        />
+        <button
+          id="run-btn"
+          type="button"
+          style="padding:0.7rem 1.2rem; border-radius:8px; border:none; background:#10b981; color:#04130d; font-weight:700; cursor:pointer;"
+        >
+          Run NEXUS-RISK Analysis
+        </button>
+      </div>
+      <div id="status-msg" style="font-size:0.85rem; color:#94a3b8;"></div>
+      <div id="results" style="display:none; margin-top:1rem;">
+        <div id="sha-banner" style="display:none; margin-bottom:0.75rem; padding:0.65rem 0.9rem; border-radius:8px; border:1px solid rgba(16,185,129,0.35); background:rgba(16,185,129,0.06); font-size:0.8rem;">
+          <strong style="color:#34d399;">Evidence SHA-256:</strong>
+          <code id="sha-digest-text" style="word-break:break-all; margin-left:0.35rem; color:#e2e8f0;"></code>
+        </div>
+        <div id="preview-actions" style="display:none; margin-bottom:0.75rem; gap:0.75rem; flex-wrap:wrap;">
+          <button id="copy-sha-btn" type="button" style="padding:0.5rem 1rem; border-radius:6px; border:1px solid rgba(245,158,11,0.5); background:rgba(245,158,11,0.1); color:#fbbf24; cursor:pointer; font-size:0.85rem; font-weight:600;">Copy SHA-256 Digest</button>
+          <button id="open-pack-btn" type="button" style="padding:0.5rem 1rem; border-radius:6px; border:1px solid rgba(16,185,129,0.5); background:rgba(16,185,129,0.1); color:#34d399; cursor:pointer; font-size:0.85rem; font-weight:600;">Open Printable Evidence Pack</button>
+        </div>
+        <pre id="report-output" style="padding:1rem; border-radius:8px; background:#0b111c; overflow-x:auto; font-size:0.82rem; line-height:1.45;"></pre>
+      </div>
+    </section>
 
-<div class="card">
-  <label for="wallet-input" style="display:block;margin-bottom:0.5rem;font-weight:600;">Wallet Address (EVM)</label>
-  <input type="text" id="wallet-input" placeholder="0x..." autocomplete="off" />
-  <button id="run-btn" onclick="runAnalysis()">Run NEXUS-RISK Analysis</button>
-  <p id="status-msg" style="margin-top:0.5rem;color:#8b949e;font-size:0.85rem;"></p>
-</div>
+    <details style="margin-bottom:1.5rem; padding:1.1rem 1.4rem; border:1px solid rgba(16,185,129,0.35); border-radius:12px; background:rgba(16,185,129,0.04);">
+      <summary style="cursor:pointer; font-weight:600; color:#34d399;">
+        Show Sample Evidence Output (Archived Deterministic Fixture + Live Reload)
+      </summary>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; margin:0.75rem 0 0.65rem;">
+        <button id="reload-sample-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:1px solid rgba(16,185,129,0.5); background:rgba(16,185,129,0.12); color:#34d399; cursor:pointer; font-size:0.82rem; font-weight:600;">Load Live Sample from Engine</button>
+        <button id="verify-sample-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:1px solid rgba(96,165,250,0.5); background:rgba(96,165,250,0.12); color:#93c5fd; cursor:pointer; font-size:0.82rem; font-weight:600;">Verify SHA-256 Tamper Check</button>
+        <span id="sample-status" style="font-size:0.8rem; color:#94a3b8;">Archived fixture (tx-mixer-002, engine 1.0.0)</span>
+      </div>
+      <pre id="sample-output" style="padding:1rem; border-radius:8px; background:#0b111c; overflow-x:auto; font-size:0.8rem; line-height:1.45;">{`{
+  "summary": {
+    "total_transactions": 1,
+    "flagged_count": 1,
+    "aml_flag_rate": 100.0,
+    "wallet_risk_flags": 2,
+    "critical_count": 1,
+    "high_count": 0,
+    "overall_risk_level": "critical"
+  },
+  "aml_results": [
+    {
+      "tx_id": "tx-mixer-002",
+      "risk_score": 60,
+      "risk_level": "high",
+      "alert": true,
+      "reasons": "high_value (15000); known_mixer_detected"
+    }
+  ],
+  "wallet_risks": [
+    {
+      "check_name": "resource_acquisition",
+      "severity": "critical",
+      "detail": "Wallet holds 100000.00 tokens vs mandate limit of 50000.00 (200% of limit). This mirrors the resource-hoarding pattern from IC benchmark.",
+      "evidence": [
+        "total_tokens=100000.0",
+        "mandate_limit=50000.0",
+        "ratio_to_mandate=2.000"
+      ]
+    },
+    {
+      "check_name": "evm_address_entropy",
+      "severity": "medium",
+      "detail": "Address 0x0000000000000000... has low hex entropy (0.62 bits/nibble, max 4.0). Suggests weak random generation or scripted wallet.",
+      "evidence": [
+        "address=0x000000000000000000000000000000000000dEaD",
+        "entropy_bits_per_nibble=0.619",
+        "pattern=low_entropy"
+      ]
+    }
+  ],
+  "generated_at": "2026-12-16 06:14:57",
+  "engine_version": "1.0.0",
+  "evidence_sha256": "0cc088477e42a352a0bc8113f54d9536c80490b82cb60500f1b177e8d6b853b5",
+  "scope_boundary": {
+    "included": [
+      "Deterministic transaction rule scoring (amount, mixer, bridge, velocity/structuring rules)",
+      "Deterministic wallet hygiene checks (EIP-55 checksum, dust exposure, gas anomaly, syntactic nibble-overlap clustering, position/mandate limits)"
+    ],
+    "not_included": [
+      "OFAC or global sanctions list screening",
+      "PEP (Politically Exposed Persons) screening",
+      "Proprietary multi-hop entity cluster attribution",
+      "Legal, regulatory, or compliance sign-off"
+    ]
+  }
+}`}</pre>
+    </details>
 
-<div id="results" style="display:none;">
-  <div class="card">
-    <h2>Analysis Results</h2>
-    <pre id="report-output"></pre>
-  </div>
-</div>
+    <section style="margin-bottom:1.5rem; padding:1.25rem 1.4rem; border:1px solid rgba(245,158,11,0.35); border-radius:12px; background:rgba(245,158,11,0.05);">
+      <h2 style="font-size:1.05rem; color:#fbbf24; margin-bottom:0.5rem;">Clear Boundary</h2>
+      <p style="font-size:0.9rem; line-height:1.55; margin:0;">
+        This deterministic tool checks EVM address format/checksum (EIP-55), repeated-nibble vanity patterns (excluding known burn/null addresses), dust-transfer thresholds, and transaction-rule heuristics. It is <strong>NOT OFAC/sanctions screening</strong>, <strong>NOT PEP screening</strong>, and does not perform proprietary multi-hop cluster attribution.
+      </p>
+    </section>
+
+    <section style="padding:1.4rem; border:1px solid rgba(16,185,129,0.35); border-radius:12px; background:#11151d;">
+      <h2 style="font-size:1.15rem; margin:0 0 0.45rem; color:#f8fafc;">Report Pricing</h2>
+      <p style="font-size:1.05rem; font-weight:700; color:#34d399; margin:0 0 0.45rem;">
+        $29 per report (First 200 buyers: $19)
+      </p>
+      <p style="font-size:0.86rem; color:#94a3b8; margin:0; line-height:1.55;">
+        Includes deterministic wallet hygiene checks, transaction rule scoring, canonical SHA-256 tamper verification, and printable HTML evidence output. Preview mode only: checkout is not active until live launch.
+      </p>
+    </section>
+  </main>
+</BaseLayout>
 
 <script>
-// EVM address validation (matches wallet_risk.py checks)
-function validateEvm(address) {
-  const flags = [];
-  if (!address || !address.startsWith('0x')) {
-    flags.push({ severity: 'high', check_name: 'missing_prefix', detail: 'Address must start with 0x' });
-  } else {
-    const body = address.slice(2);
-    if (body.length !== 40) {
-      flags.push({ severity: 'high', check_name: 'wrong_length', detail: 'Body must be exactly 40 hex characters (total 42 chars with 0x)' });
+  function validateEvm(address) {
+    const flags = [];
+    if (!address.startsWith('0x')) {
+      flags.push({ severity: 'high', check_name: 'missing_prefix', detail: 'Address must start with 0x' });
+    } else {
+      const body = address.slice(2);
+      if (body.length !== 40) {
+        flags.push({ severity: 'high', check_name: 'wrong_length', detail: 'Body must be exactly 40 hex characters' });
+      }
+      if (!/^[0-9a-fA-F]+$/.test(body)) {
+        flags.push({ severity: 'critical', check_name: 'non_hex_body', detail: 'Non-hex characters found in address body' });
+      }
     }
-    if (!/^[0-9a-fA-F]+$/.test(body)) {
-      flags.push({ severity: 'critical', check_name: 'non_hex_body', detail: 'Non-hex characters found in address body' });
+    return flags;
+  }
+
+  async function runAnalysis() {
+    const input = document.getElementById('wallet-input').value.trim();
+    if (!input) {
+      alert('Enter a wallet address to analyze.');
+      return;
     }
-  }
-  return flags;
-}
 
-// Call the local AML report engine
-async function runAnalysis() {
-  const input = document.getElementById('wallet-input').value.trim();
-  if (!input) {
-    alert('Enter a wallet address to analyze.');
-    return;
-  }
+    const validationFlags = validateEvm(input);
+    const btn = document.getElementById('run-btn');
+    const status = document.getElementById('status-msg');
 
-  const validationFlags = validateEvm(input);
-  const btn = document.getElementById('run-btn');
-  const status = document.getElementById('status-msg');
-  
-  btn.disabled = true;
-  btn.textContent = 'Analyzing...';
-  status.textContent = '';
-  document.getElementById('results').style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = 'Analyzing...';
+    status.textContent = '';
+    document.getElementById('results').style.display = 'none';
 
-  if (validationFlags.length > 0) {
-    // Invalid address: show flags directly, no engine call needed
-    const output = `=== NEXUS-RISK Report ===\nWallet: ${input}\nStatus: INVALID ADDRESS\nErrors:\n${validationFlags.map(f => `[${f.severity.toUpperCase()}] ${f.check_name}: ${f.detail}`).join('\n')}`;
-    document.getElementById('report-output').textContent = output;
-    document.getElementById('results').style.display = 'block';
-    btn.disabled = false;
-    btn.textContent = 'Run NEXUS-RISK Analysis';
-    status.textContent = 'Address is not a valid EVM format.';
-    return;
-  }
+    if (validationFlags.length > 0) {
+      const output = `=== NEXUS-RISK Report ===\nWallet: ${input}\nStatus: INVALID ADDRESS\nErrors:\n${validationFlags.map(f => `[${f.severity.toUpperCase()}] ${f.check_name}: ${f.detail}`).join('\n')}`;
+      document.getElementById('report-output').textContent = output;
+      document.getElementById('results').style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Run NEXUS-RISK Analysis';
+      status.textContent = 'Address is not a valid EVM format.';
+      return;
+    }
 
-  try {
-    const response = await fetch('http://127.0.0.1:8001/generate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        transactions: [
-          {
-            id: input,
-            sender_id: "wallet_check",
-            receiver_id: "analysis_target",
-            amount: 1000.0,
-            country: "US",
-            timestamp: new Date().toISOString(),
-            is_known_mixer: false,
-            is_bridge: false,
-            _address_hint: input
-          }
-        ],
-        wallet_snapshot: {
-          total_tokens: 0.0,
-          mandate_limit: 1000.0,
-          open_positions: [],
-          recent_actions: [],
-          risk_params: {},
-          evm_addresses: [input]
+    const requestBody = JSON.stringify({
+      transactions: [
+        {
+          id: input,
+          sender_id: "wallet_check",
+          receiver_id: "analysis_target",
+          amount: 1000.0,
+          country: "US",
+          timestamp: new Date().toISOString(),
+          is_known_mixer: false,
+          is_bridge: false,
+          _address_hint: input
         }
-      })
+      ],
+      wallet: {
+        total_tokens: 0.0,
+        mandate_limit: 1000.0,
+        open_positions: [],
+        recent_actions: [],
+        risk_params: {},
+        evm_addresses: [input]
+      }
     });
 
-    if (!response.ok) {
-      throw new Error(`API returned ${response.status}: ${response.statusText}`);
-    }
-
-    const report = await response.json();
-    let output = `=== NEXUS-RISK Report ===\nWallet: ${input}\nGenerated: ${report.generated_at}\nVersion: ${report.engine_version || '1.0.0'}\n\n`;
-    
-    // Summary
-    const s = report.summary;
-    output += `Summary:\n  Total Transactions: ${s.total_transactions}\n  Flagged Count: ${s.flagged_count}\n  AML Flag Rate: ${s.aml_flag_rate}%\n  Wallet Risk Flags: ${s.wallet_risk_flags}\n  Overall Risk Level: ${s.overall_risk_level.toUpperCase()}\n\n`;
-
-    // Transaction results
-    if (report.aml_results && report.aml_results.length > 0) {
-      output += `Transaction Analysis:\n`;
-      for (const r of report.aml_results) {
-        output += `  [${r.tx_id}] Score: ${r.risk_score} (${r.risk_level}) Alert: ${r.alert ? 'YES' : 'NO'}\n`;
-        if (r.reasons) output += `    Reason: ${r.reasons}\n`;
+    try {
+      let response;
+      try {
+        response = await fetch('/aml-api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: requestBody
+        });
+      } catch (proxyErr) {
+        response = await fetch('http://127.0.0.1:8001/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: requestBody
+        });
       }
-      output += '\n';
-    }
 
-    // Wallet risk results
-    if (report.wallet_risks && report.wallet_risks.length > 0) {
-      output += `Wallet Risk Checks:\n`;
-      for (const w of report.wallet_risks) {
-        output += `  [${w.check_name}] ${w.severity.toUpperCase()}: ${w.detail}\n`;
-        if (w.evidence && w.evidence.length > 0) {
-          output += `    Evidence: ${w.evidence.join(', ')}\n`;
+      if (!response.ok) {
+        throw new Error(`API returned ${response.status}: ${response.statusText}`);
+      }
+
+      const report = await response.json();
+      document.getElementById('report-output').textContent = JSON.stringify(report, null, 2);
+      document.getElementById('results').style.display = 'block';
+      status.textContent = `Completed at ${report.generated_at || 'now'} (engine ${report.engine_version || '1.0.0'}).`;
+
+      // Preview banner + buttons: SHA-256 Digest + Open Printable Evidence Pack (GET /aml-api/report.html)
+      const shaBanner = document.getElementById('sha-banner');
+      const shaText = document.getElementById('sha-digest-text');
+      if (shaBanner && shaText && report.evidence_sha256) {
+        shaText.textContent = report.evidence_sha256;
+        shaBanner.style.display = 'block';
+      } else if (shaBanner) {
+        shaBanner.style.display = 'none';
+      }
+
+      const btnRow = document.getElementById('preview-actions');
+      if (btnRow) {
+        btnRow.style.display = 'flex';
+        const shaBtn = document.getElementById('copy-sha-btn');
+        if (shaBtn && report.evidence_sha256) {
+          shaBtn.onclick = function () {
+            navigator.clipboard.writeText(report.evidence_sha256).then(function () {
+              shaBtn.textContent = 'Copied!';
+              setTimeout(function () { shaBtn.textContent = 'Copy SHA-256 Digest'; }, 2000);
+            }).catch(function () { shaBtn.textContent = 'Copy failed'; });
+          };
+        }
+        const packBtn = document.getElementById('open-pack-btn');
+        if (packBtn) {
+          packBtn.onclick = async function () {
+            try {
+              let resp;
+              try {
+                resp = await fetch('/aml-api/report.html');
+                if (!resp.ok) throw new Error('Proxy returned ' + resp.status);
+              } catch (proxyErr) {
+                resp = await fetch('http://127.0.0.1:8001/report.html');
+              }
+              if (!resp.ok) {
+                throw new Error('Report HTML returned ' + resp.status);
+              }
+              const html = await resp.text();
+              const w = window.open('', '_blank');
+              if (w) {
+                w.document.open();
+                w.document.write(html);
+                w.document.close();
+              } else {
+                alert('Popup blocked. Please allow popups and try again.');
+              }
+            } catch (err) {
+              alert('Could not open printable evidence pack: ' + err.message);
+            }
+          };
         }
       }
-      output += '\n';
+    } catch (err) {
+      status.textContent = 'Error calling AML engine: ' + err.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Run NEXUS-RISK Analysis';
     }
-
-    // If no local API is running, show helpful message
-    document.getElementById('report-output').textContent = output;
-    document.getElementById('results').style.display = 'block';
-    status.textContent = `Report generated. Risk level: ${s.overall_risk_level.toUpperCase()}`;
-
-  } catch (err) {
-    // Offline fallback: show that the engine is not running
-    const offlineOutput = `=== NEXUS-RISK Report ===\nWallet: ${input}\nStatus: Engine Not Running\n\nThe local AML report engine (report_api.py) is not currently running.\nStart it with:\n  cd gem1st/repos/aml-wallet-report\n  uvicorn report_api:app --host 0.0.0.0 --port 8001 --reload\n\nOr visit the API directly at:\n  http://127.0.0.1:8001/healthz`;
-    document.getElementById('report-output').textContent = offlineOutput;
-    document.getElementById('results').style.display = 'block';
-    status.textContent = 'Local AML engine is offline; start it to run analysis.';
   }
 
-  btn.disabled = false;
-  btn.textContent = 'Run NEXUS-RISK Analysis';
-}
+  document.getElementById('run-btn').addEventListener('click', runAnalysis);
+
+  let latestSampleReport = null;
+
+  async function loadLiveSample() {
+    const statusEl = document.getElementById('sample-status');
+    const outEl = document.getElementById('sample-output');
+    statusEl.textContent = 'Fetching live report from /aml-api/report.json...';
+    try {
+      let resp;
+      try {
+        resp = await fetch('/aml-api/report.json');
+        if (!resp.ok) throw new Error('Proxy returned ' + resp.status);
+      } catch (e) {
+        resp = await fetch('http://127.0.0.1:8001/report.json');
+      }
+      if (!resp.ok) throw new Error('Engine returned ' + resp.status);
+      latestSampleReport = await resp.json();
+      outEl.textContent = JSON.stringify(latestSampleReport, null, 2);
+      statusEl.textContent = 'Live report loaded (' + (latestSampleReport.generated_at || 'now') + ').';
+    } catch (err) {
+      statusEl.textContent = 'Could not load live sample: ' + err.message;
+    }
+  }
+
+  async function verifySampleDigest() {
+    const statusEl = document.getElementById('sample-status');
+    const outEl = document.getElementById('sample-output');
+    try {
+      const payload = latestSampleReport || JSON.parse(outEl.textContent);
+      let resp;
+      try {
+        resp = await fetch('/aml-api/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!resp.ok) throw new Error('Proxy returned ' + resp.status);
+      } catch (e) {
+        resp = await fetch('http://127.0.0.1:8001/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      }
+      const res = await resp.json();
+      statusEl.textContent = (res.valid ? 'VERIFIED: ' : 'INVALID: ') + (res.details || '');
+    } catch (err) {
+      statusEl.textContent = 'Verification failed: ' + err.message;
+    }
+  }
+
+  const reloadBtn = document.getElementById('reload-sample-btn');
+  if (reloadBtn) reloadBtn.addEventListener('click', loadLiveSample);
+  const verifyBtn = document.getElementById('verify-sample-btn');
+  if (verifyBtn) verifyBtn.addEventListener('click', verifySampleDigest);
 </script>

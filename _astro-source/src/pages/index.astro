@@ -1,7 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 
 const allPosts = (await getCollection('blog')).filter((post) => !post.data.draft);
@@ -19,8 +17,6 @@ const featured = sortedPosts[0];
   title="Home"
   description="Bionic Banker publishes AI finance, fintech, crypto, risk, and source-backed systems research."
 >
-  <Header />
-  
   <main class="page-main">
     
     <!-- Hero: one clear value proposition above the fold -->
@@ -29,11 +25,11 @@ const featured = sortedPosts[0];
         <div class="hero-content">
           <p class="hero-eyebrow">Start Here</p>
           <h1>AI, finance, and the world ahead.</h1>
-          <p class="hero-text"><strong>AI-assisted finance risk workflows.</strong><br><em>Agents prepare. Humans decide. Source-first workflow. No wallet or trade power.</em></p>
-          <p style="font-size:0.9rem;color:var(--color-text-muted);margin-top:0.5rem">Public reading room. System records, source trails, and limits.</p>
-          <p class="hero-text" style="font-size:0.9rem;color:var(--color-text-muted)">Auditable AI workflows for finance risk.</p>
+          <p class="hero-text"><strong>AI-assisted finance risk workflows.</strong> Auditable AI workflows for finance risk. <em>Agents prepare. Humans decide. Source-first workflow. No wallet or trade power.</em></p>
+          <p style="font-size:0.85rem;color:var(--color-text-muted);margin-top:0.35rem;">Public reading room. System records, source trails, and limits.</p>
           <div class="hero-actions">
-            <a href="/articles/" class="btn btn-primary">Read the Articles</a>
+            <a href="/aml-report/" class="btn btn-primary">Run Live AML Check</a>
+            <a href="/articles/" class="btn btn-secondary">Read the Articles</a>
             <a href="/ai-models/" class="btn btn-secondary">Explore AI Models</a>
           </div>
         </div>
@@ -62,10 +58,10 @@ const featured = sortedPosts[0];
             <h3>Risk evidence trails</h3>
             <p>Source-backed analysis of wallet risk, proxy patterns, and chain signals.</p>
           </div>
-          <div class="card" href="/signals/">
+          <a class="card" href="/signals/" style="display:block; text-decoration:none; color:inherit;">
             <h3>Signals</h3>
             <p>Fraud alert triage data before it reaches the dashboard.</p>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -82,7 +78,7 @@ const featured = sortedPosts[0];
     <section class="quick-links">
       <div class="container">
         <h2>What you can explore here</h2>
-        <p style="text-align:center;color:var(--color-text-muted)">Market Positioning Intelligence. Explore <strong>4</strong><span>clear paths</span> for Articles, AI Models, Projects, and the Evidence catalog.</p>
+        <p style="text-align:center;color:var(--color-text-muted)">Market Positioning Intelligence. Explore <strong>4 clear paths</strong> for Articles, AI Models, Projects, and the Evidence catalog.</p>
         <div class="grid grid-auto">
           <a class="card" href="/wallet-risk/">
             <h3>Wallet Risk</h3>
@@ -195,27 +191,6 @@ const featured = sortedPosts[0];
       </div>
     </section>
 
-    <!-- Reader sections: navigation to supporting pages -->
-    <section class="reader-sections">
-      <div class="container">
-        <h2>Reader sections</h2>
-        <div class="grid grid-auto">
-          <a class="card" href="/start-here/">
-            <h3>Start Here</h3>
-            <p>Where to begin understanding Bionic Banker.</p>
-          </a>
-          <a class="card" href="/system-map/">
-            <h3>System Map</h3>
-            <p>The full architecture at a glance.</p>
-          </a>
-          <a class="card" href="/updates/">
-            <h3>Updates</h3>
-            <p>Latest changes and source reports.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- Trust Boundary -->
     <section id="agent-chess-showcase" class="hero-os-panel">
       <div class="container">
@@ -230,7 +205,7 @@ const featured = sortedPosts[0];
       </div>
     </section>
 
-    <!-- Site Health -->
+    <!-- Reader sections -->
     <section class="reader-sections">
       <div class="container">
         <h2>Reader sections</h2>
@@ -257,10 +232,10 @@ const featured = sortedPosts[0];
 
     <!-- Fraud Alert Triage -->
     <section class="reader-sections">
-      <div class="container">
+      <div class="container" style="text-align:center;">
         <h2>Fraud Alert Triage</h2>
-        <p>A quick triage tool for flagged transactions. See if a wallet needs investigation.</p>
-        <a class="card" href="/fraud-alert-triage/" style="text-align:center;">
+        <p style="max-width:540px;margin:0.5rem auto 1.25rem;color:var(--color-text-secondary);">A quick triage tool for flagged transactions. See if a wallet needs investigation.</p>
+        <a class="card" href="/fraud-alert-triage/" style="display:block;max-width:520px;margin:0 auto;text-align:center;">
           <h3>Try the Triage Tool</h3>
           <p>Enter an address to check its risk level.</p>
         </a>
@@ -268,8 +243,6 @@ const featured = sortedPosts[0];
     </section>
 
   </main>
-
-  <Footer />
 
   <style is:global>
     .page-main {
