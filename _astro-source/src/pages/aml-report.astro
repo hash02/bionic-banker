@@ -88,8 +88,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </summary>
       <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; margin:0.75rem 0 0.65rem;">
         <button id="reload-sample-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:1px solid rgba(16,185,129,0.5); background:rgba(16,185,129,0.12); color:#34d399; cursor:pointer; font-size:0.82rem; font-weight:600;">Load Live Sample from Engine</button>
-        <button id="verify-sample-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:1px solid rgba(96,165,250,0.5); background:rgba(96,165,250,0.12); color:#93c5fd; cursor:pointer; font-size:0.82rem; font-weight:600;">Verify SHA-256 Tamper Check</button>
-        <span id="sample-status" style="font-size:0.8rem; color:#94a3b8;">Archived fixture (tx-mixer-002, engine 1.0.0)</span>
+        <button id="verify-sample-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:1px solid rgba(96,165,250,0.5); background:rgba(96,165,250,0.12); color:#93c5fd; cursor:pointer; font-size:0.82rem; font-weight:600;">Verify SHA-256 Tamper Check (Server)</button>
+        <button id="verify-offline-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:1px solid rgba(168,85,247,0.5); background:rgba(168,85,247,0.12); color:#c084fc; cursor:pointer; font-size:0.82rem; font-weight:600;">Verify Pack Offline (WebCrypto)</button>
+        <div id="sample-status" style="width:100%; font-size:0.8rem; color:#94a3b8; white-space:pre-line; line-height:1.45;">Archived fixture (tx-mixer-002, engine 1.0.0)</div>
       </div>
       <pre id="sample-output" style="padding:1rem; border-radius:8px; background:#0b111c; overflow-x:auto; font-size:0.8rem; line-height:1.45;">{`{
   "summary": {
@@ -134,7 +135,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   ],
   "generated_at": "2026-12-16 06:14:57",
   "engine_version": "1.0.0",
-  "evidence_sha256": "0cc088477e42a352a0bc8113f54d9536c80490b82cb60500f1b177e8d6b853b5",
+  "evidence_sha256": "b9a0fbbef1dd68592f33f7fa8786c24cdd45e91a3b1a10112ad9eaa07efd597c",
   "scope_boundary": {
     "included": [
       "Deterministic transaction rule scoring (amount, mixer, bridge, velocity/structuring rules)",
@@ -261,7 +262,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       document.getElementById('results').style.display = 'block';
       status.textContent = `Completed at ${report.generated_at || 'now'} (engine ${report.engine_version || '1.0.0'}).`;
 
-      // Preview banner + buttons: SHA-256 Digest + Open Printable Evidence Pack (GET /aml-api/report.html)
       const shaBanner = document.getElementById('sha-banner');
       const shaText = document.getElementById('sha-digest-text');
       if (shaBanner && shaText && report.evidence_sha256) {
@@ -322,6 +322,198 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   document.getElementById('run-btn').addEventListener('click', runAnalysis);
 
+  // ---- WebCrypto Offline Verifier (from webcrypto_verifier.mjs) ----
+  // Zero-dependency, browser-compatible AML Evidence Pack verifier.
+  // Implements: codepointCompare, canonicalizeValue, extractCanonicalPayload,
+  //             canonicalJsonString, computeCanonicalSha256, verifyScopeBoundary,
+  //             constantTimeEqualHex, verifyEvidencePack
+
+  function codepointCompare(a, b) {
+    if (a < b) return -1;
+    if (a > b) return 1;
+    return 0;
+  }
+
+  function canonicalizeValue(val) {
+    if (val === null || val === undefined) return null;
+    if (typeof val === 'number') {
+      if (Object.is(val, -0)) return 0;
+      return val;
+    }
+    if (typeof val === 'boolean' || typeof val === 'string') {
+      return val;
+    }
+    if (Array.isArray(val)) {
+      return val.map(canonicalizeValue);
+    }
+    if (typeof val === 'object') {
+      const out = {};
+      const keys = Object.keys(val).sort(codepointCompare);
+      for (const k of keys) {
+        out[k] = canonicalizeValue(val[k]);
+      }
+      return out;
+    }
+    return String(val);
+  }
+
+  function canonicalJsonString(packData) {
+    const data = packData && typeof packData === 'object' ? packData : {};
+    const rawEngine = data.engine_version !== undefined && data.engine_version !== null
+      ? String(data.engine_version)
+      : '1.0.0';
+    return JSON.stringify(canonicalizeValue({
+      aml_results: Array.isArray(data.aml_results) ? data.aml_results : [],
+      engine_version: rawEngine,
+      scope_boundary: data.scope_boundary && typeof data.scope_boundary === 'object' ? data.scope_boundary : {},
+      summary: data.summary !== undefined ? data.summary : null,
+      wallet_risks: Array.isArray(data.wallet_risks) ? data.wallet_risks : [],
+    }));
+  }
+
+  async function computeOfflineSha256(packData) {
+    if (!globalThis.crypto || !globalThis.crypto.subtle) {
+      throw new Error('WebCrypto unavailable in this browser');
+    }
+    const canonical = canonicalJsonString(packData);
+    const bytes = new TextEncoder().encode(canonical);
+    const hashBuffer = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+    const hashBytes = new Uint8Array(hashBuffer);
+    let hex = '';
+    for (let i = 0; i < hashBytes.length; i += 1) {
+      hex += hashBytes[i].toString(16).padStart(2, '0');
+    }
+    return hex;
+  }
+
+  function verifyOfflineScope(packData) {
+    const sb = packData && packData.scope_boundary;
+    if (!sb || typeof sb !== 'object' || Array.isArray(sb)) {
+      return { valid: false, message: 'Invalid scope_boundary: expected JSON object' };
+    }
+    const notIncluded = sb.not_included;
+    if (!Array.isArray(notIncluded)) {
+      return { valid: false, message: 'Invalid scope_boundary.not_included: expected JSON list' };
+    }
+    const text = notIncluded.map(String).join(' ').toLowerCase();
+    const issues = [];
+    if (!text.includes('ofac') && !text.includes('sanctions')) {
+      issues.push('Missing OFAC exclusion in scope_boundary.not_included');
+    }
+    if (!text.includes('pep')) {
+      issues.push('Missing PEP exclusion in scope_boundary.not_included');
+    }
+    if (issues.length > 0) {
+      return { valid: false, message: issues.join('; ') };
+    }
+    return { valid: true, message: 'scope_boundary correctly excludes OFAC and PEP screening' };
+  }
+
+  async function verifyEvidencePackOffline(packData) {
+    if (!packData || typeof packData !== 'object' || Array.isArray(packData)) {
+      return {
+        valid: false,
+        computedSha256: '',
+        expectedSha256: '',
+        digestMatch: false,
+        scopeValid: false,
+        scopeMessage: 'Invalid JSON object',
+        checks: ['FAIL: Pack must be a JSON object'],
+      };
+    }
+
+    const required = ['summary', 'aml_results', 'wallet_risks', 'evidence_sha256', 'scope_boundary'];
+    const missing = required.filter((k) => !(k in packData));
+    if (missing.length > 0) {
+      return {
+        valid: false,
+        computedSha256: '',
+        expectedSha256: '',
+        digestMatch: false,
+        scopeValid: false,
+        scopeMessage: 'Missing required fields',
+        checks: ['FAIL: Missing required fields: ' + missing.join(', ')],
+      };
+    }
+
+    const expectedSha256 = typeof packData.evidence_sha256 === 'string'
+      ? packData.evidence_sha256.trim().toLowerCase()
+      : '';
+    const computedSha256 = await computeOfflineSha256(packData);
+
+    let digestMatch = false;
+    if (!expectedSha256 || expectedSha256.length !== 64 || !/^[0-9a-f]{64}$/.test(expectedSha256)) {
+      return {
+        valid: false,
+        computedSha256: computedSha256,
+        expectedSha256: expectedSha256,
+        digestMatch: false,
+        scopeValid: false,
+        scopeMessage: '',
+        checks: ['FAIL: evidence_sha256 is empty or not a 64-char hex SHA-256 digest'],
+      };
+    }
+
+    let diff = 0;
+    if (computedSha256.length === expectedSha256.length) {
+      for (let i = 0; i < computedSha256.length; i += 1) {
+        diff |= computedSha256.charCodeAt(i) ^ expectedSha256.charCodeAt(i);
+      }
+    }
+    digestMatch = (diff === 0);
+
+    const scope = verifyOfflineScope(packData);
+
+    return {
+      valid: digestMatch && scope.valid,
+      computedSha256: computedSha256,
+      expectedSha256: expectedSha256,
+      digestMatch: digestMatch,
+      scopeValid: scope.valid,
+      scopeMessage: scope.message,
+      checks: [
+        (digestMatch ? 'PASS' : 'FAIL') + ': SHA-256 digest matches (' + computedSha256.slice(0, 16) + '...)',
+        (scope.valid ? 'PASS' : 'FAIL') + ': ' + scope.message,
+      ],
+    };
+  }
+
+  // ---- Offline verify button handler ----
+  async function verifyPackOffline() {
+    const statusEl = document.getElementById('sample-status');
+    const outEl = document.getElementById('sample-output');
+
+    let packData;
+    try {
+      packData = latestSampleReport || JSON.parse(outEl.textContent);
+    } catch (err) {
+      statusEl.textContent = 'Cannot parse sample data for offline verify: ' + err.message;
+      return;
+    }
+
+    statusEl.textContent = 'Computing SHA-256 locally with WebCrypto...';
+    try {
+      const result = await verifyEvidencePackOffline(packData);
+      const okEmoji = result.valid ? '\u2705' : '\u274C';
+      const lines = [okEmoji + ' Offline WebCrypto Verify Result:'];
+      if (result.computedSha256) {
+        lines.push('  Computed SHA-256: ' + result.computedSha256);
+      }
+      if (result.expectedSha256) {
+        lines.push('  Expected SHA-256: ' + result.expectedSha256);
+      }
+      lines.push('  Digest Match: ' + (result.digestMatch ? 'YES' : 'NO'));
+      lines.push('  Scope Valid: ' + (result.scopeValid ? 'YES' : 'NO') + (result.scopeMessage ? ' (' + result.scopeMessage + ')' : ''));
+      for (const chk of result.checks) {
+        lines.push('  - ' + chk);
+      }
+      statusEl.textContent = lines.join('\n');
+    } catch (err) {
+      statusEl.textContent = 'Offline verify failed: ' + err.message;
+    }
+  }
+
+  // ---- Existing helpers ----
   let latestSampleReport = null;
 
   async function loadLiveSample() {
@@ -374,6 +566,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   const reloadBtn = document.getElementById('reload-sample-btn');
   if (reloadBtn) reloadBtn.addEventListener('click', loadLiveSample);
+
   const verifyBtn = document.getElementById('verify-sample-btn');
   if (verifyBtn) verifyBtn.addEventListener('click', verifySampleDigest);
+
+  // Wire the new offline WebCrypto verify button
+  const offlineVerifyBtn = document.getElementById('verify-offline-btn');
+  if (offlineVerifyBtn) offlineVerifyBtn.addEventListener('click', verifyPackOffline);
 </script>
