@@ -17,6 +17,37 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p style="color:var(--color-text-secondary, #94a3b8); max-width:68ch;">
         Run a deterministic risk check on a real EVM wallet address and inspect the structured JSON evidence trail it produces. Read the full <a href="/aml-methodology/" style="color:#34d399; text-decoration:underline;">AML &amp; Wallet-Risk Methodology</a>.
       </p>
+      <div style="margin-top:1.25rem; padding:1rem 1.1rem; border-radius:12px; border:1px solid rgba(255,255,255,0.1); background:#11151d; overflow-x:auto;">
+        <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:#94a3b8; margin-bottom:0.65rem;">Deterministic Evidence Pipeline (4-Step Verifiable Flow)</div>
+        <svg viewBox="0 0 880 86" width="100%" role="img" aria-label="Deterministic Evidence Pipeline: Input to 255 Rules to SHA-256 Digest to Printable HTML and Offline CLI" style="display:block; max-width:880px; height:auto;">
+          <defs>
+            <marker id="bb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+            </marker>
+          </defs>
+          <rect x="4" y="10" width="186" height="66" rx="10" fill="#0b111c" stroke="#334155" stroke-width="1.2" />
+          <text x="97" y="34" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="sans-serif">1. INPUT SNAPSHOT</text>
+          <text x="97" y="54" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="sans-serif">EVM Wallet + Tx Rows</text>
+
+          <line x1="194" y1="43" x2="226" y2="43" stroke="#10b981" stroke-width="1.8" marker-end="url(#bb-arrow)" />
+
+          <rect x="232" y="10" width="194" height="66" rx="10" fill="#0b111c" stroke="#334155" stroke-width="1.2" />
+          <text x="329" y="34" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="sans-serif">2. DETERMINISTIC RULES</text>
+          <text x="329" y="54" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="sans-serif">255 Studio AML Tests</text>
+
+          <line x1="430" y1="43" x2="462" y2="43" stroke="#10b981" stroke-width="1.8" marker-end="url(#bb-arrow)" />
+
+          <rect x="468" y="10" width="188" height="66" rx="10" fill="#0b111c" stroke="#10b981" stroke-width="1.4" />
+          <text x="562" y="34" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="sans-serif">3. SHA-256 SEAL</text>
+          <text x="562" y="54" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="sans-serif">Canonical Digest + Scope</text>
+
+          <line x1="660" y1="43" x2="692" y2="43" stroke="#10b981" stroke-width="1.8" marker-end="url(#bb-arrow)" />
+
+          <rect x="698" y="10" width="178" height="66" rx="10" fill="#0b111c" stroke="#334155" stroke-width="1.2" />
+          <text x="787" y="34" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="sans-serif">4. AUDIT ARTIFACT</text>
+          <text x="787" y="54" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="sans-serif">HTML Pack + Offline CLI</text>
+        </svg>
+      </div>
     </section>
 
     <section class="card" style="padding:1.5rem; margin-bottom:1.5rem; border:1px solid rgba(255,255,255,0.1); border-radius:12px;">

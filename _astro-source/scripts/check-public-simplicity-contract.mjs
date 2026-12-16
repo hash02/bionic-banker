@@ -14,7 +14,7 @@ const projects = read('src/pages/projects.astro');
 const aiIntel = read('src/pages/ai-intelligence.astro');
 const robots = read('public/robots.txt');
 
-const allowedNav = ['Articles', 'Agents', 'Apps', 'Systems', 'Start Here'];
+const allowedNav = ['AML Report', 'Articles', 'Systems', 'Start Here'];
 const forbiddenNav = ['Risk', 'Signals', 'Labs', 'AI Governance', 'News', 'Reports', 'System Map', 'Dashboard'];
 
 const navBlock = layout.match(/<ul class="nav-links">([\s\S]*?)<\/ul>/)?.[1] || '';
@@ -72,7 +72,7 @@ for (const [file, text] of Object.entries(publicEntryFiles)) {
   }
 }
 
-if (!index.includes('4</strong><span>clear paths</span>')) {
+if (!index.includes('4 clear paths') && !index.includes('4</strong><span>clear paths</span>')) {
   fail.push('homepage must say exactly 4 clear paths');
 }
 
