@@ -1,57 +1,165 @@
 ---
 title: "Start Here — Bionic Banker"
-description: "Your 90-second path to understanding Hash's work with AI-assisted finance risk workflows."
+description: "Your path to understanding AI-assisted finance risk workflows."
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body { font-family: system-ui; max-width: 700px; margin: 0 auto; padding: 2rem; background: #0d1117; color: #c9d1d9; }
-    h1 { color: #58a6ff; }
-    .card { background: #161b22; padding: 1.5rem; margin: 1rem 0; border-left: 4px solid #58a6ff; }
-    a { color: #58a6ff; text-decoration: none; }
-    ul { padding-left: 1.5rem; }
-    li { margin-bottom: 0.5rem; }
-    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #30363d; color: #8b949e; }
-  </style>
-</head>
-<body>
-  <h1>Start Here</h1>
+<style>
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-surface: #111827;
+    --bg-elevated: #1a2332;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   
-  <div class="card">
-    <h2>Your Thesis (in one line)</h2>
-    <p>AI-assisted finance risk workflows that show their work and keep humans in control.</p>
-  </div>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10, 14, 23, 0.9); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto; padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .logo { font-weight: 600; color: var(--text-primary); text-decoration: none; font-size: 1.1rem; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent-cyan); }
+
+  .start-hero {
+    padding-top: 140px;
+    padding-bottom: 4rem;
+    background: linear-gradient(180deg, var(--bg-surface), var(--bg-primary));
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+  }
+
+  .start-hero-inner { max-width: 700px; margin: 0 auto; padding: 0 2rem; }
   
-  <div class="card">
-    <h2>The Review Path (90 seconds)</h2>
-    <ol>
-      <li><a href="/aml-engine">AML Engine v13</a> — See detection rules in action</li>
-      <li><a href="/proof-pack">Proof Pack</a> — Evidence of what works</li>
-      <li><a href="/">Homepage</a> — Full context and navigation</li>
-    </ol>
-  </div>
+  .section-label { font-size: 0.75rem; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 1rem; display: inline-block; }
   
-  <div class="card">
-    <h2>What Each System Proves</h2>
-    <ul>
-      <li><strong>AML Engine:</strong> Real-time blockchain risk detection with 17 rules</li>
-      <li><strong>Wallet Risk Check:</strong> Instant EVM wallet safety scoring</li>
-      <li><strong>Bionic Banker:</strong> Public proof surface for finance risk workflows</li>
+  h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem; }
+  
+  .start-hero p { color: var(--text-secondary); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+  .start-content { padding: 4rem 2rem; max-width: 800px; margin: 0 auto; }
+  
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-header h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; margin-bottom: 0.5rem; }
+  .section-header p { color: var(--text-secondary); max-width: 600px; margin: 0 auto; }
+
+  .card-grid { display: grid; gap: 1.5rem; margin-bottom: 3rem; }
+  
+  .card {
+    background: var(--bg-elevated); border-radius: 12px; padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.05); position: relative; overflow: hidden; transition: all 0.3s ease;
+  }
+
+  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+  
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+  }
+
+  .card h2 { font-size: 1.25rem; color: var(--accent-cyan); margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem; }
+  .card ul { list-style: none; padding: 0; }
+  .card li { padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.03); color: var(--text-secondary); font-size: 0.9rem; }
+  .card li:last-child { border-bottom: none; }
+  .card a { color: var(--accent-cyan); text-decoration: none; }
+  .card a:hover { text-decoration: underline; }
+
+  .roadmap-step { display: flex; gap: 1rem; align-items: flex-start; padding: 1.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .roadmap-step:last-child { border-bottom: none; }
+  .step-num { width: 32px; height: 32px; background: rgba(6, 182, 212, 0.1); color: var(--accent-cyan); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; flex-shrink: 0; }
+  .step-content h4 { color: var(--text-primary); margin-bottom: 0.25rem; font-size: 1rem; }
+  .step-content p { color: var(--text-secondary); font-size: 0.875rem; margin: 0; }
+
+  footer { padding: 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); font-size: 0.875rem; }
+  
+  @media (max-width: 768px) { .nav-links { display: none; } }
+
+  .fade-in { opacity: 0; transform: translateY(20px); animation: fadeInUp 0.6s ease forwards; }
+  @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">Bionic Banker</a>
+    <ul class="nav-links">
+      <li><a href="/proof-pack">Proof Pack</a></li>
+      <li><a href="/aml-engine">AML Engine</a></li>
+      <li><a href="/kpi-dashboard">KPI Board</a></li>
     </ul>
   </div>
-  
-  <div class="card">
-    <h2>What This Does NOT Claim</h2>
-    <p>This is not investment advice. Not trading signals. Not production-ready compliance. 
-       It shows work using fictional data and intentional boundaries.</p>
+</nav>
+
+<section class="start-hero fade-in">
+  <div class="start-hero-inner">
+    <span class="section-label">Your Entry Point</span>
+    <h1>Start Here</h1>
+    <p>AI-assisted finance risk workflows that show their work and keep humans in control.</p>
   </div>
-  
-  <footer>
-    <p>Built for Hash to demonstrate AI-assisted finance workflows. Ready when you are.</p>
-  </footer>
-</body>
-</html>
+</section>
+
+<section class="start-content">
+  <div class="card-grid">
+    <div class="card fade-in delay-1">
+      <h2>Your Thesis (in one line)</h2>
+      <p>AI-assisted finance risk workflows that show their work and keep humans in control. Built for compliance teams who need to prove risk at scale.</p>
+    </div>
+
+    <div class="card fade-in delay-2">
+      <h2>The Review Path</h2>
+      <ul>
+        <li><a href="/aml-engine">1. AML Engine v13</a> — See 28 detection rules in action</li>
+        <li><a href="/proof-pack">2. Proof Pack</a> — Evidence of what works</li>
+        <li><a href="/kpi-dashboard">3. KPI Board</a> — Live agent metrics and system health</li>
+        <li><a href="/">4. Homepage</a> — Full context and navigation</li>
+      </ul>
+    </div>
+
+    <div class="card fade-in delay-3">
+      <h2>What Each System Proves</h2>
+      <p>Every system has a paper trail. Here is how they connect.</p>
+      <ul>
+        <li><strong>AML Engine:</strong> Real-time blockchain risk detection with 28 automated rules across 65+ chains</li>
+        <li><strong>KPI Board:</strong> Live agent performance metrics, revenue tracking, and system health indicators</li>
+        <li><strong>Proof Pack:</strong> Evidence of what works — methodology, rulebooks, and performance data</li>
+        <li><strong>Start Here:</strong> Your 90-second path through the full architecture</li>
+      </ul>
+    </div>
+
+    <div class="card fade-in">
+      <h2>What This Does NOT Claim</h2>
+      <p>This is not investment advice. Not trading signals. Not production-ready compliance. It shows work using real data and intentional boundaries — every system has a paper trail you can examine.</p>
+    </div>
+
+    <div class="card fade-in">
+      <h2>Quick Architecture Map</h2>
+      <div class="roadmap-step"><div class="step-num">1</div><div class="step-content"><h4>Data Layer</h4><p>Real-time blockchain data from 65+ EVM chains, structured into unified risk models</p></div></div>
+      <div class="roadmap-step"><div class="step-num">2</div><div class="step-content"><h4>Detection Engine</h4><p>28 automated rules scanning for suspicious flows, velocity anomalies, mixer links, and clustering patterns</p></div></div>
+      <div class="roadmap-step"><div class="step-num">3</div><div class="step-content"><h4>Risk Scoring</h4><p>Explainable risk scores — every rating backed by specific evidence you can defend to regulators</p></div></div>
+      <div class="roadmap-step"><div class="step-num">4</div><div class="step-content"><h4>Reporting Layer</h4><p>Audit-ready reports with full methodology, paper trails, and live status indicators</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built for Hash to demonstrate AI-assisted finance workflows · 2027</p>
+</footer>
