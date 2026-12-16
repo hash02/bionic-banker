@@ -151,21 +151,66 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 }`}</pre>
     </details>
 
+    <section style="margin-bottom:1.5rem; padding:1.25rem 1.4rem; border:1px solid rgba(168,85,247,0.35); border-radius:12px; background:#11151d;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
+        <h2 style="font-size:1.05rem; margin:0; color:#e9d5ff;">Offline Browser SHA-256 Verifier (Zero Server Calls)</h2>
+        <span style="font-size:0.74rem; color:#c084fc; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;">WebCrypto Local Check</span>
+      </div>
+      <p style="font-size:0.86rem; color:#94a3b8; margin:0 0 0.85rem; line-height:1.5;">
+        Drop a downloaded <code>.json</code> Evidence Pack or paste its JSON below to verify its canonical SHA-256 digest and OFAC/PEP scope boundary directly inside your browser.
+      </p>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center; margin-bottom:0.75rem;">
+        <label for="pack-file-input" style="padding:0.45rem 0.85rem; border-radius:6px; border:1px solid rgba(168,85,247,0.5); background:rgba(168,85,247,0.12); color:#e9d5ff; cursor:pointer; font-size:0.8rem; font-weight:600;">Choose .json File</label>
+        <input id="pack-file-input" type="file" accept=".json,application/json" style="display:none;" />
+        <button id="verify-pasted-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:none; background:#10b981; color:#010302; cursor:pointer; font-size:0.8rem; font-weight:700;">Verify Pasted JSON</button>
+        <button id="load-valid-demo-btn" type="button" style="padding:0.45rem 0.85rem; border-radius:6px; border:1px solid rgba(16,185,129,0.45); background:transparent; color:#34d399; cursor:pointer; font-size:0.8rem; font-weight:600;">Load Valid Sample</button>
+        <button id="load-tampered-demo-btn" type="button" style="padding:0.45rem 0.85rem; border-radius:6px; border:1px solid rgba(239,68,68,0.45); background:transparent; color:#fca5a5; cursor:pointer; font-size:0.8rem; font-weight:600;">Simulate 1-Field Tamper</button>
+      </div>
+      <textarea id="pack-paste-input" rows="4" placeholder='Paste Evidence Pack JSON here (must include summary, aml_results, wallet_risks, scope_boundary, evidence_sha256)...' style="width:100%; box-sizing:border-box; padding:0.7rem 0.85rem; border-radius:8px; border:1px solid #334155; background:#0b111c; color:#e2e8f0; font-family:monospace; font-size:0.78rem; line-height:1.45; resize:vertical;"></textarea>
+      <div id="custom-verify-output" style="margin-top:0.65rem; font-size:0.8rem; color:#94a3b8; white-space:pre-line; line-height:1.45;">Ready: upload a .json Evidence Pack or click Load Valid Sample / Simulate 1-Field Tamper.</div>
+    </section>
+
     <section style="margin-bottom:1.5rem; padding:1.25rem 1.4rem; border:1px solid rgba(245,158,11,0.35); border-radius:12px; background:rgba(245,158,11,0.05);">
-      <h2 style="font-size:1.05rem; color:#fbbf24; margin-bottom:0.5rem;">Clear Boundary</h2>
-      <p style="font-size:0.9rem; line-height:1.55; margin:0;">
-        This deterministic tool checks EVM address format/checksum (EIP-55), repeated-nibble vanity patterns (excluding known burn/null addresses), dust-transfer thresholds, and transaction-rule heuristics. It is <strong>NOT OFAC/sanctions screening</strong>, <strong>NOT PEP screening</strong>, and does not perform proprietary multi-hop cluster attribution.
+      <h2 style="font-size:1.05rem; color:#fbbf24; margin:0 0 0.5rem;">Clear Boundary &amp; Method Trust</h2>
+      <p style="font-size:0.88rem; line-height:1.55; margin:0 0 0.65rem;">
+        Every report runs deterministic rules backed by <strong>255 automated checks</strong> (91 transaction-rule checks, 119 EVM wallet-hygiene checks, and 45 evidence-packaging &amp; SHA-256 verification tests) and ships with printable HTML plus a tamper-evident JSON Evidence Pack.
+      </p>
+      <p style="font-size:0.88rem; line-height:1.55; margin:0;">
+        <strong>What it does NOT do:</strong> It is <strong>NOT OFAC/sanctions screening</strong>, <strong>NOT PEP screening</strong>, <strong>NOT adverse-media screening</strong>, and does not perform proprietary multi-hop cluster attribution or legal sign-off.
       </p>
     </section>
 
-    <section style="padding:1.4rem; border:1px solid rgba(16,185,129,0.35); border-radius:12px; background:#11151d;">
-      <h2 style="font-size:1.15rem; margin:0 0 0.45rem; color:#f8fafc;">Report Pricing</h2>
-      <p style="font-size:1.05rem; font-weight:700; color:#34d399; margin:0 0 0.45rem;">
-        $29 per report (First 200 buyers: $19)
+    <section style="margin-bottom:1.5rem; padding:1.4rem; border:1px solid rgba(16,185,129,0.4); border-radius:12px; background:#11151d;">
+      <div style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#34d399; margin-bottom:0.35rem;">Simple One-Time Pricing</div>
+      <h2 style="font-size:1.2rem; margin:0 0 0.5rem; color:#f8fafc;">Launch price: $19 USD for the first 200 paid buyers. Then $29 USD.</h2>
+      <p style="font-size:0.88rem; color:#cbd5e1; margin:0 0 0.55rem; line-height:1.55;">
+        Includes deterministic EVM wallet hygiene checks, transaction rule scoring, printable HTML Evidence Pack, canonical SHA-256 digest, and offline CLI/browser verification. No subscription, no hidden platform fees (applicable taxes only).
       </p>
-      <p style="font-size:0.86rem; color:#94a3b8; margin:0; line-height:1.55;">
-        Includes deterministic wallet hygiene checks, transaction rule scoring, canonical SHA-256 tamper verification, and printable HTML evidence output. Preview mode only: checkout is not active until live launch.
+      <p style="font-size:0.84rem; color:#94a3b8; margin:0 0 0.45rem; line-height:1.5;">
+        <strong>Guarantee:</strong> Refund if the report cannot be produced for the address submitted, or arrives materially incomplete.
       </p>
+      <p style="font-size:0.82rem; color:#6ee7b7; margin:0; line-height:1.5;">
+        <strong>Preview status:</strong> Checkout is intentionally inactive until live launch. Inspect the sample output and offline verifier above at no cost.
+      </p>
+    </section>
+
+    <section style="padding:1.25rem 1.4rem; border:1px solid rgba(255,255,255,0.1); border-radius:12px; background:#0d1117;">
+      <h2 style="font-size:1.05rem; margin:0 0 0.75rem; color:#f8fafc;">Who This Is Not For &amp; Quick FAQ</h2>
+      <p style="font-size:0.86rem; color:#94a3b8; margin:0 0 0.85rem; line-height:1.55;">
+        <strong>Not for you if:</strong> You need legally binding OFAC/OSFI sanctions clearance, PEP/adverse-media checks, SAR filing, or enterprise multi-hop blockchain tracing. Use a licensed sanctions provider for regulated clearance.
+      </p>
+      <details style="margin-bottom:0.5rem; padding:0.65rem 0.85rem; border:1px solid rgba(255,255,255,0.08); border-radius:8px; background:#11151d;">
+        <summary style="cursor:pointer; font-size:0.86rem; font-weight:600; color:#e2e8f0;">How can I verify my report was never altered?</summary>
+        <p style="font-size:0.83rem; color:#94a3b8; margin:0.5rem 0 0; line-height:1.5;">Drop your downloaded .json Evidence Pack into the Offline Browser Verifier above (uses native browser WebCrypto, zero server calls) or run our open-source Python CLI verifier offline.</p>
+      </details>
+      <details style="margin-bottom:0.5rem; padding:0.65rem 0.85rem; border:1px solid rgba(255,255,255,0.08); border-radius:8px; background:#11151d;">
+        <summary style="cursor:pointer; font-size:0.86rem; font-weight:600; color:#e2e8f0;">Why is the launch cohort limited to 200 buyers?</summary>
+        <p style="font-size:0.83rem; color:#94a3b8; margin:0.5rem 0 0; line-height:1.5;">Early buyers help stress-test real EVM edge cases while the engine expands. Buyers 1 through 200 pay $19 USD; starting at buyer 201, the price moves permanently to $29 USD with no countdown tricks.</p>
+      </details>
+      <details style="padding:0.65rem 0.85rem; border:1px solid rgba(255,255,255,0.08); border-radius:8px; background:#11151d;">
+        <summary style="cursor:pointer; font-size:0.86rem; font-weight:600; color:#e2e8f0;">Does this move funds or connect to my wallet?</summary>
+        <p style="font-size:0.83rem; color:#94a3b8; margin:0.5rem 0 0; line-height:1.5;">Never. It reads public EVM address strings and structured transaction rows only. No wallet signature, private key, or custody permission is ever requested.</p>
+      </details>
     </section>
   </main>
 </BaseLayout>
@@ -573,4 +618,84 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   // Wire the new offline WebCrypto verify button
   const offlineVerifyBtn = document.getElementById('verify-offline-btn');
   if (offlineVerifyBtn) offlineVerifyBtn.addEventListener('click', verifyPackOffline);
+
+  // Wire custom JSON paste & file-upload offline WebCrypto verifier
+  const pasteInput = document.getElementById('pack-paste-input');
+  const fileInput = document.getElementById('pack-file-input');
+  const customOut = document.getElementById('custom-verify-output');
+
+  async function runCustomOfflineVerify(rawText) {
+    if (!customOut) return;
+    const text = (rawText || '').trim();
+    if (!text) {
+      customOut.style.color = '#fbbf24';
+      customOut.textContent = 'Paste a JSON Evidence Pack or choose a .json file first.';
+      return;
+    }
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch (err) {
+      customOut.style.color = '#f87171';
+      customOut.textContent = 'Invalid JSON: ' + err.message;
+      return;
+    }
+    try {
+      const res = await verifyEvidencePackOffline(parsed);
+      customOut.style.color = res.valid ? '#34d399' : '#f87171';
+      const header = res.valid ? 'PASS: Evidence Pack verified offline (untampered)' : 'FAIL: Tamper or scope issue detected offline';
+      const lines = [
+        header,
+        '  Computed SHA-256: ' + (res.computedSha256 || 'n/a'),
+        '  Expected SHA-256: ' + (res.expectedSha256 || 'n/a'),
+        '  Digest Match: ' + (res.digestMatch ? 'YES' : 'NO') + ' | Scope Valid: ' + (res.scopeValid ? 'YES' : 'NO'),
+      ];
+      for (const c of res.checks) lines.push('  - ' + c);
+      customOut.textContent = lines.join('\n');
+    } catch (err) {
+      customOut.style.color = '#f87171';
+      customOut.textContent = 'Offline verify error: ' + err.message;
+    }
+  }
+
+  const verifyPastedBtn = document.getElementById('verify-pasted-btn');
+  if (verifyPastedBtn && pasteInput) {
+    verifyPastedBtn.addEventListener('click', () => runCustomOfflineVerify(pasteInput.value));
+  }
+
+  if (fileInput && pasteInput) {
+    fileInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const text = await file.text();
+      pasteInput.value = text;
+      await runCustomOfflineVerify(text);
+    });
+  }
+
+  const loadValidDemoBtn = document.getElementById('load-valid-demo-btn');
+  if (loadValidDemoBtn && pasteInput) {
+    loadValidDemoBtn.addEventListener('click', async () => {
+      const outEl = document.getElementById('sample-output');
+      const raw = outEl ? outEl.textContent.trim() : '';
+      pasteInput.value = raw;
+      await runCustomOfflineVerify(raw);
+    });
+  }
+
+  const loadTamperedDemoBtn = document.getElementById('load-tampered-demo-btn');
+  if (loadTamperedDemoBtn && pasteInput) {
+    loadTamperedDemoBtn.addEventListener('click', async () => {
+      const outEl = document.getElementById('sample-output');
+      try {
+        const obj = JSON.parse(outEl ? outEl.textContent : '{}');
+        if (obj.summary) obj.summary.flagged_count = 999;
+        const tampered = JSON.stringify(obj, null, 2);
+        pasteInput.value = tampered;
+        await runCustomOfflineVerify(tampered);
+      } catch (err) {
+        if (customOut) customOut.textContent = 'Could not construct tampered sample: ' + err.message;
+      }
+    });
+  }
 </script>
