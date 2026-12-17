@@ -139,7 +139,9 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
   )}
 
   <!-- MAIN CONTENT -->
-  <slot />
+  <main class="page-main">
+    <slot />
+  </main>
 
   <!-- NEWSLETTER -->
   <section id="newsletter" class="newsletter-section">
