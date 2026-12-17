@@ -1,6 +1,6 @@
 ---
 title: "Agent Failure Records: What Survived, What Broke, and Why"
-description: "A failure-record note for agent systems: context collapse, silent failure, loop limits, model routing, approval timing, cost caps, and the controls that made surviving agents easier to inspect."
+description: "Why did some AI agents stop working? These field notes trace six failure patterns and the checks that helped catch them."
 date: "2026-04-19"
 slug: "agent-graveyard"
 tags: ["AI", "Agents", "Engineering", "Systems", "Failure"]
@@ -10,15 +10,13 @@ image: "/blog-visuals/png/agent-graveyard-hero.png"
 category: "AI"
 ---
 
-More than a dozen AI agents were built and tested. A handful kept running. The useful part is the failure record: what broke, what signal was missing, and what control would have made the failure visible earlier.
+I tested more than a dozen AI agents. A few kept running. The hardest failures to spot were the quiet ones. A process could still be running after it stopped doing useful work.
 
-## Agent Failure Records: What Survived, What Broke, and Why
+When an agent stalls, I start with three questions.
 
-Everyone is talking about agents like they are easy. Build an agent. Deploy an agent. Buy an agent. Scroll any feed for ten minutes and you will see five posts selling the same clean story.
-
-Here is the version nobody posts. I have tried more than a dozen of them. A handful are still alive. The rest are in the graveyard, and every one of them died for a reason I could not have predicted until I watched it die.
-
-This is the failure record. The point is not the graveyard. The point is the controls that came out of it.
+- What was the last task it actually finished?
+- Which tool or permission did it need next?
+- Where can I check the result?
 
 ## The count
 

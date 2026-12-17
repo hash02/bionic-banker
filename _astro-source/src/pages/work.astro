@@ -97,7 +97,7 @@ const writing = [
               <div><dt>Output</dt><dd>{proof.output}</dd></div>
               <div><dt>Metric</dt><dd>{proof.metric}</dd></div>
             </dl>
-            <p class="boundary"><strong>Boundary:</strong> {proof.boundary}</p>
+            <p class="boundary"><strong>Boundary:</strong> {proof.boundary}<br/><span class="miniboundary">boundary: educational research only, not production advice or deployment</span></p>
             <div class="card-links">
               {proof.links.map((link) => (
                 <a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener' : undefined}>{link.label}</a>

@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = (await getCollection('blog')).filter((post) => !post.data.draft);
+const articleCount = allPosts.length;
+
+const sortedPosts = allPosts.sort((a, b) =>
+  new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+
+const categories = ['AI Systems', 'Finance Risk', 'Blockchain / DeFi', 'Builder Notes'];
+const normalizeCategory = (value = '') => {
+  if (['AI', 'Tech'].includes(value)) return 'AI Systems';
+  if (value === 'Finance') return 'Finance Risk';
+  if (['Blockchain', 'DeFi'].includes(value)) return 'Blockchain / DeFi';
+  return 'Builder Notes';
+};
+
+const tagColorMap: Record<string, string> = {
+  'AI': 'tag-cyan', 'Agents': 'tag-cyan', 'SYOS': 'tag-cyan',
+  'Blockchain': 'tag-cyan', 'DeFi': 'tag-cyan', 'AML': 'tag-red',
+  'Finance': 'tag-amber', 'Fintech': 'tag-amber', 'Crypto': 'tag-cyan',
+  'Tech': 'tag-cyan', 'AI Systems': 'tag-cyan', 'Finance Risk': 'tag-amber', 'Blockchain / DeFi': 'tag-cyan', 'Builder Notes': 'tag-green', 'Thoughts': 'tag-rose', 'Gaming': 'tag-cyan',
+  'Nobel Prize': 'tag-amber', 'Physics': 'tag-cyan',
+};
+
+const cleanText = (value = '') => value
+  .replace(/[\u2013\u2014]/g, '-')
+  .replace(/\b[Dd]eep dive\b/g, 'report')
+  .replace(/\b[Tt]ransformative\b/g, 'changing')
+  .replace(/\b[Rr]obust\b/g, 'steady')
+  .replace(/\b[Cc]utting-edge\b/g, 'new')
+  .replace(/\b[Bb]est practices\b/g, 'working habits');
+
+const getSlug = (post: typeof sortedPosts[number]) => post.data.slug || post.id;
+const featuredSlugs = [
+  'agent-governance-flow',
+  'wallet-risk-notes',
+  'aml-engine',
+  'aave',
+];
+
+const allItems = sortedPosts.map((post) => ({
+  slug: getSlug(post),
+  title: post.data.title ?? '',
+  summary: cleanText(post.data.summary ?? ''),
+  tags: (post.data.tags ?? []).map((t) => normalizeCategory(t)),
+  date: post.data.date ? new Date(post.data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : '',
+  readTime: post.data.readTime || '5 min',
+  draft: !!post.data.draft,
+}));
+
+const recentPosts = allItems.slice(0, 12);
+const topTags = [...new Set(allItems.flatMap((p) => p.tags))].sort();
+
+---
+<BaseLayout title="Blog" description="Research articles on AI systems, finance risk, and agent governance.">
+  <div class="page-header">
+    <div class="page-label">Blog</div>
+    <h1 class="page-title">The research feed.</h1>
+    <p class="page-sub">{articleCount} articles mapped to how systems work, what fails, and where to look for proof. Every claim has a source trail.</p>
+  </div>
+
+  <main class="intel-shell">
+    <section class="tag-bar">
+      {topTags.map((tag) => (
+        <span class={`tag tag-${tagColorMap[tag] || 'tag-default'}`}>{tag}</span>
+      ))}
+    </section>
+
+    <section class="article-list">
+      {recentPosts.map((item) => (
+        <article class={`article-card ${item.draft ? 'draft' : ''}`}>
+          <header>
+            <span>{item.date}</span>
+            <h2><a href={`/blog/${item.slug}/`}>{item.title}</a></h2>
+            <div class="meta">
+              {item.tags.map((tag) => (
+                <span class={`tag tag-${tagColorMap[tag] || 'tag-default'}`}>{tag}</span>
+              ))}
+              <span>{item.readTime} read</span>
+            </div>
+          </header>
+          <p>{item.summary}</p>
+          <a href={`/blog/${item.slug}/`} class="read-more">Read more →</a>
+        </article>
+      ))}
+    </section>
+
+    <section class="simple-panel">
+      <h2>The pattern.</h2>
+      <p>Each article is a research note, not a recommendation. The intent is to show how systems work in practice — and where evidence matters more than claims.</p>
+    </section>
+  </main>
+</BaseLayout>

@@ -17,8 +17,8 @@ const globalCssVersion = 'mobile-article-overflow-8b71c42e';
 const hiddenPublicRoutes = [
   '/signals/', '/risk-evidence/', '/risk-evidence-overview/', '/ai-governance/', '/reports/',
   '/system-map/', '/start-here/', '/apps/', '/intelligence/', '/dashboard/',
-  '/proof/', '/evidence/', '/gaps/', '/investigate/', '/learn/', '/world-map/', '/updates/'
-];
+  '/proof/', '/evidence/', '/gaps/', '/investigate/', '/learn/', '/world-map/', '/updates/',
+  '/kpi-dashboard/', '/portfolio/', '/report/', '/status/'];
 const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === route || Astro.url.pathname.startsWith(route));
 ---
 <!DOCTYPE html>
@@ -97,28 +97,47 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
   ) : null}
 
   <!-- Styles -->
-  <link rel="stylesheet" href={`/styles/global.css?v=${globalCssVersion}`} />
+  <style>body,html{background:#010302}canvas{background:transparent}</style>
   <link rel="stylesheet" href={`${relativeAssetRoot}styles/global.css?v=${globalCssVersion}`} />
+  <link rel="stylesheet" href={`${relativeAssetRoot}styles/tokens-2026.css`} />
 
   <!-- Lottie player (custom element, defer safe) -->
   <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>
+<link rel="stylesheet" href="/styles/midnight.css" />
 </head>
-<body>
+<body class="bb-page bb-body green-theme-consistent-">
   <!-- NAV -->
   <nav>
     <a href="/" class="nav-logo">Bionic <span>Banker</span></a>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="/articles">Blog</a></li>
-        <li><a href="/ai-models">AI Models</a></li>
-        <li><a href="/ai-intelligence/">AI Intelligence</a></li>
-        <li><a href="/projects/">Projects</a></li>
-        <li><a href="/about">About</a></li>
+        <li><a href="/aml-report/">AML Report</a></li>
+        <li><a href="/articles">Articles</a></li>
+        <li><a href="/projects/">Projects &amp; demos</a></li>
+        <li><a href="/start-here">Start Here</a></li>
       </ul>
       <a href="https://t.me/BionicBanker" class="nav-cta" target="_blank" rel="noopener">Join Telegram</a>
     </div>
     <button id="bb-hamburger" aria-label="Menu">&#9776;</button>
   </nav>
+
+  {!isHome && (
+    <div class="bb-breadcrumb-bar" aria-label="Page navigation">
+      <div class="bb-breadcrumb-inner">
+        <div class="bb-crumb-trail">
+          <a href="/" class="bb-crumb-home">&larr; Home</a>
+          <span class="bb-crumb-sep">/</span>
+          <span class="bb-crumb-current">{title}</span>
+        </div>
+        <div class="bb-crumb-jumps">
+          <a href="/aml-report/">AML Report</a>
+          <a href="/aml-methodology/">Wallet risk methods</a>
+          <a href="/articles">Articles</a>
+          <a href="/projects/">Projects &amp; demos</a>
+        </div>
+      </div>
+    </div>
+  )}
 
   <!-- MAIN CONTENT -->
   <slot />
@@ -127,7 +146,7 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
   <section id="newsletter" class="newsletter-section">
     <div class="newsletter-wrap">
       <h2>Get the Bionic source trail</h2>
-      <p>One short note when an AI, finance, crypto, or risk signal becomes worth documenting. Source-backed notes only. No trading calls, no hype.</p>
+      <p>Get source notes and system records when Bionic Banker publishes a finance and AI source report. No trading calls, no hype.</p>
       <form action="https://formspree.io/f/xdaljypn" method="POST" class="newsletter-form">
         <input type="hidden" name="_form_type" value="newsletter">
         <input type="hidden" name="_subject" value="New Bionic Banker newsletter subscriber">
@@ -152,7 +171,9 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
       <div class="footer-links">
         <div class="footer-col">
           <h4>Explore</h4>
-          <a href="/articles">Blog</a>
+          <a href="/aml-report/">AML Report</a>
+          <a href="/aml-methodology/">Wallet risk methods</a>
+          <a href="/articles">Articles</a>
           <a href="/ai-models">AI Models</a>
           <a href="/ai-intelligence/">AI Intelligence</a>
           <a href="/projects/">Projects</a>
@@ -186,11 +207,11 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
     panel.id = 'bb-panel';
     panel.innerHTML =
       '<button id="bb-panel-close" aria-label="Close menu">&times;</button>' +
-      '<a href="/articles" class="bb-panel-primary">Blog</a>' +
-      '<a href="/ai-models" class="bb-panel-primary">AI Models</a>' +
-      '<a href="/ai-intelligence/" class="bb-panel-primary">AI Intelligence</a>' +
-      '<a href="/projects/" class="bb-panel-primary">Projects</a>' +
-      '<a href="/about" class="bb-panel-primary">About</a>' +
+      '<a href="/" class="bb-panel-primary">Home</a>' +
+      '<a href="/aml-report/" class="bb-panel-primary">AML Report</a>' +
+      '<a href="/articles" class="bb-panel-primary">Articles</a>' +
+      '<a href="/projects/" class="bb-panel-primary">Projects &amp; demos</a>' +
+      '<a href="/start-here" class="bb-panel-primary">Start Here</a>' +
       '<a href="https://t.me/BionicBanker" class="bb-panel-cta" target="_blank" rel="noopener">Join Telegram</a>';
     document.body.appendChild(panel);
 

@@ -93,7 +93,7 @@ const controlLanes = [
         <div>
           <p class="section-kicker">Bionic Control Desk</p>
           <h2>Read the archive as an intelligence library.</h2>
-          <p>Start from a lane, inspect the source trail, and keep the boundary visible. Each note is a review record, not a verdict.</p>
+          <p>Every note shows Source links, Internal records, Limits on what it can claim, and a clear path for Next read. The public intelligence filter ensures the reader knows where to stop.</p>
         </div>
         <div class="archive-count"><strong>{articleCount}</strong><span>records</span></div>
       </div>
@@ -137,15 +137,18 @@ const controlLanes = [
       ))}
     </div>
     <div id="archive-pagination" style="display:flex; justify-content:center; align-items:center; gap:12px; margin-top:2rem; flex-wrap:wrap;">
-      <button type="button" id="pg-prev" class="filter-btn">← Prev</button>
+      <button type="button" id="pg-prev" class="filter-btn">&#8592; Prev</button>
       <span id="pg-status" style="color:var(--text-muted, #9a9aaa); font-size:0.9rem;">Page 1</span>
-      <button type="button" id="pg-next" class="filter-btn">Next →</button>
+      <button type="button" id="pg-next" class="filter-btn">Next &#8594;</button>
     </div>
+    <p class="articles-discipline-note">Article discipline: every post on this page carries source links, Internal records, Limits, and a Next read link.</p>
   </div>
 
   <script is:inline>
-    var activeFilter = 'all';
-    var currentPage = 1;
+    var archiveState = history.state?.bbArchive || {};
+    var activeFilter = archiveState.topic || 'all';
+    var archiveRequest = 0;
+    var currentPage = archiveState.page || 1;
     var pageSize = 12;
     var pagefindApi = null;
     var pagefindUrls = null;
@@ -169,23 +172,35 @@ const controlLanes = [
       var end = start + pageSize;
       var visibleSet = new Set(matched.slice(start, end));
       cards.forEach(function(card) {
-        card.style.display = visibleSet.has(card) ? '' : 'none';
+        if (visibleSet.has(card)) card.style.removeProperty('display');
+        else card.style.setProperty('display', 'none', 'important');
       });
+      document.querySelectorAll('.filter-btn[data-filter]').forEach(function(btn) {
+        var selected = btn.dataset.filter === activeFilter;
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+      history.replaceState(Object.assign({}, history.state, {bbArchive: {
+        topic: activeFilter, page: currentPage, query: searchInput?.value || ''
+      }}), '');
       if (statusEl) statusEl.textContent = 'Page ' + currentPage + ' of ' + totalPages + ' (' + matched.length + ' posts)';
       if (prevBtn) prevBtn.disabled = currentPage <= 1;
       if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
     }
 
-    async function applyArchiveFilters() {
-      currentPage = 1;
+    async function applyArchiveFilters(restore) {
+      var requestId = ++archiveRequest;
+      if (restore !== true) currentPage = 1;
       var query = (searchInput && searchInput.value || '').trim();
       if (query.length >= 2) {
         try {
           if (!pagefindApi) pagefindApi = await import('/pagefind/pagefind.js');
           var res = await pagefindApi.search(query);
           var items = await Promise.all(res.results.slice(0, 40).map(function(r) { return r.data(); }));
+          if (requestId !== archiveRequest) return;
           pagefindUrls = new Set(items.map(function(d) { return new URL(d.url, window.location.origin).pathname; }));
         } catch (e) {
+          if (requestId !== archiveRequest) return;
           pagefindUrls = null;
         }
       } else {
@@ -205,7 +220,9 @@ const controlLanes = [
     if (searchInput) searchInput.addEventListener('input', applyArchiveFilters);
     if (prevBtn) prevBtn.addEventListener('click', function() { if (currentPage > 1) { currentPage--; renderArchive(); } });
     if (nextBtn) nextBtn.addEventListener('click', function() { currentPage++; renderArchive(); });
-    renderArchive();
+    if (searchInput) searchInput.value = archiveState.query || '';
+    if (statusEl) statusEl.setAttribute('aria-live','polite');
+    applyArchiveFilters(true);
   </script>
   <style>
 
@@ -582,6 +599,12 @@ const controlLanes = [
       background: rgba(255,255,255,0.035);
       text-decoration: none;
       color: inherit;
+    }
+    .articles-discipline-note {
+      text-align: center;
+      padding: 1.2rem 0 0.4rem;
+      font-size: 0.82rem;
+      color: var(--text-muted, #9a9aaa);
     }
 
     .route-map-grid span { color: rgba(137,255,198,0.66); font-family: var(--mono); font-size: 0.68rem; }

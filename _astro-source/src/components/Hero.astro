@@ -1,0 +1,45 @@
+---
+// Hero section — one clear action above the fold, trust-first architecture
+import '../styles/global.css';
+---
+
+<section class="hero-section">
+  <p class="hero-eyebrow">AI Finance System Map</p>
+  <h1>Mapping AI systems,<br>risk signals, and source trails.</h1>
+  <p class="hero-copy">Educational content about how AI agents work in finance. Source-backed notes, model explainers, and practical risk analysis. Not financial advice.</p>
+</section>
+
+<style is:global>
+.hero-section {
+  padding: var(--space-4xl) 0 var(--space-xl);
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+@media (min-width: 769px) {
+  .hero-section {
+    padding-top: var(--space-4xl);
+  }
+}
+
+.hero-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent) !important;
+  margin-bottom: var(--space-md);
+}
+
+.hero-section h1 {
+  margin-bottom: var(--space-lg);
+}
+
+.hero-copy {
+  font-size: 1.1rem;
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+</style>

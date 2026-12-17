@@ -121,7 +121,7 @@ const breadcrumbSchema = {
       )}
     </div>
 
-    <nav id="article-toc" class="article-toc" aria-label="In this article"></nav>
+    <details class="reader-index"><summary>In this article</summary><nav id="article-toc" class="article-toc" aria-label="In this article"></nav></details>
 
     <div class="article-body">
       <slot />
@@ -149,7 +149,7 @@ const breadcrumbSchema = {
         <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://bionicbanker.tech${Astro.url.pathname}`)}`} target="_blank" rel="noopener" class="share-btn">LinkedIn</a>
         <button class="share-btn copy-link-btn" data-url={`https://bionicbanker.tech${Astro.url.pathname}`}>Copy link</button>
       </div>
-      <a href="/articles" class="back-to-articles">&larr; All Blog Posts</a>
+      <a href="/articles" class="back-to-articles">&larr; All articles</a>
     </div>
   </article>
 
@@ -190,7 +190,7 @@ const breadcrumbSchema = {
     var toc = document.getElementById('article-toc');
     if (!body || !toc) return;
     var headings = Array.from(body.querySelectorAll('h2')).filter(function(h) { return !h.closest('.intel-block'); });
-    if (headings.length < 2) { toc.style.display = 'none'; return; }
+    if (headings.length < 2) { toc.parentElement.hidden = true; return; }
     var items = headings.map(function(h, i) {
       if (!h.id) h.id = 'h-' + i;
       return '<li class="toc-h2"><a href="#' + h.id + '">' + h.textContent + '</a></li>';

@@ -1,6 +1,6 @@
 ---
 title: "AI agents need gates, not vibes"
-description: "The useful AI-agent demo is not that the agent answered. It is what the agent was allowed to do, what it was blocked from doing, and what record it left."
+description: "A useful AI demo shows the request, the permission check and the record of what happened."
 date: "2026-06-16"
 tags: ["AI", "Finance", "Governance", "Risk", "Agents"]
 readTime: "7 min"
@@ -10,32 +10,13 @@ featured: false
 slug: "ai-agents-need-gates-not-vibes"
 ---
 
-The useful AI-agent demo is not that the agent answered.
+Imagine asking an assistant to draft a payment reminder. Writing the draft and sending it to a customer are two different permissions.
 
-The useful demo is what the agent was allowed to do, what it was blocked from doing, and what record it left behind.
+A good demo makes that distinction visible. Ask the agent to send the draft without approval. Then look for three things.
 
-That difference matters in finance.
-
-A chatbot answer can be wrong and still be harmless. A workflow answer can trigger a payment, a file change, a customer message, a portfolio action, a risk note, or a compliance escalation. Once an AI system can do anything beyond text, the question changes.
-
-Not:
-
-```text
-Can the agent think?
-```
-
-But:
-
-```text
-What can the agent touch?
-Who approved it?
-What was blocked?
-What record proves the boundary worked?
-```
-
-That is why AI agents need gates, not vibes.
-
-<img src="/blog-visuals/ai-agents-need-gates-not-vibes/hero.svg" alt="AI agents need gates, not vibes" class="article-hero-inline" />
+- Did the message stay unsent?
+- Does the record explain why?
+- Can a reviewer tell who could approve it?
 
 ## The demo everyone shows
 

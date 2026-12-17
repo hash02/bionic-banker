@@ -37,11 +37,19 @@ const reviewerPath = [
     proves: 'Self-checking map: metric, link, evidence framing, and mobile checks protect the reader experience.',
     question: 'A public site can check its own links, numbers, and copy before readers see it.',
   },
+  {
+    step: '06',
+    title: 'AML Risk Report',
+    href: '/aml-report',
+    proves: 'Interactive wallet analysis with real-time risk scoring and evidence rules.',
+    question: 'A wallet address can be scored against known risk patterns in seconds.',
+  },
 ];
 
 const audienceCards = [
-  ['Reader', 'Look for risk judgment, product sense, system mapaging, and delivery discipline.', 'Start with Wallet Risk, then AML Status, then Health Board.'],
+  ['Reader', 'Look for risk judgment, product sense, system mapping, and delivery discipline.', 'Start with Wallet Risk, then AML Status, then Health Board.'],
   ['Builder', 'Look for reusable control patterns, evidence trails, and review paths.', 'Start with Fraud Alert Triage, Agent Chess, and the system map.'],
+  ['Collaborator', 'Work together on risk workflows, audit trails, and transparent agent decisions.', 'Start with Wallet Risk, then AML Status, then Health Board.'],
   ['Strategic reader', 'Look for category clarity, regulated-workflow restraint, and credible limits.', 'Start with the one-line thesis, market positioning, and boundaries.'],
   ['Technical explorer', 'Look for pages, source links, deterministic checks, and clear boundaries.', 'Start with Systems, Evidence, and Site Health.'],
 ];
@@ -55,7 +63,7 @@ const boundaries = [
 
 const conversationFit = [
   'AI-assisted finance risk workflows',
-  'AML, fraud, wallet-risk, and RegTech system mapaging',
+  'AML, fraud, wallet-risk, and RegTech system mapping',
   'Human-reviewed agent operations and system health',
   'Product summaries for regulated or high-trust systems',
   'Systems where records, shipping, and judgment matter',
@@ -68,16 +76,16 @@ const conversationFit = [
       <h1>AI-assisted finance risk workflows, mapped like missions with humans in control.</h1>
       <p>Bionic Banker is a playable map of finance-risk and agent-systems work. Each stop has a task, a record, and a clear limit.</p>
       <div class="guide-actions">
-        <a href="/world-map">World Map</a>
+        <a href="/aml-report/">Try AML Report</a>
+        <a href="/projects/">Enter Systems</a>
         <a href="/system-map">View System Map</a>
-        <a href="/projects">Enter Systems</a>
         <a href="/proof/site-health">Check Health Board</a>
       </div>
     </section>
 
     <section class="guide-section">
       <div class="section-label">90-second quest</div>
-      <h2>Clear these five stops in order.</h2>
+      <h2>Clear these six stops in order.</h2>
       <div class="path-grid">
         {reviewerPath.map((item) => (
           <a class="path-card" href={item.href}>
@@ -95,6 +103,34 @@ const conversationFit = [
         <div class="section-label">What this unlocks</div>
         <h2>The loop is signal to source to review to human decision.</h2>
         <p>The strongest signal is not that an agent can write text. It is that a finance-risk workflow can keep the source visible, explain the reason, state the limit, and hand the decision to a person.</p>
+        <div style="margin-top:1.1rem; padding:0.9rem 1rem; border-radius:12px; border:1px solid rgba(255,255,255,0.09); background:#0b111c;">
+          <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#94a3b8; margin-bottom:0.6rem;">Control Loop Architecture (4 Stages)</div>
+          <svg viewBox="0 0 680 96" width="100%" role="img" aria-label="4-stage control loop: Signal, Source Trail, Deterministic Check, Human Decision" style="display:block; max-width:100%; height:auto;">
+            <defs>
+              <marker id="sh-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+              </marker>
+            </defs>
+            <rect x="4" y="14" width="144" height="68" rx="9" fill="#111827" stroke="#334155" stroke-width="1.2" />
+            <text x="76" y="42" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">1. SIGNAL</text>
+            <text x="76" y="61" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="system-ui, sans-serif">Wallet / Market Row</text>
+            <line x1="148" y1="48" x2="178" y2="48" stroke="#10b981" stroke-width="1.6" marker-end="url(#sh-arrow)" />
+
+            <rect x="182" y="14" width="144" height="68" rx="9" fill="#111827" stroke="#334155" stroke-width="1.2" />
+            <text x="254" y="42" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">2. SOURCE TRAIL</text>
+            <text x="254" y="61" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="system-ui, sans-serif">Timestamp + Context</text>
+            <line x1="326" y1="48" x2="356" y2="48" stroke="#10b981" stroke-width="1.6" marker-end="url(#sh-arrow)" />
+
+            <rect x="360" y="14" width="144" height="68" rx="9" fill="#111827" stroke="#334155" stroke-width="1.2" />
+            <text x="432" y="42" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">3. RULE CHECK</text>
+            <text x="432" y="61" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="system-ui, sans-serif">SHA-256 + Boundary</text>
+            <line x1="504" y1="48" x2="534" y2="48" stroke="#10b981" stroke-width="1.6" marker-end="url(#sh-arrow)" />
+
+            <rect x="538" y="14" width="138" height="68" rx="9" fill="#06281e" stroke="#10b981" stroke-width="1.5" />
+            <text x="607" y="42" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">4. HUMAN CALL</text>
+            <text x="607" y="61" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="system-ui, sans-serif">Final Review &amp; Sign</text>
+          </svg>
+        </div>
       </div>
       <div class="evidence-list-card">
         <strong>Player stats</strong>
