@@ -186,6 +186,16 @@ const controlLanes = [
       if (statusEl) statusEl.textContent = 'Page ' + currentPage + ' of ' + totalPages + ' (' + matched.length + ' posts)';
       if (prevBtn) prevBtn.disabled = currentPage <= 1;
       if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
+      // Scroll to first visible article card, move focus for screen readers
+      var firstVisible = matched.find(function(card) { return visibleSet.has(card); });
+      if (firstVisible) {
+        firstVisible.scrollIntoView({ behavior: 'auto', block: 'start' });
+        // Move focus to status element so SR announces the change
+        if (statusEl) {
+          statusEl.setAttribute('tabindex', '-1');
+          statusEl.focus();
+        }
+      }
     }
 
     async function applyArchiveFilters(restore) {
