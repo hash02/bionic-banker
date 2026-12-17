@@ -4,9 +4,10 @@ interface Props {
   description?: string;
   ogImage?: string;
   canonical?: string;
+  wrapMain?: boolean;
 }
 
-const { title, description = "Inside finance. Mapping AI systems, risk signals, source trails, and reports.", ogImage, canonical } = Astro.props;
+const { title, description = "Inside finance. Mapping AI systems, risk signals, source trails, and reports.", ogImage, canonical, wrapMain = true } = Astro.props;
 const fullTitle = title === 'Home' ? 'Bionic Banker - AI Finance System Map' : `${title} - Bionic Banker`;
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).href;
 const ogImageURL = ogImage ? new URL(ogImage, Astro.site).href : undefined;
@@ -138,12 +139,12 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
     </div>
   )}
 
-  <!-- MAIN CONTENT (conditional on wrapMain prop) -->
-  {wrapMain ? <slot /> : (
+  <!-- MAIN CONTENT: BaseLayout provides <main> by default; pages with wrapMain={false} supply their own -->
+  {wrapMain ? (
     <main class="page-main" role="main">
       <slot />
     </main>
-  )}
+  ) : <slot />}
 
   <!-- NEWSLETTER -->
   <section id="newsletter" class="newsletter-section">
