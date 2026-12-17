@@ -55,15 +55,14 @@ const recentPosts = allItems.slice(0, 12);
 const topTags = [...new Set(allItems.flatMap((p) => p.tags))].sort();
 
 ---
-<BaseLayout title="Blog" description="Research articles on AI systems, finance risk, and agent governance.">
+<BaseLayout title="Blog" description="Research articles on AI systems, finance risk, and agent governance." wrapMain={true}>
   <div class="page-header">
     <div class="page-label">Blog</div>
     <h1 class="page-title">The research feed.</h1>
     <p class="page-sub">{articleCount} articles mapped to how systems work, what fails, and where to look for proof. Every claim has a source trail.</p>
   </div>
 
-  <main class="intel-shell">
-    <section class="tag-bar">
+  <section class="tag-bar">
       {topTags.map((tag) => (
         <span class={`tag tag-${tagColorMap[tag] || 'tag-default'}`}>{tag}</span>
       ))}

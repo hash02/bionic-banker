@@ -7,8 +7,7 @@ const generatedDate = new Date(data.generated_at).toISOString().replace('T', ' '
 const metrics = data.metrics ?? {};
 const checks = data.checks ?? [];
 ---
-<BaseLayout title="Site Health" description="QA status for the Bionic Banker public site and review paths.">
-  <main class="page-shell systems-wrap">
+<BaseLayout title="Site Health" description="QA status for the Bionic Banker public site and review paths." wrapMain={true}>
     <section class="page-hero">
       <span class="eyebrow">SITE HEALTH</span>
       <h1 class="page-title">The site checks its own public claims.</h1>

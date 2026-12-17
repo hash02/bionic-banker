@@ -138,10 +138,12 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
     </div>
   )}
 
-  <!-- MAIN CONTENT -->
-  <main class="page-main">
-    <slot />
-  </main>
+  <!-- MAIN CONTENT (conditional on wrapMain prop) -->
+  {wrapMain ? <slot /> : (
+    <main class="page-main" role="main">
+      <slot />
+    </main>
+  )}
 
   <!-- NEWSLETTER -->
   <section id="newsletter" class="newsletter-section">
