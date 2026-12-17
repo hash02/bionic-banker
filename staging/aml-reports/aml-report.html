@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bionic Banker · AML Report</title>
+<link rel="stylesheet" href="../pink-blue.css">
+<style>
+  header { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .logo { font-size: 20px; font-weight: 800; letter-spacing: -.06em; color: var(--paper) !important; text-decoration: none; }
+  .logo i { display:inline-block;border:2px solid rgba(255,255,255,.7);width:14px;height:17px;border-radius:50%;transform:skew(-20deg);margin-right:10px;vertical-align:middle; }
+  h1 { font: normal clamp(36px,5vw,72px)/1.05 Georgia,serif; letter-spacing: -.05em; margin: 40px 0 8px; color: var(--paper); text-align:center; }
+  .status-badge { display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;border:1px solid rgba(86,204,255,.3);background:rgba(86,204,255,.08);color:var(--cyan) !important;font-size:13px;font-weight:700;margin-bottom:16px; }
+  .status-badge .dot { width:7px;height:7px;border-radius:50%;background:var(--ice);display:inline-block;box-shadow:0 0 6px var(--ice); }
+  main { padding: 20px 5vw 60px; max-width: 800px; margin: 0 auto; }
+  .report-section { margin-bottom: 40px; }
+  .report-section h2 { font-size: 24px; color: var(--paper) !important; margin-bottom: 16px; }
+  .report-section p { color: #9a94a8; line-height: 1.7; }
+  .table-wrap { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.08); color: var(--paper) !important; font-size: 14px; }
+  th { color: var(--violet) !important; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+  .risk-high { color: var(--bloom) !important; }
+  .risk-med { color: #fbbf24 !important; }
+  .risk-low { color: var(--ice) !important; }
+  footer { border-top: 1px solid rgba(255,255,255,.1); padding: 30px 0; color: #9a94a8; font-size: 14px; text-align:center; }
+</style>
+</head><body>
+<header><div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+  <a href="/" class="logo"><i></i>Bionic Banker</a>
+  <nav><a href="/">Home</a><a href="/aml-reports/aml-report.html" style="background:rgba(255,255,255,.12);">AML Report</a><a href="/articles/index.html">Articles</a><a href="/projects/projects.html">Projects</a><a href="/start-here/start-here.html">Start Here</a></nav>
+</div></header>
+<h1>AML Compliance Report</h1>
+<main>
+  <div class="report-section">
+    <p>This report provides an overview of the AML compliance framework used for wallet screening and transaction monitoring. All screenings follow the Bionic Banker risk assessment methodology.</p>
+  </div>
+  <div class="card" style="padding:28px;margin-bottom:30px;">
+    <h2 style="font-size:20px;color:var(--paper) !important;margin-bottom:16px;">Risk Screening Methodology</h2>
+    <p style="color:#9a94a8;line-height:1.7;margin:0;">The screening process evaluates wallets against known risk indicators and suspicious transaction patterns. Results are classified as High, Medium, or Low risk based on accumulated evidence.</p>
+  </div>
+  <div class="card" style="padding:28px;margin-bottom:30px;">
+    <h2 style="font-size:20px;color:var(--paper) !important;margin-bottom:16px;">Screening Results Summary</h2>
+    <div class="table-wrap">
+      <table><thead><tr><th>Indicator</th><th>Status</th><th>Last Checked</th></tr></thead><tbody>
+        <tr><td>Suspicious Patterns</td><td class="risk-med">Review Required</td><td>Dec 16, 2026</td></tr>
+        <tr><td>Chain Analysis</td><td class="risk-low">Clear</td><td>Dec 16, 2026</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="card" style="padding:28px;">
+    <h2 style="font-size:20px;color:var(--paper) !important;margin-bottom:16px;">What This Means</h2>
+    <p style="color:#9a94a8;line-height:1.7;margin:0;">A medium risk flag means additional review is recommended but does not indicate confirmed wrongdoing. Each flagged result requires manual human review before any action is taken. No automated decisions are made.</p>
+  </div>
+</main>
+<footer><span>Bionic Banker · AI Finance Research · Human Review Required for All Decisions</span></footer>
+</body></html>
