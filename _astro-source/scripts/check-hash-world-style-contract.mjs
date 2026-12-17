@@ -41,20 +41,6 @@ for (const [text, phrase, label] of required) {
   if (!text.includes(phrase)) fail(`missing ${label}: ${phrase}`);
 }
 
-const visiblePublicFiles = [
-  ['home', pages.home],
-  ['start-here', pages.startHere],
-  ['field-pack', pages.systemMap],
-  ['aml-status', pages.amlStatus],
-  ['agent-case-review', pages.agentCase],
-  ['apps', pages.apps],
-  ['projects', pages.projects],
-  ['fraud-triage', pages.fraudTriage],
-  ['risk-evidence-overview', pages.riskOverview],
-  ['source-catalog', pages.sourceCatalog],
-  ['base-layout', pages.baseLayout],
-];
-
 const staleVisiblePhrases = [
   ['Authority boundary', /Authority boundary/],
   ['Reviewer summary draft', /Reviewer summary draft/],
@@ -90,9 +76,17 @@ const staleVisiblePhrases = [
   ['human approval wording', /human approval/i],
 ];
 
+// Dynamically discover all public pages — check every .astro file against its real content
+const pagesDir = path.join(sourceRoot, 'src/pages');
+const layoutsDir = path.join(sourceRoot, 'src/layouts');
+const visiblePublicFiles = [
+  ...fs.readdirSync(pagesDir).filter(f => f.endsWith('.astro')).map(f => [f.slice(0, -6), read(path.join(pagesDir, f))]),
+  ...fs.readdirSync(layoutsDir).filter(f => f.endsWith('.astro')).map(f => ['base-layout', read(path.join(layoutsDir, f))]),
+];
+
 for (const [name, text] of visiblePublicFiles) {
   for (const [label, pattern] of staleVisiblePhrases) {
-    if (pattern.test(text)) fail(`${name} still contains stale/internal wording: ${label}`);
+    if (pattern.test(text)) fail(`${name}: stale ${label}`);
   }
 }
 

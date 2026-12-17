@@ -15,7 +15,7 @@ const governancePosts = posts
 
 const faqs = [
   ['What is AI governance in finance?', 'AI governance in finance is the control layer around how AI systems are selected, used, monitored, reviewed, and limited before they affect customers, money movement, risk decisions, or regulated workflows.'],
-  ['What is authority governance for AI agents?', 'Authority governance defines what an AI agent is allowed to observe, recommend, update, trigger, or execute, and where human approval is required before an action leaves the system.'],
+  ['What is authority governance for AI agents?', 'Authority governance defines what an AI agent is allowed to observe, recommend, update, trigger, or execute, and where a person must sign off before any action leaves the system.'],
   ['Why is agentic AI different from a chatbot?', 'A chatbot mostly responds. An agentic workflow can plan steps, call tools, move across systems, and trigger actions. That makes the permission boundary and evidence trail more important.'],
   ['What should financial institutions record when AI influences a workflow?', 'They should preserve input data, source documents, model or vendor used, instruction class, tools called, output, human reviewer, approval or rejection, timestamp, escalation path, and final action.'],
   ['Does Bionic Banker provide compliance or investment advice?', 'No. Bionic Banker publishes educational source trails, risk maps, and system notes. It does not provide trading, legal, tax, compliance approval, or investment advice.'],
@@ -50,7 +50,7 @@ const faqSchema = {
       <aside class="authority-stack" aria-label="AI governance control stack">
         <div><span>01</span><strong>Model output</strong><em>claim, draft, score, summary</em></div>
         <div><span>02</span><strong>Source trail</strong><em>records before interpretation</em></div>
-        <div><span>03</span><strong>Authority boundary</strong><em>what the agent may do</em></div>
+        <div><span>03</span><strong>Control point</strong><em>what the agent may do</em></div>
         <div><span>04</span><strong>Human review</strong><em>approval before external action</em></div>
         <div><span>05</span><strong>Audit record</strong><em>evidence that survives the workflow</em></div>
       </aside>
@@ -79,7 +79,7 @@ const faqSchema = {
       </div>
       <div class="compare-card">
         <section><strong>Tool governance</strong><p>Vendor, data, procurement, retention, risk tier.</p></section>
-        <section><strong>Authority governance</strong><p>Decision rights, tool permissions, stop conditions, evidence records, human accountability.</p></section>
+        <section><strong>Authority governance</strong><p>Decision rights, tool access rules, stop conditions, evidence records, human accountability.</p></section>
       </div>
     </section>
 
