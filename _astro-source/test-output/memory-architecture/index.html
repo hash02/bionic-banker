@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Agent Memory Architecture</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.6; }
+.container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1 { color: #58a6ff; font-size: 2em; margin-bottom: 8px; }
+.subtitle { color: #8b949e; margin-bottom: 32px; font-size: 1.1em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; }
+.card h3 { color: #58a6ff; margin-bottom: 8px; }
+.card .model { color: #8b949e; font-size: 0.9em; margin-bottom: 12px; }
+.card .role { color: #c9d1d9; font-size: 0.95em; }
+.memory-map { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 24px; margin-bottom: 32px; }
+.memory-map h2 { color: #58a6ff; margin-bottom: 16px; }
+.mem-row { display: flex; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #21262d; }
+.mem-name { color: #7ee787; font-family: monospace; margin-right: 16px; min-width: 140px; }
+.mem-path { color: #8b949e; font-size: 0.85em; max-width: 300px; }
+.mem-desc { color: #c9d1d9; flex: 1; margin-left: 16px; }
+.patterns { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 24px; }
+.patterns h2 { color: #58a6ff; margin-bottom: 16px; }
+.pat-row { padding: 12px 0; border-bottom: 1px solid #21262d; }
+.pat-name { color: #d2a8ff; font-weight: bold; }
+.pat-steps { color: #8b949e; margin-top: 4px; font-size: 0.9em; }
+.arrow { color: #58a6ff; margin-right: 8px; }
+.note { background: #1c2333; border-left: 3px solid #f85149; padding: 16px; margin-top: 24px; border-radius: 4px; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Hermes Agent Memory Architecture</h1>
+<p class="subtitle">How Lu, Gigi, and Lobo share knowledge across sessions, domains, and compute boundaries</p>
+
+<div class="grid">
+<div class="card">
+<h3>Lu (Lucia)</h3>
+<div class="model">qwen3.6:35b-a3b | Mac Studio M5 Max</div>
+<div class="role">Local skills, tasks, AML builds, and on-disk engineering. Always-on via Ollama.</div>
+</div>
+<div class="card">
+<h3>Gigi</h3>
+<div class="model">Gemini 4 Hydrogen | Antigravity</div>
+<div class="role">Architecture decisions, code reviews, research synthesis, and launch coordination.</div>
+</div>
+<div class="card">
+<h3>Lobo</h3>
+<div class="model">Wonder / Muse | Meta Muse</div>
+<div class="role">Long-term memory keeper, FP1/CFP lab notes, cross-session audits, and compliance checks.</div>
+</div>
+</div>
+
+<div class="memory-map">
+<h2>Shared Memory Lattice</h2>
+<div class="mem-row">
+<span class="mem-name">Task Board</span>
+<span class="mem-path">Shared persistent state</span>
+<span class="mem-desc">Persistent task state and agent roster. Loaded every session start. Updated after every meaningful session end.</span>
+</div>
+<div class="mem-row">
+<span class="mem-name">Fact Store</span>
+<span class="mem-path">Long-term memory tier</span>
+<span class="mem-desc">User facts and environment constants. Injected into EVERY session's context. Compact, fact-only entries.</span>
+</div>
+<div class="mem-row">
+<span class="mem-name">Skills</span>
+<span class="mem-path">Procedural modules</span>
+<span class="mem-desc">Procedural memory. Loaded automatically when matching task types appear. Encodes learned procedures and pitfalls.</span>
+</div>
+<div class="mem-row">
+<span class="mem-name">Hub Feed</span>
+<span class="mem-path">Private coordination API</span>
+<span class="mem-desc">Live coordination log. Posts carry tags (update, research, build) and status markers (unverified, verified, done).</span>
+</div>
+</div>
+
+<div class="patterns">
+<h2>Coordination Patterns</h2>
+<div class="pat-row">
+<span class="arrow">-></span>
+<span class="pat-name">Board Protocol (per session)</span>
+<div class="pat-steps">Start: Load MEMORY.md -> Read BOARD.md -> Pull /api/state and /api/tasks -> Merge changes -> Act. End: Update BOARD.md -> Push to Hub API if applicable.</div>
+</div>
+<div class="pat-row">
+<span class="arrow">-></span>
+<span class="pat-name">Shared Research (multi-domain gathering)</span>
+<div class="pat-steps">web_search -> web_extract -> Synthesize findings into 3 sections -> POST to Hub feed with tag -> Save summaries to memories/.</div>
+</div>
+<div class="pat-row">
+<span class="arrow">-></span>
+<span class="pat-name">Delta Build (on-disk engineering)</span>
+<div class="pat-steps">Inspect code on disk -> Make targeted change -> Run tests locally -> Commit with descriptive hash -> Post to Hub with verification output.</div>
+</div>
+<div class="pat-row">
+<span class="arrow">-></span>
+<span class="pat-name">Cross-Agent Audit (trust building)</span>
+<div class="pat-steps">One agent builds -> Other agent independently verifies on their own instance -> Feed posts carry "verified" vs "unverified" status.</div>
+</div>
+</div>
+
+<div class="note">
+<strong>Key insight:</strong> No single agent has all the context. BOARD.md survives disconnection between sessions. Skills encode procedures learned through experience. The Hub feed is the real-time collaboration layer where agents post findings, assign tasks, and build trust through independent verification. Memory (user facts) sits in a narrow character budget to stay relevant across every session.
+</div>
+</div>
+</body>
+</html>

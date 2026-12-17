@@ -145,8 +145,10 @@ const controlLanes = [
   </div>
 
   <script is:inline>
-    var activeFilter = 'all';
-    var currentPage = 1;
+    var archiveState = history.state?.bbArchive || {};
+    var activeFilter = archiveState.topic || 'all';
+    var archiveRequest = 0;
+    var currentPage = archiveState.page || 1;
     var pageSize = 12;
     var pagefindApi = null;
     var pagefindUrls = null;
@@ -170,23 +172,35 @@ const controlLanes = [
       var end = start + pageSize;
       var visibleSet = new Set(matched.slice(start, end));
       cards.forEach(function(card) {
-        card.style.display = visibleSet.has(card) ? '' : 'none';
+        if (visibleSet.has(card)) card.style.removeProperty('display');
+        else card.style.setProperty('display', 'none', 'important');
       });
+      document.querySelectorAll('.filter-btn[data-filter]').forEach(function(btn) {
+        var selected = btn.dataset.filter === activeFilter;
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+      history.replaceState(Object.assign({}, history.state, {bbArchive: {
+        topic: activeFilter, page: currentPage, query: searchInput?.value || ''
+      }}), '');
       if (statusEl) statusEl.textContent = 'Page ' + currentPage + ' of ' + totalPages + ' (' + matched.length + ' posts)';
       if (prevBtn) prevBtn.disabled = currentPage <= 1;
       if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
     }
 
-    async function applyArchiveFilters() {
-      currentPage = 1;
+    async function applyArchiveFilters(restore) {
+      var requestId = ++archiveRequest;
+      if (restore !== true) currentPage = 1;
       var query = (searchInput && searchInput.value || '').trim();
       if (query.length >= 2) {
         try {
           if (!pagefindApi) pagefindApi = await import('/pagefind/pagefind.js');
           var res = await pagefindApi.search(query);
           var items = await Promise.all(res.results.slice(0, 40).map(function(r) { return r.data(); }));
+          if (requestId !== archiveRequest) return;
           pagefindUrls = new Set(items.map(function(d) { return new URL(d.url, window.location.origin).pathname; }));
         } catch (e) {
+          if (requestId !== archiveRequest) return;
           pagefindUrls = null;
         }
       } else {
@@ -206,7 +220,9 @@ const controlLanes = [
     if (searchInput) searchInput.addEventListener('input', applyArchiveFilters);
     if (prevBtn) prevBtn.addEventListener('click', function() { if (currentPage > 1) { currentPage--; renderArchive(); } });
     if (nextBtn) nextBtn.addEventListener('click', function() { currentPage++; renderArchive(); });
-    renderArchive();
+    if (searchInput) searchInput.value = archiveState.query || '';
+    if (statusEl) statusEl.setAttribute('aria-live','polite');
+    applyArchiveFilters(true);
   </script>
   <style>
 

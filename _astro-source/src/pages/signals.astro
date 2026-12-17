@@ -389,7 +389,7 @@ const visualRoadmap = [
     </section>
 
     <section class="lane-grid">
-      {lanes.map((lane) => (
+      {lanes.filter((l) => l.id !== 'public-wallet-watch').map((lane) => (
         <article class="lane-card" id={lane.id}>
           <span>{lane.label}</span>
           <h3>{lane.question}</h3>

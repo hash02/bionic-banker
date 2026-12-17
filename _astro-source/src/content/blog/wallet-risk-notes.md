@@ -1,5 +1,5 @@
 ---
-title: "Wallet Risk Notes | Bionic Banker"
+title: "Wallet Risk Notes"
 description: "A field-note gallery showing how wallet-risk patterns can be explained with rules, scores, and a plain-language voice layer."
 date: "2026-03-14"
 tags: ["Tech"]

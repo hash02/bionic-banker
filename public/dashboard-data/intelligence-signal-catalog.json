@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-05-19T02:45:00Z",
+  "status": "live_signal_catalog_v4",
+  "purpose": "Visible risk and market signal rows for the Bionic Banker Risk Signals page. This file describes website signals in plain public language.",
+  "privacy_boundary": "Public signal rows only. Trading-related rows are research and paper-mode context unless a public source explicitly says otherwise.",
+  "refresh_note": "Market prices refresh in the browser from public APIs when available. Snapshot rows should be read as signs of motion, not investment advice.",
+  "signal_lanes": [
+    {
+      "id": "heartbeat",
+      "label": "Heartbeat",
+      "question": "Is the live snapshot recent, readable, and honest about its limits?",
+      "public_source": "/dashboard-data/heartbeat.json",
+      "display_mode": "live snapshot"
+    },
+    {
+      "id": "btc-market",
+      "label": "BTC Market",
+      "question": "What does a public market feed show when it is separated from investment advice?",
+      "public_source": "CoinGecko public markets API",
+      "display_mode": "browser refresh"
+    },
+    {
+      "id": "sol-market",
+      "label": "SOL Market",
+      "question": "How can a research page show public crypto context without making a trading claim?",
+      "public_source": "CoinGecko public markets API",
+      "display_mode": "browser refresh"
+    },
+    {
+      "id": "public-wallet-watch",
+      "label": "Public Wallet Watch",
+      "question": "What can public whale-wallet movement teach when it is documented as context instead of copied as advice?",
+      "public_source": "Public blockchain explorers and community-known wallet lists",
+      "display_mode": "bounded report lane"
+    },
+    {
+      "id": "agent-questions",
+      "label": "AI Questions",
+      "question": "Which public questions help someone understand how AI systems are designed?",
+      "public_source": "/gaps",
+      "display_mode": "question atlas"
+    }
+  ],
+  "ticket_rows": [
+    {
+      "id": "ticket-001",
+      "lane": "Risk & Evidence Overview",
+      "status": "live",
+      "question": "Can someone follow wallet risk, agent coordination, heartbeat, reports, and stack signals without reading the whole archive?",
+      "public_note": "The Risk & Evidence Overview is the guided review path through the live pages.",
+      "link": "/risk-evidence-overview/"
+    },
+    {
+      "id": "ticket-002",
+      "lane": "Learning Layer",
+      "status": "live",
+      "question": "Can a visitor learn current AI engineering concepts before opening the source links?",
+      "public_note": "Knowledge Base includes definitions and an Knowledge Map.",
+      "link": "/learn/"
+    },
+    {
+      "id": "ticket-003",
+      "lane": "Heartbeat",
+      "status": "snapshot",
+      "question": "Can a public page show system motion in a way someone can understand?",
+      "public_note": "The heartbeat snapshot shows motion with clear limits.",
+      "link": "/heartbeat/"
+    },
+    {
+      "id": "ticket-004",
+      "lane": "Wallet Risk",
+      "status": "visible",
+      "question": "Can wallet risk notes and plain-language explanation be shown as one useful workflow?",
+      "public_note": "Wallet Risk ties detection, explanation, limits, and public links together.",
+      "link": "/wallet-risk/"
+    },
+    {
+      "id": "ticket-005",
+      "lane": "Question Atlas",
+      "status": "live",
+      "question": "Can broad AI questions help people understand the concepts before they inspect the examples?",
+      "public_note": "The Questions page starts with plain questions and links to Knowledge Base, Reports, and Risk & Evidence Overview.",
+      "link": "/gaps/"
+    },
+    {
+      "id": "ticket-006",
+      "lane": "Public Wallet Watch",
+      "status": "unblocked",
+      "question": "Can popular public wallet addresses be documented as educational signal records without encouraging blind copy-trading?",
+      "public_note": "Public-address reporting is allowed for publishing when it keeps sources, context, and limits visible. External submissions, registrations, and third-party account actions stay review-gated.",
+      "link": "/signals/#public-wallet-watch"
+    }
+  ],
+  "external_feeds": [
+    {
+      "id": "btc",
+      "asset": "Bitcoin",
+      "symbol": "BTC",
+      "coingecko_id": "bitcoin"
+    },
+    {
+      "id": "sol",
+      "asset": "Solana",
+      "symbol": "SOL",
+      "coingecko_id": "solana"
+    },
+    {
+      "id": "eth",
+      "asset": "Ethereum",
+      "symbol": "ETH",
+      "coingecko_id": "ethereum"
+    }
+  ]
+}
