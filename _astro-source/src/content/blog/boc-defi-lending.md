@@ -43,7 +43,7 @@ Fourth, when things go wrong, they go wrong fast. Liquidations don't happen grad
 And here's the part that really matters: large investors, just 2% of the platform, get liquidated at twice the rate of regular users. The whales feel the pain the hardest because they're the most leveraged.
 
 <div class="embed-visual">
-  <iframe src="/blog-visuals/boc-defi/comparison-table.html" style="width:100%;height:520px;border:none;border-radius:12px;"></iframe>
+  <iframe src="/blog-visuals/boc-defi/comparison-table.html" title="Aave V3 versus traditional banks side by side" style="width:100%;height:520px;border:none;border-radius:12px;"></iframe>
   <noscript><img src="/blog-visuals/png/boc-defi-comparison-table.png" alt="Aave V3 vs Traditional Banks comparison table" style="width:100%;border-radius:12px;" loading="lazy" /></noscript>
   <p class="embed-caption"><span class="interactive-badge">INTERACTIVE</span> Aave V3 vs. Traditional Banks: Key Metrics Compared (Source: Bank of Canada SAP 2026-13)</p>
 </div>
@@ -75,7 +75,7 @@ And here's the thing that makes this philosophically different from anything tha
 That is an extremely powerful concept. And also a dangerous one, if you don't respect it.
 
 <div class="embed-visual">
-  <iframe src="/blog-visuals/boc-defi/code-is-law.html" style="width:100%;height:480px;border:none;border-radius:12px;"></iframe>
+  <iframe src="/blog-visuals/boc-defi/code-is-law.html" title="How enforcement works in DeFi versus traditional finance" style="width:100%;height:480px;border:none;border-radius:12px;"></iframe>
   <noscript><img src="/blog-visuals/png/boc-defi-code-is-law.png" alt="How Enforcement Works: Traditional Finance vs DeFi" style="width:100%;border-radius:12px;" loading="lazy" /></noscript>
   <p class="embed-caption"><span class="interactive-badge">INTERACTIVE</span> How Enforcement Works: Traditional Finance vs. DeFi Lending</p>
 </div>

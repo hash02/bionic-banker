@@ -22,10 +22,6 @@ I went through seven of them, one from each firm. Here's what caught my attentio
   <iframe src="/blog-visuals/finance-github-repos/repo-map/" title="What elite finance open-sources" style="width:100%;min-height:620px;border:none;border-radius:12px;" loading="lazy"></iframe>
 </div>
 
-<div class="embed-visual">
-  <iframe src="/blog-visuals/finance-github-repos/repo-map/" title="What elite finance open-sources" style="width:100%;min-height:620px;border:none;border-radius:12px;" loading="lazy"></iframe>
-</div>
-
 ---
 
 ## 1. Jane Street: magic-trace process tracing

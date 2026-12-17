@@ -22,10 +22,6 @@ But I work in finance, and the first thing they teach you when you read a table 
   <iframe src="/blog-visuals/ai-model-benchmark-cost/score-per-dollar/" title="The leaderboard has a hidden column" style="width:100%;min-height:560px;border:none;border-radius:12px;" loading="lazy"></iframe>
 </div>
 
-<div class="embed-visual">
-  <iframe src="/blog-visuals/ai-model-benchmark-cost/score-per-dollar/" title="The leaderboard has a hidden column" style="width:100%;min-height:560px;border:none;border-radius:12px;" loading="lazy"></iframe>
-</div>
-
 ---
 
 ## The Column Everyone Is Ignoring

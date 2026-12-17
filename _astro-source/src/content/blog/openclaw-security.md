@@ -28,7 +28,7 @@ And it's not like these are edge cases. ClawHavoc, a campaign that dropped 335 m
 This is the nightmare scenario we built on purpose. We needed agents to work. We didn't make them secure first. We needed speed, and speed is what we got.
 
 <div class="embed-visual">
-  <iframe src="/blog-visuals/openclaw-security/01-hero-banner.html" style="width:100%;min-height:400px;border:none;border-radius:12px;"></iframe>
+  <iframe src="/blog-visuals/openclaw-security/01-hero-banner.html" title="OpenClaw security findings at a glance" style="width:100%;min-height:400px;border:none;border-radius:12px;"></iframe>
   <div class="embed-caption">
     <span>OpenClaw Security , 26% of 31,000+ skills malicious or exploitable</span>
     <span class="interactive-badge">INTERACTIVE</span>
@@ -52,7 +52,7 @@ And Moltbook,the AI-native social network,got breached and dumped 35,000 emails 
 Nine known CVEs. Three with active exploits. And those are just the ones someone bothered to disclose.
 
 <div class="embed-visual">
-  <iframe src="/blog-visuals/openclaw-security/02-cve-timeline.html" style="width:100%;min-height:500px;border:none;border-radius:12px;"></iframe>
+  <iframe src="/blog-visuals/openclaw-security/02-cve-timeline.html" title="Timeline of known agent CVEs from 2025 to 2026" style="width:100%;min-height:500px;border:none;border-radius:12px;"></iframe>
   <div class="embed-caption">
     <span>CVE Timeline , Known Agent Vulnerabilities 2025-2026</span>
     <span class="interactive-badge">INTERACTIVE</span>
@@ -86,7 +86,7 @@ Palo Alto's research team showed a case: they poisoned an orchestration agent wi
 Cascading failures. Silent compromise. The whole mesh architecture assumes integrity at every node, and if one node is compromised, you don't have a detection problem,you have a lateral movement problem.
 
 <div class="embed-visual">
-  <iframe src="/blog-visuals/openclaw-security/03-cascade-attack.html" style="width:100%;min-height:450px;border:none;border-radius:12px;"></iframe>
+  <iframe src="/blog-visuals/openclaw-security/03-cascade-attack.html" title="How one poisoned agent compromises the chain" style="width:100%;min-height:450px;border:none;border-radius:12px;"></iframe>
   <div class="embed-caption">
     <span>Multi-Agent Cascade Attack , How One Poisoned Agent Compromises the Chain</span>
     <span class="interactive-badge">INTERACTIVE</span>

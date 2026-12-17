@@ -35,7 +35,7 @@ We're talking about $2.6 trillion to $4.4 trillion in annual potential value acr
 This is the moment. This is the window where you can still move fast and not be the fifth person into a crowded lane.
 
 <div class="embed-visual">
-  <iframe src="/blog-visuals/agentic-ai-banking/02-global-stats.html" style="width:100%;min-height:420px;border:none;border-radius:12px;"></iframe>
+  <iframe src="/blog-visuals/agentic-ai-banking/02-global-stats.html" title="Agentic AI market stats across countries" style="width:100%;min-height:420px;border:none;border-radius:12px;"></iframe>
   <p class="embed-caption"><span class="interactive-badge">INTERACTIVE</span> Global Agentic AI Market Stats (2025-2026)</p>
 </div>
 
@@ -80,7 +80,7 @@ And ANZ is part of something bigger. They committed to their 2030 Strategy, whic
 ANZ didn't ask "how do we replace people." They asked "how do we free people to do what only humans do well." Different question. Different outcome.
 
 <div class="embed-visual">
-  <iframe src="/blog-visuals/agentic-ai-banking/03-country-comparison.html" style="width:100%;min-height:500px;border:none;border-radius:12px;"></iframe>
+  <iframe src="/blog-visuals/agentic-ai-banking/03-country-comparison.html" title="Comparing agentic AI deployment by country" style="width:100%;min-height:500px;border:none;border-radius:12px;"></iframe>
   <p class="embed-caption"><span class="interactive-badge">INTERACTIVE</span> US vs India vs Australia vs Canada: Agentic AI Deployment</p>
 </div>
 
@@ -101,7 +101,7 @@ The gap is not in invention. The gap is in scale and speed. US banks are at 500 
 And the reason is real. OSFI regulation moves slower than Silicon Valley. The Big 5 have more to lose from breaking something than from moving slower. Regulatory risk is genuine. But here's what happens when you move slower than the world: the world sets the standard, and you spend the next five years catching up to it instead of defining it.
 
 <div class="embed-visual">
-  <iframe src="/blog-visuals/agentic-ai-banking/04-canada-big5.html" style="width:100%;min-height:500px;border:none;border-radius:12px;"></iframe>
+  <iframe src="/blog-visuals/agentic-ai-banking/04-canada-big5.html" title="AI agent maturity of Canada's Big Five banks" style="width:100%;min-height:500px;border:none;border-radius:12px;"></iframe>
   <p class="embed-caption"><span class="interactive-badge">INTERACTIVE</span> Canada's Big 5: AI Agent Maturity and Key Metrics (2026)</p>
 </div>
 
