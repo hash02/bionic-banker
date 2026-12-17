@@ -16,9 +16,7 @@ const featured = sortedPosts[0];
 <BaseLayout
   title="Home"
   description="Bionic Banker publishes AI finance, fintech, crypto, risk, and source-backed systems research."
->
-  <main class="page-main">
-    
+ wrapMain={true}>
     <!-- Hero: one clear value proposition above the fold -->
     <section class="hero">
       <div class="container">
@@ -245,9 +243,6 @@ const featured = sortedPosts[0];
         </a>
       </div>
     </section>
-
-  </main>
-
   <style is:global>
     .page-main {
       min-height: 80vh;

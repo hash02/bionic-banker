@@ -22,8 +22,7 @@ const sampleUpdates = [
   'A new diagram or system map makes a hard finance/AI pattern easier to inspect.',
 ];
 ---
-<BaseLayout title="Updates" description="Subscribe to Bionic Banker source notes and system records: finance, AI, risk, source trails, and clear limits without trading calls or hype.">
-  <main class="updates-shell">
+<BaseLayout title="Updates" description="Subscribe to Bionic Banker source notes and system records: finance, AI, risk, source trails, and clear limits without trading calls or hype." wrapMain={true}>
     <section class="updates-hero">
       <div class="updates-kicker">Bionic Banker updates</div>
       <h1>Source notes and system records, not trading calls.</h1>
@@ -94,7 +93,6 @@ const sampleUpdates = [
         {sampleUpdates.map((item) => <li>{item}</li>)}
       </ul>
     </section>
-  </main>
 </BaseLayout>
 
 <style>

@@ -94,8 +94,7 @@ const sourceLinks = [
   },
 ];
 ---
-<BaseLayout title="Wallet Risk Assessment" description="A plain-language wallet risk assessment showing how transaction rules, scores, and explanation notes can sit next to each other without exposing private data.">
-  <main class="wallet-shell">
+<BaseLayout title="Wallet Risk Assessment" description="A plain-language wallet risk assessment showing how transaction rules, scores, and explanation notes can sit next to each other without exposing private data." wrapMain={true}>
     <section class="wallet-hero">
       <div class="wallet-hero-copy">
         <span class="eyebrow">Wallet Risk Assessment</span>
@@ -313,8 +312,6 @@ const sourceLinks = [
         <strong>Check the report snapshot</strong>
       </a>
     </section>
-  </main>
-
   <style>
     .wallet-shell {
       width: 100%;

@@ -62,8 +62,7 @@ const readingAngles = [
   ['Product pattern', 'Shows regulated workflow design: useful assistance without pretending to be the final decision-maker.']
 ];
 ---
-<BaseLayout title={title} description={description} canonical="https://bionicbanker.tech/fraud-alert-triage/">
-  <main class="proof-page">
+<BaseLayout title={title} description={description} canonical="https://bionicbanker.tech/fraud-alert-triage/" wrapMain={true}>
     <section class="proof-hero">
       <div class="proof-kicker">Synthetic case sample</div>
       <h1>Fraud Alert Triage Workflow</h1>
@@ -200,8 +199,6 @@ const readingAngles = [
       <h2>Public summary, bounded claims.</h2>
       <p>This page is a public review summary for human inspection. It uses no employer data, client data, private wallet data, secrets, or real customer identifiers. It should be read as a synthetic workflow demonstration, not as a claim of live fraud-detection performance.</p>
     </section>
-  </main>
-
   <style>
     .proof-page {
       max-width: var(--max);

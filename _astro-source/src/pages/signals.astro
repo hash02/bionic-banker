@@ -109,14 +109,12 @@ const visualRoadmap = [
   'Stablecoin settlement diagram: Visa network layer, regulated fintech surface, CAD stablecoin object, and open-banking bridge.'
 ];
 ---
-<BaseLayout title="Signals" description="Latest source and market signals from Bionic Banker. Research only, not trading advice.">
+<BaseLayout title="Signals" description="Latest source and market signals from Bionic Banker. Research only, not trading advice." wrapMain={true}>
   <div class="page-header">
     <div class="page-label">Signals</div>
     <h1 class="page-title">Signals are records for questions</h1>
     <p class="page-sub">A simple board for what moved recently, where the row came from, and what it does not claim. Signals are records for questions: source trails, review questions, and clear limits and report links without trading calls.</p>
   </div>
-
-  <main class="intel-shell">
     <section class="alive-console">
       <div class="console-copy">
         <span class="section-label">Today</span>
@@ -434,8 +432,6 @@ const visualRoadmap = [
     </section>
       </div>
     </details>
-  </main>
-
   <script>
     const strip = document.querySelector('.market-strip');
     const feedNote = document.querySelector('[data-feed-note]');

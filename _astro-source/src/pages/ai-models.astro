@@ -125,7 +125,7 @@ const financeUseCases = [
 <BaseLayout
   title="AI Models"
   description="Simple Bionic Banker guides to AI models, model families, benchmarks, costs, and how to use them in finance workflows with evidence and human review."
->
+ wrapMain={true}>
   <div class="page-header ai-models-hero">
     <div class="page-label">AI Models</div>
     <h1>AI models for finance, explained simply.</h1>
@@ -137,8 +137,6 @@ const financeUseCases = [
       <a href="/blog/ai-model-benchmark-cost/">Read benchmark cost</a>
     </div>
   </div>
-
-  <main class="models-wrap">
     <section class="model-intro-card control-map-card">
       <span class="section-label">How to read models</span>
       <h2>Use a model as part of a control map.</h2>
@@ -249,8 +247,6 @@ const financeUseCases = [
         ))}
       </div>
     </section>
-  </main>
-
   <style>
     .ai-models-hero { padding-bottom: 1rem; }
     .model-hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: center; margin-top: 1.25rem; }

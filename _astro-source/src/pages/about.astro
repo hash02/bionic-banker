@@ -16,8 +16,7 @@ const collaboration = [
   'Clear writing that turns complex systems into useful paths',
 ];
 ---
-<BaseLayout title="About" description="Bionic Banker is a public AI finance intelligence system for source trails, risk boundaries, agent governance, and human-reviewed evidence maps.">
-  <main class="about-shell">
+<BaseLayout title="About" description="Bionic Banker is a public AI finance intelligence system for source trails, risk boundaries, agent governance, and human-reviewed evidence maps." wrapMain={true}>
     <section class="about-hero">
       <div class="about-kicker">About Hash / Bionic Banker</div>
       <h1>I build maps for finance, AI agents, and risk work grounded in public evidence and human review.</h1>
@@ -71,7 +70,6 @@ const collaboration = [
         {collaboration.map((item) => <span>{item}</span>)}
       </div>
     </section>
-  </main>
 </BaseLayout>
 
 <style>

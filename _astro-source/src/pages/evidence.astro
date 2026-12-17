@@ -14,8 +14,7 @@ const orderedProjects = [
   ...projects.filter((project) => !flagshipOrder.includes(project.id)),
 ];
 ---
-<BaseLayout title="Evidence Catalog" description="Rendered reader-facing catalog for Bionic Banker catalog sections, sources, numbers, and boundaries.">
-  <main class="page-shell systems-wrap">
+<BaseLayout title="Evidence Catalog" description="Rendered reader-facing catalog for Bionic Banker catalog sections, sources, numbers, and boundaries." wrapMain={true}>
     <section class="page-hero">
       <span class="eyebrow">Evidence Index</span>
       <h1 class="page-title">Source trails, not raw JSON first.</h1>
@@ -94,5 +93,4 @@ const orderedProjects = [
         <p>The raw catalog remains machine-readable, but the reader path starts here so records have labels, limits, and context.</p>
       </div>
     </section>
-  </main>
 </BaseLayout>

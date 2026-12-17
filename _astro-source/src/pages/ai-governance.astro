@@ -34,9 +34,8 @@ const faqSchema = {
 <BaseLayout
   title="AI Governance in Finance"
   description="AI governance in finance explained through agent authority, model risk, source trails, evidence records, human review, and clear control boundaries."
->
+ wrapMain={true}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <main class="governance-shell">
     <section class="governance-hero">
       <div>
         <span class="kicker">AI Governance</span>
@@ -110,7 +109,6 @@ const faqSchema = {
         ))}
       </div>
     </section>
-  </main>
   <style>
     .governance-shell { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; padding: 5rem 0; color: var(--text); }
     .governance-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.75fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: center; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid rgba(128,255,196,0.16); border-radius: 28px; background: radial-gradient(circle at top left, rgba(31,160,104,0.16), transparent 40%), linear-gradient(180deg, rgba(6,28,17,0.78), rgba(1,8,5,0.94)); box-shadow: 0 30px 90px rgba(0,0,0,0.32); }

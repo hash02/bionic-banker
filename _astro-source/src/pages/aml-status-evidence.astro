@@ -31,8 +31,7 @@ const proofCards = [
   },
 ];
 ---
-<BaseLayout title="AML Status" description="An AML status page for Bionic Banker: what was checked, what stays local, and what the system cannot do.">
-  <main class="aml-proof-shell">
+<BaseLayout title="AML Status" description="An AML status page for Bionic Banker: what was checked, what stays local, and what the system cannot do." wrapMain={true}>
     <section class="aml-proof-hero">
       <div>
         <span class="eyebrow">AML Status</span>
@@ -189,8 +188,6 @@ const proofCards = [
         <strong>Return to the systems index</strong>
       </a>
     </section>
-  </main>
-
   <style>
     .aml-proof-shell {
       width: 100%;

@@ -229,8 +229,7 @@ const projectPrinciples = [
 
 ---
 
-<BaseLayout title={title} description={description} canonical="https://bionicbanker.tech/projects/">
-  <main class="project-apps-wrap">
+<BaseLayout title={title} description={description} canonical="https://bionicbanker.tech/projects/" wrapMain={true}>
     <section class="project-hero">
       <p class="eyebrow">Projects + Labs</p>
       <h1>Projects as working demos, not abstract claims.</h1>
@@ -329,8 +328,6 @@ const projectPrinciples = [
         {projectPrinciples.map((signal) => <li>{signal}</li>)}
       </ul>
     </section>
-  </main>
-
   <style is:global>
     .project-apps-wrap { max-width: 1220px; margin: 0 auto; padding: 5.5rem 1.2rem 4rem; }
     .project-hero { border: 1px solid rgba(31,160,104,.35); border-radius: 30px; padding: clamp(2rem, 5vw, 4rem); background: radial-gradient(circle at 20% 0%, rgba(31,160,104,.2), transparent 42%), #020704; }

@@ -100,8 +100,7 @@ const inspectionRows = scenes
     };
   });
 ---
-<BaseLayout title="Risk Review Overview" description="A guided tour through Bionic Banker systems, reports, modern questions, and live signal pages.">
-  <main class="tour-shell">
+<BaseLayout title="Risk Review Overview" description="A guided tour through Bionic Banker systems, reports, modern questions, and live signal pages." wrapMain={true}>
     <section class="tour-hero">
       <div>
         <h1>Risk Review Overview</h1>
@@ -465,8 +464,6 @@ const inspectionRows = scenes
         ))}
       </div>
     </section>
-  </main>
-
   <script is:inline>
   (function() {
     var app = document.querySelector('[data-tour-app]');

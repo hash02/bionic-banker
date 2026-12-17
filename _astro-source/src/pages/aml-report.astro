@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout
   title="AML & Wallet-Risk Report Preview"
   description="Deterministic EVM wallet-risk and transaction hygiene checks with transparent evidence trails and clear screening boundaries."
->
+ wrapMain={true}>
   <main class="container" style="max-width:960px; margin:0 auto; padding:2.5rem 1.25rem 4rem;">
     <section style="margin-bottom:2rem;">
       <p style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--color-accent, #10b981); margin-bottom:0.5rem;">
@@ -215,7 +215,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p style="font-size:0.83rem; color:#94a3b8; margin:0.5rem 0 0; line-height:1.5;">Never. It reads public EVM address strings and structured transaction rows only. No wallet signature, private key, or custody permission is ever requested.</p>
       </details>
     </section>
-  </main>
 </BaseLayout>
 
 <script>
