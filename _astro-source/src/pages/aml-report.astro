@@ -53,6 +53,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <section class="card" style="padding:1.5rem; margin-bottom:1.5rem; border:1px solid rgba(255,255,255,0.1); border-radius:12px;">
       <h2 style="font-size:1.15rem; margin-bottom:0.75rem;">Instant Wallet Check</h2>
       <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+        <label for="wallet-input" style="display:block; font-size:0.7rem; font-weight:600; color:#94a3b8; margin-bottom:0.35rem; letter-spacing:0.04em;">Wallet address</label>
         <input
           type="text"
           id="wallet-input"
@@ -166,7 +167,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <button id="load-valid-demo-btn" type="button" style="padding:0.45rem 0.85rem; border-radius:6px; border:1px solid rgba(16,185,129,0.45); background:transparent; color:#34d399; cursor:pointer; font-size:0.8rem; font-weight:600;">Load Valid Sample</button>
         <button id="load-tampered-demo-btn" type="button" style="padding:0.45rem 0.85rem; border-radius:6px; border:1px solid rgba(239,68,68,0.45); background:transparent; color:#fca5a5; cursor:pointer; font-size:0.8rem; font-weight:600;">Simulate 1-Field Tamper</button>
       </div>
-      <textarea id="pack-paste-input" rows="4" placeholder='Paste Evidence Pack JSON here (must include summary, aml_results, wallet_risks, scope_boundary, evidence_sha256)...' style="width:100%; box-sizing:border-box; padding:0.7rem 0.85rem; border-radius:8px; border:1px solid #334155; background:#0b111c; color:#e2e8f0; font-family:monospace; font-size:0.78rem; line-height:1.45; resize:vertical;"></textarea>
+      <label for="pack-paste-input" style="display:block; font-size:0.7rem; font-weight:600; color:#94a3b8; margin-bottom:0.35rem; letter-spacing:0.04em;">Evidence pack JSON</label>
+      <p id="pack-hint" style="font-size:0.68rem; color:#64748b; margin:0 0 0.5rem; line-height:1.35;">Required keys: summary, aml_results, wallet_risks, scope_boundary, evidence_sha256</p>
+      <textarea id="pack-paste-input" rows="4" aria-describedby="pack-hint" placeholder='Paste Evidence Pack JSON here...' style="width:100%; box-sizing:border-box; padding:0.7rem 0.85rem; border-radius:8px; border:1px solid #334155; background:#0b111c; color:#e2e8f0; font-family:monospace; font-size:0.78rem; line-height:1.45; resize:vertical;"></textarea>
       <div id="custom-verify-output" style="margin-top:0.65rem; font-size:0.8rem; color:#94a3b8; white-space:pre-line; line-height:1.45;">Ready: upload a .json Evidence Pack or click Load Valid Sample / Simulate 1-Field Tamper.</div>
     </section>
 

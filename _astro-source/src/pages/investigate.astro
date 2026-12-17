@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="NEXUS-RISK | Investigate Any Wallet" description="Paste an Ethereum wallet address for a public risk-screening example. Sample wallets show preloaded risk narratives and unknown wallets return sample-mode output.">
+<BaseLayout title="NEXUS-RISK | Investigate Any Wallet" description="Paste an Ethereum wallet address for a public risk-screening example. Sample wallets show preloaded risk narratives and unknown wallets return sample-mode output." wrapMain={true}>
 
 <div class="investigate-wrap">
 
@@ -14,6 +14,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
 
     <div class="input-group">
+      <label for="walletInput" style="display:block; font-size:0.7rem; font-weight:600; color:#94a3b8; margin-bottom:0.35rem; letter-spacing:0.04em;">Wallet address</label>
       <input type="text" class="address-input" id="walletInput"
              placeholder="0x742d35Cc6634C0532925a3b844Bc9e7595f2bD28"
              spellcheck="false" autocomplete="off" />
