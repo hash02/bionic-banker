@@ -75,7 +75,7 @@ The portfolio page is version one. It shows state. The next version will show hi
 
 The data is already being written. Every scanner emits cycle data. Every orchestrator run is logged. What is missing is the rendering. That ships next.
 
-If you want to follow the next version, [subscribe to the newsletter](/#newsletter). The useful updates are the ones where a new record, limit, or review path becomes visible.
+If you want to follow the next version, [subscribe to the newsletter](/portfolio/#newsletter). The useful updates are the ones where a new record, limit, or review path becomes visible.
 
 The page: [bionicbanker.tech/portfolio](/portfolio/)
 
