@@ -6,4 +6,9 @@ export default defineConfig({
   integrations: [sitemap()],
   output: 'static',
   outDir: '../dist',
+  devServer: {
+    proxy: {
+      '/aml-api': 'http://127.0.0.1:8001',
+    },
+  },
 });
