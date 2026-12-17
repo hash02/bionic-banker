@@ -479,13 +479,24 @@ const inspectionRows = scenes
       tabs.forEach(function(tab) { tab.classList.toggle('active', tab.getAttribute('data-scene-tab') === id); });
       panels.forEach(function(panel) { panel.classList.toggle('active', panel.getAttribute('data-scene-panel') === id); });
       nodes.forEach(function(node) { node.classList.toggle('active', node.getAttribute('data-map-node') === id); });
+      sessionStorage.setItem('activeTab', id);
+      history.pushState({tab: id}, '', '#' + id);
     }
 
+    function restore() {
+      var stored = sessionStorage.getItem('activeTab');
+      var hash = location.hash.slice(1);
+      activate(stored || hash || (tabs.length ? tabs[0].getAttribute('data-scene-tab') : null));
+    }
+
+    window.addEventListener('popstate', restore);
+    restore();
+
     tabs.forEach(function(tab) {
-      tab.addEventListener('click', function() { activate(tab.getAttribute('data-scene-tab')); });
+      tab.addEventListener('click', function(e) { e.preventDefault(); activate(tab.getAttribute('data-scene-tab')); });
     });
     nodes.forEach(function(node) {
-      node.addEventListener('click', function() { activate(node.getAttribute('data-map-node')); });
+      node.addEventListener('click', function(e) { e.preventDefault(); activate(node.getAttribute('data-map-node')); });
     });
   })();
   </script>

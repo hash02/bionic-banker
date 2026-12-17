@@ -223,6 +223,13 @@ const controlLanes = [
     if (searchInput) searchInput.value = archiveState.query || '';
     if (statusEl) statusEl.setAttribute('aria-live','polite');
     applyArchiveFilters(true);
+
+    window.addEventListener('popstate', function(e) {
+      var state = e.state?.bbArchive || {};
+      activeFilter = state.topic || 'all';
+      currentPage = state.page || 1;
+      renderArchive();
+    });
   </script>
   <style>
 
