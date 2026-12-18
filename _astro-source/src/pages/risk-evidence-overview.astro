@@ -588,8 +588,8 @@ const inspectionRows = scenes
     }
 
     .tour-tab.active {
-      border-color: color-mix(in srgb,var(--lilac) 42%,transparent);
-      background: color-mix(in srgb,var(--lilac) 10%,transparent);
+      border-color: rgba(31, 160, 104, 0.42);
+      background: rgba(31, 160, 104, 0.1);
       color: var(--text);
     }
 
@@ -599,7 +599,7 @@ const inspectionRows = scenes
     }
 
     .tour-map {
-      border: 1px solid color-mix(in srgb,var(--lilac) 18%,transparent);
+      border: 1px solid rgba(31, 160, 104, 0.18);
       border-radius: 8px;
       background: rgba(2, 2, 4, 0.5);
       margin-bottom: 1rem;
@@ -614,7 +614,7 @@ const inspectionRows = scenes
     }
 
     .map-line {
-      stroke: color-mix(in srgb,var(--lilac) 22%,transparent);
+      stroke: rgba(31, 160, 104, 0.22);
       stroke-width: 2;
     }
 
@@ -623,8 +623,8 @@ const inspectionRows = scenes
     }
 
     .map-node circle {
-      fill: color-mix(in srgb,var(--lilac) 8%,transparent);
-      stroke: color-mix(in srgb,var(--lilac) 38%,transparent);
+      fill: rgba(31, 160, 104, 0.08);
+      stroke: rgba(31, 160, 104, 0.38);
       stroke-width: 2;
     }
 
@@ -635,9 +635,9 @@ const inspectionRows = scenes
     }
 
     .map-node.active circle {
-      fill: color-mix(in srgb,var(--lilac) 22%,transparent);
-      stroke: var(--lilac);
-      filter: drop-shadow(0 0 18px color-mix(in srgb,var(--lilac) 35%,transparent));
+      fill: rgba(31, 160, 104, 0.22);
+      stroke: #1fa068;
+      filter: drop-shadow(0 0 18px rgba(31, 160, 104, 0.35));
     }
 
     .tour-scene {
@@ -660,9 +660,9 @@ const inspectionRows = scenes
     }
 
     .scene-method div {
-      border: 1px solid color-mix(in srgb,var(--lilac) 20%,transparent);
+      border: 1px solid rgba(31, 160, 104, 0.2);
       border-radius: 6px;
-      background: color-mix(in srgb,var(--lilac) 6%,transparent);
+      background: rgba(31, 160, 104, 0.055);
       padding: 0.65rem;
     }
 
@@ -713,7 +713,7 @@ const inspectionRows = scenes
     .scene-head span,
     .scene-next span {
       display: block;
-      color: var(--lilac);
+      color: #1fa068;
       font-family: var(--mono);
       font-size: 0.7rem;
       text-transform: uppercase;
@@ -765,7 +765,7 @@ const inspectionRows = scenes
     .scene-grid a,
     .scene-next a,
     .tour-metrics a {
-      color: var(--lilac);
+      color: #1fa068;
       text-decoration: none;
       min-height: 44px;
       display: inline-flex;
@@ -778,11 +778,11 @@ const inspectionRows = scenes
       gap: 1rem;
       justify-content: space-between;
       align-items: center;
-      border: 1px solid color-mix(in srgb,var(--lilac) 22%,transparent);
+      border: 1px solid rgba(31, 160, 104, 0.22);
       border-radius: 8px;
       padding: 0.9rem;
       margin-top: 0.85rem;
-      background: color-mix(in srgb,var(--lilac) 6%,transparent);
+      background: rgba(31, 160, 104, 0.055);
     }
 
     .tour-metrics {
@@ -844,8 +844,8 @@ const inspectionRows = scenes
       grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
       gap: 1rem;
       align-items: center;
-      border: 1px solid color-mix(in srgb,var(--lilac) 22%,transparent);
-      background: color-mix(in srgb,var(--lilac) 6%,transparent);
+      border: 1px solid rgba(31, 160, 104, 0.22);
+      background: rgba(31, 160, 104, 0.055);
       border-radius: 8px;
       padding: 1.1rem;
       margin-top: 1rem;
@@ -853,7 +853,7 @@ const inspectionRows = scenes
 
     .route-rail span {
       display: block;
-      color: var(--lilac);
+      color: #1fa068;
       font-family: var(--mono);
       font-size: 0.68rem;
       text-transform: uppercase;
@@ -900,7 +900,7 @@ const inspectionRows = scenes
 
     .deep-head span {
       display: block;
-      color: var(--lilac);
+      color: #1fa068;
       font-family: var(--mono);
       font-size: 0.68rem;
       text-transform: uppercase;
@@ -983,7 +983,7 @@ const inspectionRows = scenes
     }
 
     .readiness-row b {
-      color: var(--lilac);
+      color: #1fa068;
       font-family: var(--mono);
       text-align: right;
     }
@@ -1000,7 +1000,7 @@ const inspectionRows = scenes
     .benchmark-bar i {
       display: block;
       height: 100%;
-      background: linear-gradient(90deg, color-mix(in srgb,var(--lilac) 45%,transparent), var(--lilac));
+      background: linear-gradient(90deg, rgba(31, 160, 104, 0.45), #1fa068);
       border-radius: inherit;
     }
 
@@ -1039,8 +1039,8 @@ const inspectionRows = scenes
     }
 
     .coverage-dots i.on {
-      background: var(--lilac);
-      box-shadow: 0 0 10px color-mix(in srgb,var(--lilac) 35%,transparent);
+      background: #1fa068;
+      box-shadow: 0 0 10px rgba(31, 160, 104, 0.35);
     }
 
     .source-ledger {
@@ -1059,11 +1059,11 @@ const inspectionRows = scenes
       border-radius: 14px;
       background:
         radial-gradient(circle at 15% 0%, rgba(91, 115, 248, 0.16), transparent 34%),
-        radial-gradient(circle at 90% 10%, color-mix(in srgb,var(--lilac) 14%,transparent), transparent 30%),
+        radial-gradient(circle at 90% 10%, rgba(31, 160, 104, 0.14), transparent 30%),
         rgba(255, 255, 255, 0.035);
       padding: 1rem;
       margin-top: 1rem;
-      box-shadow: inset 0 1px 0 color-mix(in srgb,var(--lilac) 6%,transparent);
+      box-shadow: inset 0 1px 0 rgba(31, 160, 104, 0.055);
     }
 
     .section-kicker,
@@ -1153,7 +1153,7 @@ const inspectionRows = scenes
       position: absolute;
       inset: auto 0 0;
       height: 2px;
-      background: linear-gradient(90deg, color-mix(in srgb,var(--lilac) 35%,transparent), color-mix(in srgb,var(--hint) 55%,transparent), var(--lilac));
+      background: linear-gradient(90deg, rgba(31, 160, 104, 0.35), rgba(158, 230, 181, 0.55), #1fa068);
       opacity: 0.75;
     }
 
@@ -1181,7 +1181,7 @@ const inspectionRows = scenes
     }
 
     .chess-lane-card span {
-      color: var(--lilac);
+      color: #1fa068;
     }
 
     .chess-roles-boundaries {

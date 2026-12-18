@@ -71,13 +71,13 @@ for (const phrase of requiredBuiltPhrases) {
 }
 
 const requiredBuiltLinks = [
-  'href="/apps"',
-  'href="/signals"',
-  'href="/wallet-risk"',
-  'href="/fraud-alert-triage"',
-  'href="/proof/site-health"',
-  'href="/risk-evidence-overview"',
-  'href="/apps"',
+  'href="/apps/"',
+  'href="/signals/"',
+  'href="/wallet-risk/"',
+  'href="/fraud-alert-triage/"',
+  'href="/proof/site-health/"',
+  'href="/risk-evidence-overview/"',
+  'href="/apps/"',
   'href="/risk-evidence-overview#agent-chess-showcase"',
 ];
 
