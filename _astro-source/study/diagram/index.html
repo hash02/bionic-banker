@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bionic Banker — Explanatory Diagram Study</title>
+<style>
+/* ============================================================
+   EXPLANATORY DIMENSIONAL DIAGRAM — Design System v3
+   Charcoal (#2b2b2b) + Warm White (#faf8f3) + Jade (#3aad7a)
+   System diagrams, causal flows, layered architecture views
+   ============================================================ */
+
+:root {
+  --bg: #faf8f3;
+  --surface: #ffffff;
+  --text-primary: #2b2b2b;
+  --text-secondary: #5a564f;
+  --text-muted: #8a857d;
+  --border: #d8d5cc;
+  --jade: #3aad7a;
+  --jade-dark: #2e8b57;
+  --jade-light: #e8f8ef;
+  --jade-mid: rgba(58,173,122,0.15);
+  --amber: #d4920a;
+  --amber-light: #fef7ec;
+  --red: #c0392b;
+  --red-light: #fdecec;
+  --mono: 'SF Mono', 'Menlo', monospace;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --serif: Georgia, 'Times New Roman', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); line-height: 1.25; }
+h3 { font-size: clamp(1rem, 2.5vw, 1.3rem); line-height: 1.3; }
+
+p { color: var(--text-secondary); margin-bottom: 0.6em; }
+.meta { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.03em; }
+.label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+
+/* --- Layout --- */
+.site-wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 48px); }
+
+/* --- Nav (clean, minimal) --- */
+nav { 
+  display: flex; align-items: center; justify-content: space-between; 
+  padding: 1.25rem 0; border-bottom: 1px solid var(--border); margin-bottom: 2rem;
+}
+.nav-brand { font-weight: 800; font-size: 1.1rem; color: var(--text-primary); text-decoration: none; }
+.nav-brand span { color: var(--jade-dark); }
+.nav-links { display: flex; gap: 1.25rem; list-style: none; }
+.nav-links a { font-size: 0.82rem; color: var(--text-secondary); text-decoration: none; }
+.nav-links a:hover { color: var(--text-primary); }
+.nav-cta { font-size: 0.78rem; padding: 0.35rem 1rem; border: 1px solid var(--border); color: var(--jade-dark); text-decoration: none; }
+
+/* ============================================================
+   HOMEPAGE (Diagram-first layout)
+   ============================================================ */
+.hero-section { padding: 2rem 0; }
+
+/* The main explanatory diagram */
+.diagram-container { 
+  background: var(--surface); 
+  border: 1px solid var(--border); 
+  padding: clamp(1.5rem, 4vw, 3rem);
+  margin-bottom: 2rem;
+}
+.diagram-title { font-weight: 700; font-size: clamp(1.1rem, 2.5vw, 1.5rem); margin-bottom: 0.5rem; }
+.diagram-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+/* The SVG-style CSS diagram */
+.sys-diagram { 
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.sys-node { 
+  border: 1px solid var(--border); 
+  background: var(--bg);
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  text-align: center;
+}
+.sys-node .node-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.4rem; }
+.sys-node .node-title { font-weight: 700; font-size: clamp(0.9rem, 2vw, 1.15rem); margin-bottom: 0.35rem; }
+.sys-node .node-desc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; }
+.sys-node.jade { background: var(--jade-light); border-color: var(--jade); }
+.sys-node.amber { background: var(--amber-light); border-color: var(--amber); }
+.sys-node.red { background: var(--red-light); border-color: var(--red); }
+
+/* Diagram flow arrows (CSS) */
+.flow-arrow { 
+  display: flex; align-items: center; justify-content: center; 
+  padding: 0.5rem 0; color: var(--text-muted); font-size: 0.8rem;
+}
+.flow-arrow::after { content: '→'; font-size: 1.2rem; }
+
+/* Diagram depth indicator */
+.depth-scale { display: flex; gap: clamp(8px, 2vw, 16px); align-items: end; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.depth-bar { flex: 1; border-radius: 3px 3px 0 0; }
+.depth-label { font-size: 0.65rem; color: var(--text-muted); text-align: center; margin-top: 0.3rem; }
+
+/* Hero content below diagram */
+.hero-content { padding: 1.5rem 0; border-top: 1px solid var(--border); }
+.hero-headline { font-weight: 800; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.1; margin-bottom: 0.75rem; letter-spacing: -0.03em; }
+.hero-copy { font-family: var(--serif); font-size: clamp(0.95rem, 1.8vw, 1.15rem); max-width: 640px; line-height: 1.75; margin-bottom: 1.5rem; }
+.hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.btn-primary { font-weight: 600; padding: 0.6rem 1.4rem; background: var(--jade-dark); color: #fff; text-decoration: none; font-size: 0.85rem; }
+.btn-secondary { font-weight: 500; padding: 0.6rem 1.4rem; border: 1px solid var(--border); color: var(--text-primary); text-decoration: none; font-size: 0.85rem; background: transparent; }
+
+/* Stats row (under diagram) */
+.hero-stats { display: flex; gap: clamp(16px, 3vw, 40px); padding-top: 1.25rem; border-top: 1px solid var(--border); margin-top: 1.5rem; }
+.stat-item strong { display: block; font-weight: 700; font-size: clamp(1.2rem, 3vw, 1.8rem); color: var(--text-primary); letter-spacing: -0.02em; }
+.stat-item span { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ============================================================
+   ARTICLES LISTING (Diagram-enhanced)
+   ============================================================ */
+.articles-section { padding-top: 1rem; }
+.articles-header { 
+  display: flex; align-items: baseline; justify-content: space-between; 
+  padding: 1.25rem 0; border-bottom: 1px solid var(--border); margin-bottom: 0.5rem;
+}
+
+/* Diagram legend for articles */
+.legend-bar { 
+  display: flex; gap: clamp(8px, 2vw, 16px); flex-wrap: wrap; 
+  padding: 1rem 0; border-bottom: 1px solid var(--border); margin-bottom: 1rem;
+}
+.legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--text-secondary); }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+/* Article cards with diagram sidebar */
+.articles-grid { 
+  display: grid;
+  grid-template-columns: 1fr clamp(240px, 25%, 360px);
+  gap: 1.5rem;
+}
+.article-stack {}
+.article-card { 
+  padding: 1.25rem 0; 
+  border-bottom: 1px solid var(--border); 
+  text-decoration: none; color: inherit;
+}
+.article-card:first-child { border-top: 1px solid var(--border); }
+.card-top { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem; }
+.card-cat { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.15rem 0.5rem; background: var(--jade-light); color: var(--jade-dark); }
+.card-date { font-size: 0.7rem; color: var(--text-muted); }
+.card-title { font-weight: 600; font-size: clamp(0.95rem, 1.8vw, 1.15rem); line-height: 1.45; margin-bottom: 0.3rem; }
+.card-excerpt { font-family: var(--serif); font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; }
+
+/* Sidebar diagram */
+.articles-sidebar {}
+.sidebar-card { 
+  background: var(--surface); 
+  border: 1px solid var(--border); 
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+}
+.sidebar-title { font-weight: 700; font-size: clamp(0.85rem, 1.5vw, 1rem); margin-bottom: 0.75rem; }
+
+/* Mini bar chart in sidebar */
+.mini-chart { display: flex; align-items: end; gap: 3px; height: 60px; padding-top: 0.5rem; }
+.chart-bar { flex: 1; background: var(--jade); opacity: 0.7; border-radius: 2px 2px 0 0; }
+.chart-labels { display: flex; justify-content: space-between; font-size: 0.6rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+/* Flow diagram in sidebar */
+.flow-diagram { padding: 0.5rem 0; }
+.flow-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; }
+.flow-node { border: 1px solid var(--border); padding: 0.3rem 0.6rem; background: var(--bg); text-align: center; flex: 1; }
+.flow-node.jade { background: var(--jade-light); border-color: var(--jade); }
+.flow-arrow-label { color: var(--text-muted); font-size: 0.7rem; }
+
+/* Pagination */
+.page-nav { display: flex; align-items: center; gap: 0.5rem; padding: 1.5rem 0; margin-top: 1rem; border-top: 1px solid var(--border); }
+.page-btn { font-size: 0.82rem; padding: 0.35rem 0.7rem; border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary); cursor: pointer; }
+.page-btn.active { background: var(--text-primary); color: #fff; border-color: var(--text-primary); }
+
+/* --- Footer --- */
+.site-footer { padding: 2rem 0; margin-top: 3rem; border-top: 1px solid var(--border); text-align: center; }
+.footer-brand { font-weight: 700; font-size: 1rem; color: var(--text-primary); margin-bottom: 0.3rem; }
+.footer-tagline { font-size: 0.82rem; color: var(--text-muted); }
+
+/* --- Study label --- */
+.study-label { text-align: center; padding: 1rem 0; background: var(--text-primary); color: #fff; font-size: 0.75rem; letter-spacing: 0.08em; }
+
+/* --- Viewport indicator --- */
+.viewport-indicator { position: fixed; top: 10px; right: 10px; background: rgba(43,43,43,0.9); color: #fff; font-family: var(--mono); font-size: 0.65rem; padding: 0.3rem 0.6rem; border-radius: 3px; z-index: 9999; letter-spacing: 0.05em; }
+
+/* --- Mobile (390px) --- */
+@media (max-width: 750px) {
+  .nav-links { display: none; }
+  .hero-actions { flex-direction: column; }
+  .articles-grid { grid-template-columns: 1fr; }
+  .articles-sidebar { order: -1; }
+  .sys-diagram { grid-template-columns: 1fr 1fr; }
+  .depth-scale { flex-wrap: wrap; }
+}
+
+@media (min-width: 751px) and (max-width: 1000px) {
+  .site-wrap { max-width: 640px; }
+  .sys-diagram { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 1001px) {
+  .site-wrap { max-width: 960px; }
+}
+</style>
+</head>
+<body>
+<div class="viewport-indicator" id="vp">390/1440 — DIAGRAM</div>
+
+<div class="study-label">BIONIC BANKER — LOCAL DESIGN STUDY — v3: EXPLANATORY DIMENSIONAL DIAGRAM</div>
+
+<!-- ============================================================
+     HOMEPAGE (Diagram-First)
+     ============================================================ -->
+<div id="page-home">
+<div class="site-wrap">
+<nav>
+  <a href="#" class="nav-brand">Bionic <span>Banker</span></a>
+  <ul class="nav-links">
+    <li><a href="#page-articles">Articles</a></li>
+    <li><a href="#">Projects and demos</a></li>
+    <li><a href="#">Wallet risk</a></li>
+    <li><a href="#">Start Here</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Join Telegram</a>
+</nav>
+
+<section class="hero-section">
+  <div class="diagram-container">
+    <div class="diagram-title">The Bionic Banker System</div>
+    <div class="diagram-subtitle">How AI agents, data sources, and human review gates connect</div>
+    
+    <div class="sys-diagram">
+      <div class="sys-node jade">
+        <div class="node-label">Layer 0</div>
+        <div class="node-title">Data Sources</div>
+        <div class="node-desc">On-chain data, regulatory feeds, agent logs, market signals</div>
+      </div>
+      <div class="sys-node">
+        <div class="node-label">Layer 1</div>
+        <div class="node-title">Agent Memory</div>
+        <div class="node-desc">Short-term context, long-term storage, retrieval layer</div>
+      </div>
+      <div class="sys-node amber">
+        <div class="node-label">Layer 2</div>
+        <div class="node-title">Pattern Engine</div>
+        <div class="node-desc">Dust detection, transaction graphing, risk scoring</div>
+      </div>
+      <div class="sys-node red">
+        <div class="node-label">Layer 3</div>
+        <div class="node-title">Human Gate</div>
+        <div class="node-desc">Review, approve, publish. AI advises. Humans decide.</div>
+      </div>
+    </div>
+
+    <div class="flow-arrow" style="color:var(--jade-dark);">↑ flow of information ↓</div>
+    <div class="flow-arrow" style="color:var(--amber);">→ review and decision ←</div>
+
+    <div class="mini-chart" style="margin-top:1.5rem;">
+      <div class="chart-bar" style="height:30%"></div>
+      <div class="chart-bar" style="height:55%"></div>
+      <div class="chart-bar" style="height:42%"></div>
+      <div class="chart-bar" style="height:78%"></div>
+      <div class="chart-bar" style="height:65%"></div>
+      <div class="chart-bar" style="height:90%"></div>
+      <div class="chart-bar" style="height:72%"></div>
+      <div class="chart-bar" style="height:85%"></div>
+    </div>
+    <div class="chart-labels">
+      <span>May</span><span>Aug</span><span>Dec</span>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <h1 class="hero-headline">AI, finance, and the world ahead.</h1>
+    <p class="hero-copy">We test AI finance workflows, explain fraud and AML in plain language, and show what AI must not decide alone. Agents prepare. Humans decide.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">Open AI Intelligence</a>
+      <a href="#page-articles" class="btn-secondary">Read the Blog</a>
+      <a href="#" class="btn-secondary">Explore AI Models</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><strong>70</strong><span>blog posts</span></div>
+      <div class="stat-item"><strong>4</strong><span>clear paths</span></div>
+      <div class="stat-item"><strong>Working</strong><span>demos</span></div>
+    </div>
+  </div>
+</section>
+
+<div style="text-align:center;padding:1.5rem 0;border-top:1px solid var(--border);">
+  <a href="#page-articles" class="btn-primary" style="display:inline-block;">View Article Listing →</a>
+</div>
+</div>
+</div>
+
+<!-- ============================================================
+     ARTICLES LISTING (Diagram-Enhanced)
+     ============================================================ -->
+<div id="page-articles">
+<div class="site-wrap">
+  <div class="articles-section">
+    <div class="articles-header">
+      <div>
+        <div class="label">Blog Notes</div>
+        <h2 style="font-size:clamp(1.4rem,3vw,2rem);margin-top:0.2rem;">Articles.</h2>
+      </div>
+      <span class="meta">70 entries · 6 pages</span>
+    </div>
+
+    <input type="search" style="width:100%;max-width:400px;padding:0.55rem 0.9rem;border:1px solid var(--border);font-size:0.85rem;background:var(--surface);" placeholder="Search AI governance, wallet risk, stablecoins...">
+
+    <div class="legend-bar">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--jade)"></div>AI Systems</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>Crypto Risk</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#4a5ad8"></div>DeFi</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>AML Detection</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#6b5ce7"></div>Agents</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--jade-dark)"></div>Finance</div>
+    </div>
+
+    <div class="articles-grid">
+      <!-- Main article list -->
+      <div class="article-stack">
+        <a href="#" class="article-card">
+          <div class="card-top"><span class="card-cat" style="background:var(--jade-light);color:var(--jade-dark);">AI Systems</span><span class="card-date">Dec 14, 2026</span></div>
+          <div class="card-title">How agent memory shapes what an AI system remembers across sessions</div>
+          <div class="card-excerpt">A working model of short-term context, long-term storage, and retrieval for finance agents.</div>
+        </a>
+        <a href="#" class="article-card">
+          <div class="card-top"><span class="card-cat" style="background:var(--amber-light);color:#b5720a;">Crypto Risk</span><span class="card-date">Dec 12, 2026</span></div>
+          <div class="card-title">Wallet risk scoring: what on-chain patterns actually matter for compliance</div>
+          <div class="card-excerpt">Dusting attacks, sequential drains, EVM prefix checks. Five failure modes revealed.</div>
+        </a>
+        <a href="#" class="article-card">
+          <div class="card-top"><span class="card-cat" style="background:#eef2ff;color:#4a5ad8;">DeFi</span><span class="card-date">Dec 10, 2026</span></div>
+          <div class="card-title">The stablecoin settlement layer: who holds the risk when rails move slow</div>
+          <div class="card-excerpt">USDC, USDT, and DAI settle differently. Transfer speed vs finality mismatch.</div>
+        </a>
+        <a href="#" class="article-card">
+          <div class="card-top"><span class="card-cat" style="background:var(--red-light);color:var(--red);">AML Detection</span><span class="card-date">Dec 8, 2026</span></div>
+          <div class="card-title">From rule-based to pattern-based: why static AML rules fail at scale</div>
+          <div class="card-excerpt">The threshold approach flags noise. Pattern detection finds signal but needs training data.</div>
+        </a>
+        <a href="#" class="article-card">
+          <div class="card-top"><span class="card-cat" style="background:#f0eef8;color:#6b5ce7;">Agents</span><span class="card-date">Dec 5, 2026</span></div>
+          <div class="card-title">Multi-agent coordination: what breaks when three LLMs talk to each other</div>
+          <div class="card-excerpt">Drift, echo loops, and authority confusion. Three production failure cases.</div>
+        </a>
+        <a href="#" class="article-card">
+          <div class="card-top"><span class="card-cat" style="background:var(--jade-light);color:var(--jade-dark);">Finance</span><span class="card-date">Dec 3, 2026</span></div>
+          <div class="card-title">The advisory tech stack: from CRM to client portal in six steps</div>
+          <div class="card-excerpt">Canadian RIAs replacing spreadsheets with connected systems.</div>
+        </a>
+      </div>
+
+      <!-- Sidebar diagram -->
+      <div class="articles-sidebar">
+        <div class="sidebar-card" style="margin-bottom:1rem;">
+          <div class="sidebar-title">Articles by Category</div>
+          <div class="mini-chart" style="height:50px;">
+            <div class="chart-bar" style="height:80%;background:var(--jade)"></div>
+            <div class="chart-bar" style="height:45%;background:var(--amber)"></div>
+            <div class="chart-bar" style="height:60%;background:#4a5ad8"></div>
+            <div class="chart-bar" style="height:35%;background:var(--red)"></div>
+            <div class="chart-bar" style="height:70%;background:#6b5ce7"></div>
+          </div>
+          <div class="chart-labels"><span>All</span><span>Dec</span></div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-title">System Flow</div>
+          <div class="flow-diagram">
+            <div class="flow-row"><div class="flow-node jade">Data In</div><div class="flow-arrow-label">→</div></div>
+            <div class="flow-row"><div class="flow-node">Memory</div><div class="flow-arrow-label">→</div></div>
+            <div class="flow-row"><div class="flow-node amber">Pattern</div><div class="flow-arrow-label">→</div></div>
+            <div class="flow-row"><div class="flow-node red">Human ✓</div><div class="flow-arrow-label">→</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn" style="border-color:transparent;color:var(--text-muted);">...</button>
+      <button class="page-btn">6</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="site-footer">
+  <div class="footer-brand">Bionic Banker</div>
+  <div class="footer-tagline">AI finance research on models, crypto, risk.</div>
+</div>
+
+<script>
+document.getElementById('vp').textContent = 
+  window.innerWidth <= 500 ? '390PX — DIAGRAM' : 
+  window.innerWidth >= 1200 ? '1440PX — DIAGRAM' : 
+  Math.round(window.innerWidth) + 'PX';
+</script>
+</body>
+</html>

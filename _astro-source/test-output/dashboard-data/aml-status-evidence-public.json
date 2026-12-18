@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-05-24T06:14:25Z",
+  "status": "public_aml_status_record_v2",
+  "purpose": "AML status record. It explains what was checked, what the source trail proves, and what authority the system still does not have without exposing code locations or local record locations.",
+  "privacy_boundary": "Reader summaries only. No machine paths, module locations, implementation logs, secrets, infrastructure, account-level details, employer data, or client data.",
+  "reading_rule": "Every visible claim should resolve to a contract doc, test evidence record, record contract, or explicit boundary.",
+  "visible_claims": [
+    "An AML status row is useful only when source coverage, counts, rule coverage, and freshness are visible together.",
+    "Planning outputs keep outside action set to false on every public-facing branch.",
+    "Private records keep checksums and latest snapshots locally; the public page shows only the summary record and clear limit.",
+    "The public page is a status record, not an operational compliance product."
+  ],
+  "provenance": {
+    "contract_doc": "AML status contract summary",
+    "contract_module": "Private contract module, not published on the public page",
+    "refresher_module": "Private refresher module, not published on the public page",
+    "planning_endpoint": "Private planning endpoint, not published on the public page",
+    "ui_surfaces": [
+      "Private AML review view",
+      "Private planning review view"
+    ],
+    "local_artifact_pattern": "Private operations record with timestamped snapshot, latest alias, and checksum sidecar",
+    "evidence_record_docs": [
+      "Private status review record",
+      "Private hardening review record"
+    ]
+  },
+  "checks": [
+    {
+      "label": "Contract status checks",
+      "command": "Private AML contract test suite completed locally",
+      "recorded_result": "The record stores the verification summary, not implementation details."
+    },
+    {
+      "label": "Compile and wiring checks",
+      "command": "Private module compile and wiring checks completed locally",
+      "recorded_result": "The public record stores the check category and result only."
+    }
+  ],
+  "boundary": {
+    "may_execute": false,
+    "kyc_approval_authority": false,
+    "wallet_or_trade_authority": false,
+    "filing_authority": false,
+    "deploy_authority": false,
+    "public_product_claim": false,
+    "boundary_label": "No wallet, trade, filing, or deploy authority. No KYC approval authority."
+  },
+  "next_steps": [
+    "Keep public AML records summary-first and raw-command-free.",
+    "Keep detailed records out of the reader-facing summary unless a redacted version is prepared.",
+    "Review new status records for instruction text, account data, and operational detail before publishing."
+  ]
+}

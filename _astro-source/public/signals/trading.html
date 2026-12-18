@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Trading Signals -- Polymarket CLOB</title>
+<style>
+:root{--bg:#0a0f14;--card:#121a22;--green:#1fa068;--red:#ff3355;--orange:#ff8833;--blue:#4499ff;--text:#c8d0d8}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;margin:0;padding:2rem}
+h1{color:var(--green);font-size:1.3rem;margin-bottom:0.5rem}
+.subtitle{color:#889;font-size:0.85rem;margin-bottom:1.5rem}
+.stats-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.stat-card{background:var(--card);border:1px solid rgba(31,160,104,0.2);border-radius:12px;padding:0.75rem 1.25rem;text-align:center;min-width:100px}
+.stat-num{font-size:1.5rem;font-weight:800;display:block}
+.stat-label{font-size:0.65rem;color:#889;text-transform:uppercase;letter-spacing:0.08em}
+table{width:100%;border-collapse:collapse;font-size:0.82rem}
+th{text-align:left;padding:0.5rem;border-bottom:1px solid rgba(31,160,104,0.2);color:#667;font-size:0.7rem;text-transform:uppercase}
+td{padding:0.6rem 0.5rem;border-bottom:1px solid rgba(255,255,255,0.03)}
+.trust-score{font-weight:700;padding:0.15rem 0.5rem;border-radius:4px;display:inline-block}
+footer{margin-top:1.5rem;color:#556;font-size:0.7rem}
+</style>
+</head>
+<body>
+<h1>Live Trading Signals -- Polymarket CLOB</h1>
+<p class="subtitle">Binary market order book imbalance from live order book data. Bid sorted descending, ask ascending, summed within +/- 10% of mid-price.</p>
+<div id="stats" class="stats-row"></div>
+<table><thead><tr><th>Signal</th><th>Question</th><th style="text-align:right">Imbalance</th><th style="text-align:right">Mid Price</th><th style="text-align:right">Liq (K)</th></tr></thead><tbody id="rows"></tbody></table>
+<footer>Data: gamma-api.polymarket.com + clob.polymarket.com/book | Refreshed daily from Mac Studio | Not trading advice</footer>
+<script>
+fetch('/dashboard-data/trading-signals.json').then(r=>r.json()).then(d=>{
+  const sigs=d.signals,smry=d.summary;
+  document.getElementById('stats').innerHTML=
+    [['EXTREME','#ff3355',smry.extreme],['BEARISH','#ff8833',smry.bearish],['NEUTRAL','#aabb66',smry.neutral],['BULLISH','#44bb55',smry.bullish]]
+    .map(([l,c,n])=>`<div class="stat-card"><span class="stat-num" style="color:${c}">${n}</span><span class="stat-label">${l}</span></div>`).join('');
+  document.getElementById('rows').innerHTML=sigs.map(s=>{
+    const e=Math.abs(s.imbalance)>0.7,b=s.imbalance<-0.5,bu=s.imbalance>0.5;
+    let clr='#889',bg='transparent';
+    if(e&&b){clr='#ff3355';bg='rgba(255,51,85,0.08)'}else if(b){clr='#ff8833';bg='rgba(255,136,51,0.05)'}
+    else if(e&&bu){clr='#44bb55';bg='rgba(68,187,85,0.05)'}else if(bu){clr='#44bb55';bg='rgba(68,187,85,0.03)'}
+    return`<tr style="background:${bg}"><td><span class="trust-score" style="color:${clr}">${e?'X ':' '}${b?'BEARISH':bu?'BULLISH':'NEUTRAL'}</span></td><td>${s.question}</td><td style="text-align:right;font-family:monospace;font-weight:700;color:${clr}">${s.imbalance.toFixed(3)}</td><td style="text-align:right;font-family:monospace;color:#aaa">${s.mid}</td><td style="text-align:right;color:#888">${s.liquidity}</td></tr>`
+  }).join('');
+}).catch(e=>{document.body.innerHTML='<h1>Error</h1><p>'+e+'</p>'});
+</script>
+</body>
+</html>

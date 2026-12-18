@@ -1,0 +1,178 @@
+{
+  "generated_at": "2026-05-28T20:31:00Z",
+  "status": "public_wallet_watch_template_v4",
+  "purpose": "Reader-safe template for educational public-address whale-watch reports on Bionic Banker.",
+  "privacy_boundary": "Use public addresses and explorer links only. Do not include private wallet data, client data, account data, seed phrases, private keys, or instructions to copy a trade.",
+  "publishing_cadence": "Daily or biweekly after the watched-address list is source-reviewed.",
+  "aml_connection": "Public blockchain rows can feed the AML learning layer as source records: address label, transaction source, movement type, pattern flags, missing context, and human-review question.",
+  "allowed_actions": [
+    "Document public wallet movements as educational reports",
+    "Link to public blockchain explorers and public label sources",
+    "Record movement type, timing, size band, direction, and missing context",
+    "Connect recurring public patterns to AML review questions"
+  ],
+  "blocked_actions": [
+    "No trading advice or copy-trading instruction",
+    "No fund movement, wallet control, or account registration",
+    "No external submissions or third-party account actions",
+    "No accusation, filing decision, KYC approval, or compliance verdict"
+  ],
+  "report_fields": [
+    {
+      "field": "address_or_label",
+      "reader_label": "Address or public label",
+      "purpose": "The public wallet, entity label, or watch-list name. Use a public label/source when available."
+    },
+    {
+      "field": "chain",
+      "reader_label": "Chain",
+      "purpose": "The public blockchain where the movement was observed."
+    },
+    {
+      "field": "public_source",
+      "reader_label": "Public source",
+      "purpose": "Explorer, public label page, dashboard, or community-maintained public watch list."
+    },
+    {
+      "field": "what_moved",
+      "reader_label": "What moved",
+      "purpose": "Asset, amount band, transaction type, exchange in/out, bridge, swap, consolidation, or distribution."
+    },
+    {
+      "field": "timing",
+      "reader_label": "Timing",
+      "purpose": "When the row was observed and whether it relates to nearby market/news context."
+    },
+    {
+      "field": "why_people_watch",
+      "reader_label": "Why people watch this",
+      "purpose": "Why the address or behavior is notable in public-market culture."
+    },
+    {
+      "field": "aml_review_question",
+      "reader_label": "AML review question",
+      "purpose": "The human question this public row would raise inside a bounded review workflow."
+    },
+    {
+      "field": "missing_context",
+      "reader_label": "Missing context",
+      "purpose": "What the row cannot know: intent, ownership, off-chain reason, customer identity, or full history."
+    },
+    {
+      "field": "clear_limit",
+      "reader_label": "Clear limit",
+      "purpose": "The report is context only, not advice, accusation, or a compliance decision."
+    }
+  ],
+  "sample_record": {
+    "title": "Sample public-wallet watch row",
+    "address_or_label": "Community-known whale wallet or public entity label",
+    "chain": "Ethereum / EVM example",
+    "public_source": "Public explorer and public label source",
+    "what_moved": "Large exchange deposit or withdrawal, size band only until source-reviewed",
+    "timing": "Observed near a market move or news window",
+    "why_people_watch": "Large public wallets can show behavior that traders discuss, but the movement does not reveal intent by itself.",
+    "aml_review_question": "Does the surrounding activity repeat a routing, exchange, bridge, mixer, or consolidation pattern that deserves slower human review?",
+    "missing_context": "Owner intent, private identity, off-chain reason, complete transaction history, and whether the movement relates to a trade.",
+    "clear_limit": "Educational public-address context only. Do not copy a trade, accuse a wallet, move funds, or treat this as a filing decision."
+  },
+  "source_review_rule": "A watched source is publishable only when the public label/source can be cited and the source trail keeps intent, ownership, identity, and trading meaning unresolved.",
+  "watchlist_review_queue": [
+    {
+      "label": "Public entity or foundation wallet label",
+      "source_class": "public explorer label or official public disclosure",
+      "why_watch": "Shows how known public treasury-style wallets can create market questions without revealing private intent.",
+      "report_use": "Used for Report 003 as a first cited explorer-label example: source first, movement category second, no market meaning.",
+      "publish_state": "source-reviewed first report candidate"
+    },
+    {
+      "label": "Exchange hot wallet label",
+      "source_class": "public explorer label",
+      "why_watch": "Exchange inflows and outflows are commonly watched because they can change liquidity questions.",
+      "report_use": "Useful for explaining exchange in/out context while avoiding a trade recommendation.",
+      "publish_state": "source-review candidate"
+    },
+    {
+      "label": "Large bridge or protocol treasury label",
+      "source_class": "public explorer label, protocol dashboard, or governance disclosure",
+      "why_watch": "Bridge, treasury, and protocol movements can raise routing and concentration questions.",
+      "report_use": "Useful AML-learning context for routing, consolidation, and cross-chain movement features.",
+      "publish_state": "source-review candidate"
+    }
+  ],
+  "report_records": [
+    {
+      "id": "public-wallet-watch-001",
+      "title": "Report 001: Public source trail before wallet meaning",
+      "status": "template-backed sample",
+      "address_or_label": "Public-label candidate, full address withheld until source review",
+      "chain": "Ethereum / EVM watch pattern",
+      "public_source": "Public explorer label or official public disclosure, to be cited before publication",
+      "what_moved": "No movement claim yet. This first report records the shape: label, source, movement type, timing, missing context, and limit.",
+      "timing": "Prepared as the first report shelf record before automated cadence starts.",
+      "why_people_watch": "Whale-watch readers often start with known public labels because the label helps them ask better questions about flows.",
+      "aml_review_question": "If this source later shows repeated exchange, bridge, mixer, or consolidation behavior, what human review question should be asked before any interpretation?",
+      "missing_context": "Intent, private ownership, off-chain reason, customer identity, complete history, and whether any movement relates to a trade.",
+      "clear_limit": "Educational source-trail record only. No advice, no accusation, no wallet control, no external submission, and no third-party account actions.",
+      "next_step": "Pick one source-reviewed public label, cite the explorer/source page, then publish a movement record only if the source trail is clear."
+    },
+    {
+      "id": "public-wallet-watch-002",
+      "title": "Report 002: Public label before movement claim",
+      "status": "source-review record",
+      "address_or_label": "Ethereum Foundation public treasury label candidate, full address still withheld on the public page until the source trail is reviewed",
+      "chain": "Ethereum / EVM public-source pattern",
+      "public_source": "Public explorer label or official foundation disclosure must be cited before any movement row is published",
+      "what_moved": "No movement claim in this record. The report records the label-review step before any transfer, balance, or exchange-flow interpretation.",
+      "timing": "Prepared after source review so the wallet-watch lane starts with source quality rather than market meaning.",
+      "why_people_watch": "Public treasury-style labels are watched because large balances and visible flows can change market questions, but the label alone does not explain intent.",
+      "aml_review_question": "If a cited public label later shows repeated exchange, bridge, consolidation, or counterparty patterns, what source-backed question should a human reviewer ask first?",
+      "missing_context": "Private ownership details, intent, off-chain reason, full history, counterparty purpose, and whether any movement relates to a trade.",
+      "clear_limit": "Educational source-review record only. No advice, no accusation, no copied trade, no wallet control, no external submission, and no third-party account actions.",
+      "next_step": "Verify one public label/source pair, then publish only the source trail and movement category that can be cited."
+    },
+    {
+      "id": "public-wallet-watch-003",
+      "title": "Report 003: EthDev explorer label and contract-call activity",
+      "status": "source-cited movement-category record",
+      "address_or_label": "EthDev / Ethereum Foundation — 0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe",
+      "chain": "Ethereum mainnet",
+      "public_source": "Blockscout Ethereum address page labels the address as EthDev and Ethereum Foundation; Etherscan search result also returns EthDev for the same address.",
+      "public_source_url": "https://eth.blockscout.com/address/0xde0b295669a9fd93d5f28d9ec85e40f4cb697bae",
+      "source_snapshot": "Blockscout page read: Contract details, EthDev, Ethereum Foundation, address 0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe, balance shown as 9,774.4523225 ETH, 3,237 transactions, 8,376,156 transfers, last balance update 25198264.",
+      "what_moved": "Movement category: contract-call / treasury-administration activity. Latest observed rows in the public Blockscout transaction API included successful isOwner and execute calls with zero ETH value, plus one small failed inbound transaction marked out of gas. This is a source-category record, not a market signal.",
+      "observed_transactions": [
+        {
+          "hash": "0xa814c591d1835c9f8703f5c7f2a07e2d6fa3802ce691c1a658cdf6f5d47c1b48",
+          "timestamp": "2026-05-25T15:49:47Z",
+          "method": "isOwner",
+          "value_wei": "0",
+          "status": "ok",
+          "result": "success"
+        },
+        {
+          "hash": "0x969572fa3738ce7d6cb27dd97653948bac485475c63280837a46754dcd2672ad",
+          "timestamp": "2026-05-25T04:37:11Z",
+          "method": "execute",
+          "value_wei": "0",
+          "status": "ok",
+          "result": "success"
+        },
+        {
+          "hash": "0xc908deb70b81fd9f6dd448effba681e4c33c63039cdfd142303ea53f053c342c",
+          "timestamp": "2026-05-10T08:02:23Z",
+          "method": "unlabeled transfer attempt",
+          "value_wei": "11136837429668",
+          "status": "error",
+          "result": "out of gas"
+        }
+      ],
+      "timing": "Observed during the first source-cited report pass on 2026-05-28. The latest public API rows were dated 2026-05-25 and 2026-05-10.",
+      "why_people_watch": "Known public foundation or treasury-style labels are watched because large balances and administrative calls can raise questions about treasury operations, counterparty patterns, or routing. The label and calls do not explain intent by themselves.",
+      "aml_review_question": "When a known public foundation-label address shows administrative calls or repeated counterparties, is the useful review question about treasury operations, counterparty concentration, routing pattern, or simply a normal contract-management event?",
+      "missing_context": "Intent, signer policy, off-chain reason, internal treasury process, counterparty purpose, whether a call changed balances internally, and whether the activity relates to any trade or market event.",
+      "clear_limit": "Educational source-cited public-address record only. No advice, no accusation, no copied trade, no wallet control, no external submission, and no third-party account actions.",
+      "next_step": "For the next report, choose an exchange hot-wallet label or protocol treasury label only after the explorer label and movement category can be cited with the same source-first discipline."
+    }
+  ]
+}

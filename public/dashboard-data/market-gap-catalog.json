@@ -1,0 +1,194 @@
+{
+  "generated_at": "2026-05-19T02:45:00Z",
+  "status": "question_atlas_v5",
+  "purpose": "Plain question atlas for people who want to understand modern AI, finance automation, evidence paths, and engineering notes.",
+  "privacy_boundary": "Public market signals, evidence-linked summaries, questions, and concept explanations only.",
+  "market_sources": [
+    {
+      "label": "Senior Lead AI Engineering role, LangGraph, RAG systems",
+      "url": "https://agentic-engineering-jobs.com/jobs/codvoai-senior-lead-ai-engineering-langgraph-haystack-rag-systems-pjuUYP",
+      "signal": "LangGraph, RAG, FastAPI, vector databases, Docker, agent rules, observability, and audit logs."
+    },
+    {
+      "label": "Glean LLM Evals and Observability role",
+      "url": "https://jobs.generalcatalyst.com/companies/glean/jobs/78619010-machine-learning-engineer-llm-evals-observability",
+      "signal": "Evaluation pipelines, quality eval sets, LLM judges, agent observability, and change analysis."
+    },
+    {
+      "label": "LangChain AI Engineer role",
+      "url": "https://inferencejobs.com/companies/langchain/jobs/4a8a5c2ebc1d43eaa338572bfcdfd0dd-ai-engineer",
+      "signal": "Multi-agent systems, handoffs, routing, eval frameworks, memory, RAG, CI/CD, and LangSmith observability."
+    },
+    {
+      "label": "RAG Engineer job description",
+      "url": "https://www.upgrad.com/blog/rag-engineer-job-description/",
+      "signal": "Data ingestion, retrieval quality, orchestration frameworks, vector databases, and hallucination mitigation."
+    },
+    {
+      "label": "MLOps Engineer, Azure and Kubernetes",
+      "url": "https://www.hirist.tech/j/mlops-engineer-azurekubernetes-1622458",
+      "signal": "GenAI platform deployment, Docker, Kubernetes, CI/CD, Linux, RAG pipelines, observability, and reliability."
+    },
+    {
+      "label": "State of the Interactive Product Demonstration 2026",
+      "url": "https://www.navattic.com/report/state-of-the-interactive-product-demonstration-2026",
+      "signal": "B2B websites increasingly use self-guided interactive demonstration CTAs so visitors can inspect what is useful without booking first."
+    },
+    {
+      "label": "2026 SaaS and B2B UI patterns",
+      "url": "https://valmax.agency/insights/what-ui-design-looks-like-in-march-2026-10-dribbble-shots-that-show-the-shift/",
+      "signal": "Modern AI and SaaS pages use structured dashboards, clear visual hierarchy, product visuals, and data views instead of feature soup."
+    },
+    {
+      "label": "AI Agent Engineer skills in 2026",
+      "url": "https://agenticcareers.co/blog/7-skills-every-ai-agent-engineer-needs",
+      "signal": "Agent engineers are expected to understand RAG, eval suites, LLM observability, tracing, and regression checks."
+    },
+    {
+      "label": "Arize AI observability platform",
+      "url": "https://arize.com/",
+      "signal": "LLM and agent observability products emphasize evaluations, traces, and outcome statistics that non-engineers can inspect."
+    },
+    {
+      "label": "LLM readiness research",
+      "url": "https://arxiv.org/abs/2603.27355",
+      "signal": "Recent LLM and RAG readiness work frames evaluation, observability, and CI gates as engineering requirements, not optional polish."
+    }
+  ],
+  "reader_guide": {
+    "headline": "Use this page like a question map.",
+    "plain_answer": "Start with a question. Read the plain answer. Open the source link when the concept needs evidence.",
+    "useful_for_reader": "AI learners, founders, operators, builders, and curious people who want simple language before source links and notes.",
+    "how_to_read": [
+      "Start with the question you already have.",
+      "Read the plain answer first.",
+      "Open Knowledge Base when a term is unfamiliar.",
+      "Open the note link when you want examples, numbers, limits, or visible snapshots."
+    ]
+  },
+  "website_scan": {
+    "scan_date": "2026-05-18",
+    "current_strength": "The site already has visible routes: Articles, Reports, Knowledge Base, Risk & Evidence Overview, public catalogs, benchmark numbers, limitations, heartbeat rows, and market context.",
+    "main_question": "How can a technical website explain AI systems clearly enough that a reader can understand the concept before asking for a meeting?",
+    "reader_value": "A modern AI site should behave like a guided interface: start with a question, explain the idea, show a visible route, and name the limit.",
+    "interface_principles": [
+      "Show questions before claims.",
+      "Use definitions and examples instead of future-plan language.",
+      "Prefer notes and public links over backend details.",
+      "Use charts, rows, and visible snapshots where numbers help the reader.",
+      "Keep the learning surface useful without exposing operational details."
+    ]
+  },
+  "modern_questions": [
+    {
+      "id": "production-rag",
+      "category": "AI Answers",
+      "question": "How do you make an AI answer with sources instead of just sounding confident?",
+      "why_market_asks": "Teams want AI systems that can point back to the file, article, transaction, or report behind an answer.",
+      "plain_answer": "Use retrieval augmented generation. The system searches a trusted source first, gives the model that context, then shows where the answer came from.",
+      "already_built_example": "Knowledge Base explains RAG and the Risk & Evidence Overview links visible routes with sources, limits, and reports.",
+      "useful_for_reader": "Useful if you are checking whether an AI answer can show where it came from.",
+      "website_surface": "/learn#rag",
+      "report_surface": "/risk-evidence-overview"
+    },
+    {
+      "id": "vector-database",
+      "category": "Search",
+      "question": "When is vector search better than keyword search?",
+      "why_market_asks": "Search gets harder when a visitor asks in different words than the article or dataset used.",
+      "plain_answer": "Keyword search looks for exact words. Vector search looks for meaning, so it can find a relevant passage even when the wording is different.",
+      "already_built_example": "The Knowledge Map defines embeddings and connects them to RAG, observability, and evidence workflows.",
+      "useful_for_reader": "Useful if you are comparing a normal search box with an AI search or knowledge assistant.",
+      "website_surface": "/learn#embeddings",
+      "report_surface": "/reports"
+    },
+    {
+      "id": "ai-components",
+      "category": "System Design",
+      "question": "If you have two AI components, how do you connect them without creating a messy system?",
+      "why_market_asks": "Modern AI work often has separate parts: retrieval, tools, memory, evaluation, user interface, and approval gates.",
+      "plain_answer": "Give each component a clear contract. One part should know what it receives, what it returns, what it is allowed to do, and what gets logged.",
+      "already_built_example": "Risk & Evidence Overview shows connected lanes for wallet risk, agent coordination, heartbeat rows, agent rules, reports, and learning concepts.",
+      "useful_for_reader": "Useful if you are trying to understand how small AI pieces become one usable workflow.",
+      "website_surface": "/risk-evidence-overview",
+      "report_surface": "/reports"
+    },
+    {
+      "id": "llm-evals",
+      "category": "Evaluation",
+      "question": "How do you know an AI workflow improved instead of just changed?",
+      "why_market_asks": "A model can feel better while becoming less reliable on edge cases.",
+      "plain_answer": "Use eval rows. Pick sample questions, expected behavior, pass or fail criteria, and notes. Then compare changes against the same set.",
+      "already_built_example": "Reports shows benchmark-style values, limits, and method notes so numbers are not floating by themselves.",
+      "useful_for_reader": "Useful if you are reviewing AI output quality or deciding whether a change is actually better.",
+      "website_surface": "/learn#observability",
+      "report_surface": "/reports"
+    },
+    {
+      "id": "agent-governance",
+      "category": "Agent Rules",
+      "question": "What should an AI agent be allowed to do by itself?",
+      "why_market_asks": "Finance, healthcare, and compliance workflows need role boundaries, approval gates, and reviewable actions.",
+      "plain_answer": "Start with roles. Some actions can be read-only, some require review, and some should stay human-only. The log is part of the system.",
+      "already_built_example": "Knowledge Base defines RBAC, audit logs, tool calling, and MCP as one rule pattern.",
+      "useful_for_reader": "Useful if you are thinking about AI agents in regulated or high-trust workflows.",
+      "website_surface": "/learn#rbac",
+      "report_surface": "/reports"
+    },
+    {
+      "id": "interactive-source-demonstration",
+      "category": "Source Path",
+      "question": "Can a technical portfolio explain itself before the first call?",
+      "why_market_asks": "Readers, customers, and collaborators usually need a fast path from a claim to something they can inspect.",
+      "plain_answer": "A evidence workflow should answer four things quickly: what exists, what points to it, what the limits are, and where to click next.",
+      "already_built_example": "Risk & Evidence Overview gives a guided route through wallet risk, agent coordination, heartbeat, agent rules, reports, and modern stack signals.",
+      "useful_for_reader": "Useful if you want to inspect technical work without reading the whole archive first.",
+      "website_surface": "/risk-evidence-overview",
+      "report_surface": "/reports"
+    },
+    {
+      "id": "privacy-aware-source-trail",
+      "category": "Security",
+      "question": "How do you show AI work without exposing private systems?",
+      "why_market_asks": "Technical work needs context, but that context should not leak keys, paths, client data, infrastructure, or employer details.",
+      "plain_answer": "Show evidence-linked artifacts: summaries, screenshots, notes, synthetic examples, public APIs, and limits. Keep the page focused on what a visitor can inspect.",
+      "already_built_example": "Risk Signals shows public heartbeat rows, market context, and snapshot limits without backend details.",
+      "useful_for_reader": "Useful if you need to present technical work while protecting security and privacy.",
+      "website_surface": "/intelligence",
+      "report_surface": "/reports"
+    },
+    {
+      "id": "deployment-source-trail",
+      "category": "Reliability",
+      "question": "What turns a local AI system into something operationally reliable enough to run again?",
+      "why_market_asks": "A demonstration becomes stronger when it can be packaged, health-checked, monitored, and redeployed.",
+      "plain_answer": "Reliability comes from repeatable setup, clear environment boundaries, health checks, logs, tests, and rollback notes.",
+      "already_built_example": "Knowledge Base maps Docker, Kubernetes, CI/CD, observability, and system health into one reliability layer.",
+      "useful_for_reader": "Useful if you are deciding whether a demonstration is only a clip or something that can be operated.",
+      "website_surface": "/learn#kubernetes",
+      "report_surface": "/reports"
+    },
+    {
+      "id": "scientific-reporting",
+      "category": "Evidence",
+      "question": "What makes an AI project feel like engineering, not just a blog post?",
+      "why_market_asks": "People want methods, numbers, source links, limits, and repeatable artifacts.",
+      "plain_answer": "A number needs context. It should say what was measured, where it came from, what it does not prove, and how someone can follow it.",
+      "already_built_example": "Reports collects metric cards, benchmark bars, capability coverage, notes, and evidence-linked references.",
+      "useful_for_reader": "Useful if you want to see whether an AI project has substance behind the writing.",
+      "website_surface": "/reports",
+      "report_surface": "/reports"
+    },
+    {
+      "id": "ai-route-map",
+      "category": "Interface",
+      "question": "What makes a website feel like an AI system instead of a static brochure?",
+      "why_market_asks": "Modern AI websites increasingly behave like interfaces: searchable, interactive, refreshed, evidence-linked, and useful without a sales call.",
+      "plain_answer": "The page should help someone do something: inspect, compare, learn, refresh, or follow the evidence.",
+      "already_built_example": "Risk Signals refreshes public market data in the browser and shows heartbeat rows with limits.",
+      "useful_for_reader": "Useful if you want a website to teach, explain, and show motion without overexposing the system behind it.",
+      "website_surface": "/intelligence",
+      "report_surface": "/risk-evidence-overview"
+    }
+  ]
+}
