@@ -647,9 +647,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
   }
 
-  // Input listener: clear verdict immediately when user types/pastes, reset counter
+  // Input listener (Option B): show "Input changed, press Verify" -- no timer race, no auto-verify on keystrokes
   if (pasteInput) {
-    pasteInput.addEventListener('input', () => { _nextRunId(); if (customOut) { customOut.style.color = '#94a3b8'; customOut.textContent = 'Verifying...'; } });
+    pasteInput.addEventListener('input', () => { if (customOut) { customOut.style.color = '#fbbf24'; customOut.textContent = 'Input changed, press Verify.'; } });
   }
 
   const verifyPastedBtn = document.getElementById('verify-pasted-btn');
@@ -659,10 +659,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   if (fileInput && pasteInput) {
     fileInput.addEventListener('change', async (e) => {
+      const id = _nextRunId();
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const text = await file.text();
+      if (_runId !== id) return; // stale read bails
       pasteInput.value = text;
+      fileInput.value = ''; // clear for same-file re-select
       await runCustomOfflineVerify(text);
     });
   }
