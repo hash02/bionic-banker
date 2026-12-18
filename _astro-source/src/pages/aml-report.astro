@@ -8,18 +8,45 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <main class="container" style="max-width:960px; margin:0 auto; padding:2.5rem 1.25rem 4rem;">
     <section style="margin-bottom:2rem;">
-      <p style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--color-accent, var(--lilac)); margin-bottom:0.5rem;">
+      <p style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--color-accent, #10b981); margin-bottom:0.5rem;">
         Deterministic Evidence Preview
       </p>
       <h1 style="font-size:2.1rem; line-height:1.15; margin-bottom:0.75rem;">
         AML &amp; Wallet-Risk Report
       </h1>
       <p style="color:var(--color-text-secondary, #94a3b8); max-width:68ch;">
-        Run a deterministic risk check on a real EVM wallet address and inspect the structured JSON evidence trail it produces. Read the full <a href="/aml-methodology/" style="color:var(--lilac); text-decoration:underline;">AML &amp; Wallet-Risk Methodology</a>.
+        Run a deterministic risk check on a real EVM wallet address and inspect the structured JSON evidence trail it produces. Read the full <a href="/aml-methodology/" style="color:#34d399; text-decoration:underline;">AML &amp; Wallet-Risk Methodology</a>.
       </p>
       <div style="margin-top:1.25rem; padding:1rem 1.1rem; border-radius:12px; border:1px solid rgba(255,255,255,0.1); background:#11151d; overflow-x:auto;">
         <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:#94a3b8; margin-bottom:0.65rem;">Deterministic Evidence Pipeline (4-Step Verifiable Flow)</div>
-        <ol class="bb-pipeline" aria-label="Deterministic Evidence Pipeline"><li><strong>Input Snapshot</strong><span>EVM Wallet + Tx Rows</span></li><li><strong>Deterministic Rules</strong><span>255 Studio AML Tests</span></li><li><strong>SHA-256 Seal</strong><span>Canonical Digest + Scope</span></li><li><strong>Audit Artifact</strong><span>HTML Pack + Offline CLI</span></li></ol>
+        <svg viewBox="0 0 880 86" width="100%" role="img" aria-label="Deterministic Evidence Pipeline: Input to 255 Rules to SHA-256 Digest to Printable HTML and Offline CLI" style="display:block; max-width:880px; height:auto;">
+          <defs>
+            <marker id="bb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+            </marker>
+          </defs>
+          <rect x="4" y="10" width="186" height="66" rx="10" fill="#0b111c" stroke="#334155" stroke-width="1.2" />
+          <text x="97" y="34" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="sans-serif">1. INPUT SNAPSHOT</text>
+          <text x="97" y="54" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="sans-serif">EVM Wallet + Tx Rows</text>
+
+          <line x1="194" y1="43" x2="226" y2="43" stroke="#10b981" stroke-width="1.8" marker-end="url(#bb-arrow)" />
+
+          <rect x="232" y="10" width="194" height="66" rx="10" fill="#0b111c" stroke="#334155" stroke-width="1.2" />
+          <text x="329" y="34" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="sans-serif">2. DETERMINISTIC RULES</text>
+          <text x="329" y="54" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="sans-serif">255 Studio AML Tests</text>
+
+          <line x1="430" y1="43" x2="462" y2="43" stroke="#10b981" stroke-width="1.8" marker-end="url(#bb-arrow)" />
+
+          <rect x="468" y="10" width="188" height="66" rx="10" fill="#0b111c" stroke="#10b981" stroke-width="1.4" />
+          <text x="562" y="34" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="sans-serif">3. SHA-256 SEAL</text>
+          <text x="562" y="54" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="sans-serif">Canonical Digest + Scope</text>
+
+          <line x1="660" y1="43" x2="692" y2="43" stroke="#10b981" stroke-width="1.8" marker-end="url(#bb-arrow)" />
+
+          <rect x="698" y="10" width="178" height="66" rx="10" fill="#0b111c" stroke="#334155" stroke-width="1.2" />
+          <text x="787" y="34" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700" font-family="sans-serif">4. AUDIT ARTIFACT</text>
+          <text x="787" y="54" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="sans-serif">HTML Pack + Offline CLI</text>
+        </svg>
       </div>
     </section>
 
@@ -36,31 +63,31 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <button
           id="run-btn"
           type="button"
-          style="padding:0.7rem 1.2rem; border-radius:8px; border:none; background:var(--lilac); color:#04130d; font-weight:700; cursor:pointer;"
+          style="padding:0.7rem 1.2rem; border-radius:8px; border:none; background:#10b981; color:#04130d; font-weight:700; cursor:pointer;"
         >
           Run NEXUS-RISK Analysis
         </button>
       </div>
       <div id="status-msg" style="font-size:0.85rem; color:#94a3b8;"></div>
       <div id="results" style="display:none; margin-top:1rem;">
-        <div id="sha-banner" style="display:none; margin-bottom:0.75rem; padding:0.65rem 0.9rem; border-radius:8px; border:1px solid color-mix(in srgb,var(--lilac) 35%,transparent); background:color-mix(in srgb,var(--lilac) 6%,transparent); font-size:0.8rem;">
-          <strong style="color:var(--lilac);">Evidence SHA-256:</strong>
+        <div id="sha-banner" style="display:none; margin-bottom:0.75rem; padding:0.65rem 0.9rem; border-radius:8px; border:1px solid rgba(16,185,129,0.35); background:rgba(16,185,129,0.06); font-size:0.8rem;">
+          <strong style="color:#34d399;">Evidence SHA-256:</strong>
           <code id="sha-digest-text" style="word-break:break-all; margin-left:0.35rem; color:#e2e8f0;"></code>
         </div>
         <div id="preview-actions" style="display:none; margin-bottom:0.75rem; gap:0.75rem; flex-wrap:wrap;">
           <button id="copy-sha-btn" type="button" style="padding:0.5rem 1rem; border-radius:6px; border:1px solid rgba(245,158,11,0.5); background:rgba(245,158,11,0.1); color:#fbbf24; cursor:pointer; font-size:0.85rem; font-weight:600;">Copy SHA-256 Digest</button>
-          <button id="open-pack-btn" type="button" style="padding:0.5rem 1rem; border-radius:6px; border:1px solid color-mix(in srgb,var(--lilac) 50%,transparent); background:color-mix(in srgb,var(--lilac) 10%,transparent); color:var(--lilac); cursor:pointer; font-size:0.85rem; font-weight:600;">Open Printable Evidence Pack</button>
+          <button id="open-pack-btn" type="button" style="padding:0.5rem 1rem; border-radius:6px; border:1px solid rgba(16,185,129,0.5); background:rgba(16,185,129,0.1); color:#34d399; cursor:pointer; font-size:0.85rem; font-weight:600;">Open Printable Evidence Pack</button>
         </div>
         <pre id="report-output" style="padding:1rem; border-radius:8px; background:#0b111c; overflow-x:auto; font-size:0.82rem; line-height:1.45;"></pre>
       </div>
     </section>
 
-    <details style="margin-bottom:1.5rem; padding:1.1rem 1.4rem; border:1px solid color-mix(in srgb,var(--lilac) 35%,transparent); border-radius:12px; background:color-mix(in srgb,var(--lilac) 4%,transparent);">
-      <summary style="cursor:pointer; font-weight:600; color:var(--lilac);">
+    <details style="margin-bottom:1.5rem; padding:1.1rem 1.4rem; border:1px solid rgba(16,185,129,0.35); border-radius:12px; background:rgba(16,185,129,0.04);">
+      <summary style="cursor:pointer; font-weight:600; color:#34d399;">
         Show Sample Evidence Output (Archived Deterministic Fixture + Live Reload)
       </summary>
       <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; margin:0.75rem 0 0.65rem;">
-        <button id="reload-sample-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:1px solid color-mix(in srgb,var(--lilac) 50%,transparent); background:color-mix(in srgb,var(--lilac) 12%,transparent); color:var(--lilac); cursor:pointer; font-size:0.82rem; font-weight:600;">Load Live Sample from Engine</button>
+        <button id="reload-sample-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:1px solid rgba(16,185,129,0.5); background:rgba(16,185,129,0.12); color:#34d399; cursor:pointer; font-size:0.82rem; font-weight:600;">Load Live Sample from Engine</button>
         <button id="verify-sample-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:1px solid rgba(96,165,250,0.5); background:rgba(96,165,250,0.12); color:#93c5fd; cursor:pointer; font-size:0.82rem; font-weight:600;">Verify SHA-256 Tamper Check (Server)</button>
         <button id="verify-offline-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:1px solid rgba(168,85,247,0.5); background:rgba(168,85,247,0.12); color:#c084fc; cursor:pointer; font-size:0.82rem; font-weight:600;">Verify Pack Offline (WebCrypto)</button>
         <div id="sample-status" style="width:100%; font-size:0.8rem; color:#94a3b8; white-space:pre-line; line-height:1.45;">Archived fixture (tx-mixer-002, engine 1.0.0)</div>
@@ -135,8 +162,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center; margin-bottom:0.75rem;">
         <label for="pack-file-input" style="padding:0.45rem 0.85rem; border-radius:6px; border:1px solid rgba(168,85,247,0.5); background:rgba(168,85,247,0.12); color:#e9d5ff; cursor:pointer; font-size:0.8rem; font-weight:600;">Choose .json File</label>
         <input id="pack-file-input" type="file" accept=".json,application/json" style="display:none;" />
-        <button id="verify-pasted-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:none; background:var(--lilac); color:#010302; cursor:pointer; font-size:0.8rem; font-weight:700;">Verify Pasted JSON</button>
-        <button id="load-valid-demo-btn" type="button" style="padding:0.45rem 0.85rem; border-radius:6px; border:1px solid color-mix(in srgb,var(--lilac) 45%,transparent); background:transparent; color:var(--lilac); cursor:pointer; font-size:0.8rem; font-weight:600;">Load Valid Sample</button>
+        <button id="verify-pasted-btn" type="button" style="padding:0.45rem 0.9rem; border-radius:6px; border:none; background:#10b981; color:#010302; cursor:pointer; font-size:0.8rem; font-weight:700;">Verify Pasted JSON</button>
+        <button id="load-valid-demo-btn" type="button" style="padding:0.45rem 0.85rem; border-radius:6px; border:1px solid rgba(16,185,129,0.45); background:transparent; color:#34d399; cursor:pointer; font-size:0.8rem; font-weight:600;">Load Valid Sample</button>
         <button id="load-tampered-demo-btn" type="button" style="padding:0.45rem 0.85rem; border-radius:6px; border:1px solid rgba(239,68,68,0.45); background:transparent; color:#fca5a5; cursor:pointer; font-size:0.8rem; font-weight:600;">Simulate 1-Field Tamper</button>
       </div>
       <textarea id="pack-paste-input" rows="4" placeholder='Paste Evidence Pack JSON here (must include summary, aml_results, wallet_risks, scope_boundary, evidence_sha256)...' style="width:100%; box-sizing:border-box; padding:0.7rem 0.85rem; border-radius:8px; border:1px solid #334155; background:#0b111c; color:#e2e8f0; font-family:monospace; font-size:0.78rem; line-height:1.45; resize:vertical;"></textarea>
@@ -153,8 +180,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </p>
     </section>
 
-    <section style="margin-bottom:1.5rem; padding:1.4rem; border:1px solid color-mix(in srgb,var(--lilac) 40%,transparent); border-radius:12px; background:#11151d;">
-      <div style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--lilac); margin-bottom:0.35rem;">Simple One-Time Pricing</div>
+    <section style="margin-bottom:1.5rem; padding:1.4rem; border:1px solid rgba(16,185,129,0.4); border-radius:12px; background:#11151d;">
+      <div style="font-size:0.74rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#34d399; margin-bottom:0.35rem;">Simple One-Time Pricing</div>
       <h2 style="font-size:1.2rem; margin:0 0 0.5rem; color:#f8fafc;">Wallet Risk Report · CA$19 one-time</h2>
       <p style="font-size:0.88rem; color:#cbd5e1; margin:0 0 0.55rem; line-height:1.55;">
         Includes deterministic EVM wallet hygiene checks, transaction rule scoring, printable HTML Evidence Pack, canonical SHA-256 digest, and offline CLI/browser verification. No subscription, no hidden platform fees (applicable taxes only).
@@ -162,7 +189,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p style="font-size:0.84rem; color:#94a3b8; margin:0 0 0.45rem; line-height:1.5;">
         <strong>Guarantee:</strong> Refund if the report cannot be produced for the address submitted, or arrives materially incomplete.
       </p>
-      <p style="font-size:0.82rem; color:var(--lit); margin:0; line-height:1.5;">
+      <p style="font-size:0.82rem; color:#6ee7b7; margin:0; line-height:1.5;">
         <strong>Preview status:</strong> Orders are currently closed. Inspect the sample output and offline verifier above at no cost.
       </p>
     </section>

@@ -104,20 +104,23 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
   <!-- Lottie player (custom element, defer safe) -->
   <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>
 <link rel="stylesheet" href="/styles/midnight.css" />
-<link rel="stylesheet" href="/styles/lilac.css"></head>
+</head>
 <body class="bb-page bb-body green-theme-consistent-">
   <!-- NAV -->
   <nav>
     <a href="/" class="nav-logo">Bionic <span>Banker</span></a>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="/aml-report/">AML Report</a></li>
-        <li><a href="/articles">Articles</a></li>
-        <li><a href="/projects/">Projects &amp; demos</a></li>
-        <li><a href="/start-here">Start Here</a></li>
+        <li><a href="/articles/">Articles</a></li>
+        <li><a href="/ai-models/">AI Models</a></li>
+        <li><a href="/ai-intelligence/">AI Intelligence</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/wallet-risk/">Systems</a></li>
       </ul>
       <a href="https://t.me/BionicBanker" class="nav-cta" target="_blank" rel="noopener">Join Telegram</a>
     </div>
+    <!-- Start Here, System Map -->
     <button id="bb-hamburger" aria-label="Menu">&#9776;</button>
   </nav>
 
@@ -127,7 +130,7 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
         <div class="bb-crumb-trail">
           <a href="/" class="bb-crumb-home">&larr; Home</a>
           <span class="bb-crumb-sep">/</span>
-          <span class="bb-crumb-current">{Astro.url.pathname.replace(/\/$/, "") === "/aml-report" ? "Wallet Risk Report" : title}</span>
+          <span class="bb-crumb-current">{title}</span>
         </div>
         <div class="bb-crumb-jumps">
           <a href="/aml-report/">AML Report</a>
@@ -208,11 +211,11 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
     panel.innerHTML =
       '<button id="bb-panel-close" aria-label="Close menu">&times;</button>' +
       '<a href="/" class="bb-panel-primary">Home</a>' +
-      '<a href="/aml-report/" class="bb-panel-primary">AML Report</a>' +
-      '<a href="/articles" class="bb-panel-primary">Articles</a>' +
-      '<a href="/projects/" class="bb-panel-primary">Projects &amp; demos</a>' +
-      '<a href="/start-here" class="bb-panel-primary">Start Here</a>' +
-      '<a href="https://t.me/BionicBanker" class="bb-panel-cta" target="_blank" rel="noopener">Join Telegram</a>';
+      '<a href="/articles/" class="bb-panel-primary">Articles</a>' +
+      '<a href="/ai-models/" class="bb-panel-primary">AI Models</a>' +
+      '<a href="/projects/" class="bb-panel-primary">Projects</a>' +
+      '<a href="/about/" class="bb-panel-primary">About</a>' +
+      '<a href="/ai-intelligence/" class="bb-panel-primary">AI Intelligence</a>';
     document.body.appendChild(panel);
 
     function openMenu() { panel.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
