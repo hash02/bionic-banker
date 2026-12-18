@@ -14,7 +14,7 @@ const projects = read('src/pages/projects.astro');
 const aiIntel = read('src/pages/ai-intelligence.astro');
 const robots = read('public/robots.txt');
 
-const allowedNav = ['Blog', 'AI Models', 'AI Intelligence', 'Projects', 'About'];
+const allowedNav = ['Articles', 'AI Models', 'AI Intelligence', 'Projects', 'About'];
 const forbiddenNav = ['Risk', 'Signals', 'Labs', 'AI Governance', 'Start Here', 'News', 'Reports', 'System Map', 'Dashboard'];
 
 const navBlock = layout.match(/<ul class="nav-links">([\s\S]*?)<\/ul>/)?.[1] || '';

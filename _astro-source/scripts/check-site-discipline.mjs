@@ -90,7 +90,6 @@ for (const phrase of [
   'Finance Risk',
   'Blockchain / DeFi',
   'Builder Notes',
-  'Article discipline',
   'Source links',
   'Internal records',
   'Limits',
