@@ -146,40 +146,40 @@ const writing = [
   .work-shell { max-width: 1180px; margin: 0 auto; padding: 6rem 1.25rem 4rem; color: var(--text); }
   .work-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 1rem; align-items: stretch; }
   .work-hero, .proof-section, .work-lanes, .writing-section, .contact-panel { margin-bottom: 1rem; }
-  .hero-copy, .identity-card, .proof-section, .work-lanes, .writing-section, .contact-panel { border: 1px solid rgba(31,160,104,.16); background: linear-gradient(135deg, rgba(3,16,8,.96), rgba(1,7,4,.94)); border-radius: 26px; box-shadow: 0 24px 80px rgba(0,0,0,.28); }
+  .hero-copy, .identity-card, .proof-section, .work-lanes, .writing-section, .contact-panel { border: 1px solid color-mix(in srgb,var(--lilac) 16%,transparent); background: linear-gradient(135deg, color-mix(in srgb,var(--canvas) 96%,transparent), color-mix(in srgb,var(--canvas) 94%,transparent)); border-radius: 26px; box-shadow: 0 24px 80px rgba(0,0,0,.28); }
   .hero-copy { padding: clamp(1.5rem, 4vw, 3.2rem); }
   .identity-card { padding: clamp(1.25rem, 3vw, 2rem); display: flex; flex-direction: column; justify-content: flex-end; }
-  .eyebrow, .section-head span, .work-lanes span, .contact-panel span { color: #1fa068; text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 900; }
+  .eyebrow, .section-head span, .work-lanes span, .contact-panel span { color: var(--lilac); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 900; }
   h1 { font-size: clamp(2.45rem, 7vw, 5.8rem); line-height: .93; max-width: 880px; margin: .75rem 0 1rem; }
   h2 { font-size: clamp(1.65rem, 3vw, 2.8rem); line-height: 1; margin: .45rem 0 .7rem; }
   h3 { margin: 0 0 .5rem; font-size: 1.18rem; }
-  .lede { max-width: 760px; color: #dcefe5; font-size: clamp(1.05rem, 2vw, 1.28rem); line-height: 1.6; }
-  .positioning { color: #87d9ae; font-weight: 800; margin-top: 1rem; }
+  .lede { max-width: 760px; color: var(--hint); font-size: clamp(1.05rem, 2vw, 1.28rem); line-height: 1.6; }
+  .positioning { color: var(--lilac); font-weight: 800; margin-top: 1rem; }
   .hero-actions, .identity-links, .card-links { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.2rem; }
   .btn-primary, .btn-ghost, .identity-links a, .card-links a { text-decoration: none; border-radius: 999px; padding: .78rem 1rem; font-weight: 900; }
-  .btn-primary { background: #1fa068; color: #010302; }
-  .btn-ghost, .identity-links a, .card-links a { border: 1px solid rgba(31,160,104,.28); color: var(--text); }
+  .btn-primary { background: var(--lilac); color: #010302; }
+  .btn-ghost, .identity-links a, .card-links a { border: 1px solid color-mix(in srgb,var(--lilac) 28%,transparent); color: var(--text); }
   .identity-card strong { display: block; font-size: 1.35rem; margin-bottom: .75rem; }
-  .identity-card p, .section-head p, .proof-card p, .proof-card dd, .lane-grid p, .contact-panel p { color: #b9c8bf; line-height: 1.65; }
+  .identity-card p, .section-head p, .proof-card p, .proof-card dd, .lane-grid p, .contact-panel p { color: var(--hint); line-height: 1.65; }
   .proof-section, .work-lanes, .writing-section, .contact-panel { padding: clamp(1.25rem, 3vw, 2.2rem); }
   .section-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
   .section-head p { max-width: 660px; margin: .3rem 0 0; }
-  .section-head.compact a { color: #7cffb6; font-weight: 900; text-decoration: none; }
+  .section-head.compact a { color: var(--lilac); font-weight: 900; text-decoration: none; }
   .proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
-  .proof-card { border: 1px solid rgba(31,160,104,.16); background: rgba(31,160,104,.045); border-radius: 20px; padding: 1rem; }
-  .proof-card:first-child { border-color: rgba(124,255,182,.5); background: rgba(31,160,104,.08); }
+  .proof-card { border: 1px solid color-mix(in srgb,var(--lilac) 16%,transparent); background: color-mix(in srgb,var(--lilac) 4%,transparent); border-radius: 20px; padding: 1rem; }
+  .proof-card:first-child { border-color: color-mix(in srgb,var(--lilac) 50%,transparent); background: color-mix(in srgb,var(--lilac) 8%,transparent); }
   .card-badge { display: inline-flex; margin-bottom: .85rem; color: #010302; background: #7cffb6; font-size: .72rem; font-weight: 1000; text-transform: uppercase; letter-spacing: .12em; padding: .35rem .55rem; border-radius: 999px; }
-  .problem { color: #e7fff0 !important; font-weight: 800; }
+  .problem { color: var(--hint) !important; font-weight: 800; }
   dl { margin: .85rem 0; display: grid; gap: .55rem; }
-  dt { color: #1fa068; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 1000; }
+  dt { color: var(--lilac); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 1000; }
   dd { margin: .1rem 0 0; }
-  .boundary { border-top: 1px solid rgba(31,160,104,.16); padding-top: .85rem; }
-  .boundary strong { color: #f2fff7; }
+  .boundary { border-top: 1px solid color-mix(in srgb,var(--lilac) 16%,transparent); padding-top: .85rem; }
+  .boundary strong { color: var(--hint); }
   .lane-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; }
-  .lane-grid article { border: 1px solid rgba(31,160,104,.16); border-radius: 18px; padding: 1rem; background: rgba(1,7,4,.65); }
+  .lane-grid article { border: 1px solid color-mix(in srgb,var(--lilac) 16%,transparent); border-radius: 18px; padding: 1rem; background: color-mix(in srgb,var(--canvas) 65%,transparent); }
   .writing-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
-  .writing-list a { display: flex; justify-content: space-between; gap: 1rem; border: 1px solid rgba(31,160,104,.14); border-radius: 16px; padding: .85rem 1rem; color: var(--text); text-decoration: none; background: rgba(1,7,4,.6); font-weight: 800; }
-  .writing-list em { color: #7cffb6; font-style: normal; white-space: nowrap; }
+  .writing-list a { display: flex; justify-content: space-between; gap: 1rem; border: 1px solid color-mix(in srgb,var(--lilac) 14%,transparent); border-radius: 16px; padding: .85rem 1rem; color: var(--text); text-decoration: none; background: color-mix(in srgb,var(--canvas) 60%,transparent); font-weight: 800; }
+  .writing-list em { color: var(--lilac); font-style: normal; white-space: nowrap; }
   .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .contact-panel p { max-width: 760px; }
   @media (max-width: 900px) {

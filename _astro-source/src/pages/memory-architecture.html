@@ -8,28 +8,28 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.6; }
 .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
-h1 { color: #58a6ff; font-size: 2em; margin-bottom: 8px; }
+h1 { color: var(--lilac); font-size: 2em; margin-bottom: 8px; }
 .subtitle { color: #8b949e; margin-bottom: 32px; font-size: 1.1em; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px; }
 .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 20px; }
-.card h3 { color: #58a6ff; margin-bottom: 8px; }
+.card h3 { color: var(--lilac); margin-bottom: 8px; }
 .card .model { color: #8b949e; font-size: 0.9em; margin-bottom: 12px; }
 .card .role { color: #c9d1d9; font-size: 0.95em; }
 .memory-map { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 24px; margin-bottom: 32px; }
-.memory-map h2 { color: #58a6ff; margin-bottom: 16px; }
+.memory-map h2 { color: var(--lilac); margin-bottom: 16px; }
 .mem-row { display: flex; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #21262d; }
-.mem-name { color: #7ee787; font-family: monospace; margin-right: 16px; min-width: 140px; }
+.mem-name { color: var(--lilac); font-family: monospace; margin-right: 16px; min-width: 140px; }
 .mem-path { color: #8b949e; font-size: 0.85em; max-width: 300px; }
 .mem-desc { color: #c9d1d9; flex: 1; margin-left: 16px; }
 .patterns { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 24px; }
-.patterns h2 { color: #58a6ff; margin-bottom: 16px; }
+.patterns h2 { color: var(--lilac); margin-bottom: 16px; }
 .pat-row { padding: 12px 0; border-bottom: 1px solid #21262d; }
 .pat-name { color: #d2a8ff; font-weight: bold; }
 .pat-steps { color: #8b949e; margin-top: 4px; font-size: 0.9em; }
-.arrow { color: #58a6ff; margin-right: 8px; }
+.arrow { color: var(--lilac); margin-right: 8px; }
 .note { background: #1c2333; border-left: 3px solid #f85149; padding: 16px; margin-top: 24px; border-radius: 4px; font-size: 0.9em; }
 </style>
-</head>
+<link rel="stylesheet" href="/styles/lilac.css"></head>
 <body>
 <div class="container">
 <h1>Hermes Agent Memory Architecture</h1>

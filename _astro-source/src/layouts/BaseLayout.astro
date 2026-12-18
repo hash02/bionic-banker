@@ -104,7 +104,7 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
   <!-- Lottie player (custom element, defer safe) -->
   <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js" defer></script>
 <link rel="stylesheet" href="/styles/midnight.css" />
-</head>
+<link rel="stylesheet" href="/styles/lilac.css"></head>
 <body class="bb-page bb-body green-theme-consistent-">
   <!-- NAV -->
   <nav>
@@ -127,7 +127,7 @@ const shouldNoindex = hiddenPublicRoutes.some((route) => Astro.url.pathname === 
         <div class="bb-crumb-trail">
           <a href="/" class="bb-crumb-home">&larr; Home</a>
           <span class="bb-crumb-sep">/</span>
-          <span class="bb-crumb-current">{title}</span>
+          <span class="bb-crumb-current">{Astro.url.pathname.replace(/\/$/, "") === "/aml-report" ? "Wallet Risk Report" : title}</span>
         </div>
         <div class="bb-crumb-jumps">
           <a href="/aml-report/">AML Report</a>
