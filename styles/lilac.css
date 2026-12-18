@@ -59,7 +59,7 @@ html body:is(.story,.bb-page) a.action:hover,html body :is(.go,header button):is
   color:var(--paper-text)!important;text-shadow:0 0 10px var(--lilac);
   box-shadow:inset 0 1px 3px var(--rim-light)!important;
 }
-html body :is(button:not(:disabled),.btn,.go,.nav-cta):active{transform:translateY(2px)}
+html body :is(button:not(:disabled):not(.node),.btn,.go,.nav-cta):active{transform:translateY(2px)}
 html body :focus-visible{outline:3px solid var(--lilac)!important;outline-offset:3px}
 html body.bb-page :is(input,textarea,select):focus{border-color:var(--lilac)!important;box-shadow:0 0 0 3px var(--mist)!important}
 .bb-pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0;counter-reset:stage}
@@ -80,7 +80,7 @@ html body.bb-page :is(input,textarea,select):focus{border-color:var(--lilac)!imp
   html body.bb-page :is(.card,.panel){padding:16px!important}
   html body.bb-page :is(input,textarea,select){min-width:0!important;max-width:100%;font-size:16px!important}
 }
-@media(prefers-reduced-motion:reduce){html body :is(button,.go,.btn,.nav-cta){transition:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){html body :is(button:not(.node),.go,.btn,.nav-cta){transition:none!important;transform:none!important}}
 html body.bb-page :is(.about-actions,.hero-actions,.cta-row,.actions,.hero-ctas,.action-row) a,
 html body.bb-page a.btn-primary,html body.bb-page a.nav-cta {
   background:var(--mist)!important;border:1px solid var(--rim-light)!important;
