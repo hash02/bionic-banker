@@ -22,7 +22,7 @@ if (catalogSections !== 8) fail(`expected 8 catalog records, found ${catalogSect
 if (catalogSources !== 21) fail(`expected 21 catalog sources, found ${catalogSources}`);
 if (catalogLimits !== 36) fail(`expected 36 catalog limits, found ${catalogLimits}`);
 if (articleCount !== 71) fail(`expected 71 source articles, found ${articleCount}`);
-if (publicCardCount !== 13) fail(`expected 13 systems, found ${publicCardCount}`);
+if (publicCardCount !== 14) fail(`expected 14 systems, found ${publicCardCount}`);
 
 const requiredPhrases = [
   [projectsSource, 'systems', 'projects source systems label'],
