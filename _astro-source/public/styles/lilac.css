@@ -130,3 +130,20 @@ html body:has(.hero-wrap) #next a[href*="sec.gov"]:hover {color:var(--lit)!impor
   html body .go:hover,html body.bb-page :is(.btn,button:not(:disabled)):hover{transform:translateY(1px)}
   html body:has(.hero-wrap) .go:active,html body.bb-page :is(.btn,button:not(:disabled)):active{transform:translateY(3px)}
 }
+
+/* Keep the address legible and the project layers at reading size. */
+html body.bb-page .project-hero {
+  background:radial-gradient(ellipse at 15% 0%,var(--mist),transparent 52%),var(--canvas)!important;
+}
+.bb-layers{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;margin:0}
+.bb-layers li{display:grid;align-content:start;gap:7px;padding:15px;border-radius:14px;background:var(--mist);border:1px solid var(--rim-light);font:16px/1.45 var(--ui);color:var(--paper-text)}
+.bb-layers strong{color:var(--lilac);font-size:14px;letter-spacing:.025em}
+.bb-layers small{font-size:14px;color:var(--hint)}
+@media(max-width:940px){.bb-layers{grid-template-columns:1fr}}
+@media(max-width:680px){
+  html body.bb-page .project-hero{padding:16px}
+  html body.bb-page .project-hero div:has(> .bb-layers){padding:12px!important}
+  html body.bb-page .project-hero a[href="/aml-report/"]{display:flex;align-items:center;min-height:44px}
+  html body.bb-page .card div:has(> #wallet-input){flex-direction:column}
+  html body.bb-page :is(#wallet-input,#run-btn){box-sizing:border-box;width:100%!important;flex:none!important;min-height:46px}
+}
