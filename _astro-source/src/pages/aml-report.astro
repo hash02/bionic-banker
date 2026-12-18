@@ -282,20 +282,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     });
 
     try {
-      let response;
-      try {
-        response = await fetch('/aml-api/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: requestBody
-        });
-      } catch (proxyErr) {
-        response = await fetch('http://127.0.0.1:8001/generate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: requestBody
-        });
-      }
+      let response = await fetch('/aml-api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: requestBody
+      });
 
       if (!response.ok) {
         throw new Error(`API returned ${response.status}: ${response.statusText}`);
@@ -331,13 +322,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         if (packBtn) {
           packBtn.onclick = async function () {
             try {
-              let resp;
-              try {
-                resp = await fetch('/aml-api/report.html');
-                if (!resp.ok) throw new Error('Proxy returned ' + resp.status);
-              } catch (proxyErr) {
-                resp = await fetch('http://127.0.0.1:8001/report.html');
-              }
+              let resp = await fetch('/aml-api/report.html');
+              if (!resp.ok) throw new Error('Proxy returned ' + resp.status);
               if (!resp.ok) {
                 throw new Error('Report HTML returned ' + resp.status);
               }
@@ -565,13 +551,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     const outEl = document.getElementById('sample-output');
     statusEl.textContent = 'Fetching live report from /aml-api/report.json...';
     try {
-      let resp;
-      try {
-        resp = await fetch('/aml-api/report.json');
-        if (!resp.ok) throw new Error('Proxy returned ' + resp.status);
-      } catch (e) {
-        resp = await fetch('http://127.0.0.1:8001/report.json');
-      }
+      let resp = await fetch('/aml-api/report.json');
+      if (!resp.ok) throw new Error('Proxy returned ' + resp.status);
       if (!resp.ok) throw new Error('Engine returned ' + resp.status);
       latestSampleReport = await resp.json();
       outEl.textContent = JSON.stringify(latestSampleReport, null, 2);
@@ -586,21 +567,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     const outEl = document.getElementById('sample-output');
     try {
       const payload = latestSampleReport || JSON.parse(outEl.textContent);
-      let resp;
-      try {
-        resp = await fetch('/aml-api/verify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!resp.ok) throw new Error('Proxy returned ' + resp.status);
-      } catch (e) {
-        resp = await fetch('http://127.0.0.1:8001/verify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      }
+      let resp = await fetch('/aml-api/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!resp.ok) throw new Error('Proxy returned ' + resp.status);
       const res = await resp.json();
       statusEl.textContent = (res.valid ? 'VERIFIED: ' : 'INVALID: ') + (res.details || '');
     } catch (err) {
@@ -626,6 +598,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   async function runCustomOfflineVerify(rawText) {
     if (!customOut) return;
     const text = (rawText || '').trim();
+    // Clear stale verdict before computing new one
+    customOut.style.color = '#94a3b8';
+    customOut.textContent = 'Verifying...';
     if (!text) {
       customOut.style.color = '#fbbf24';
       customOut.textContent = 'Paste a JSON Evidence Pack or choose a .json file first.';
