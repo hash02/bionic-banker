@@ -596,10 +596,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   const fileInput = document.getElementById('pack-file-input');
   const customOut = document.getElementById('custom-verify-output');
 
+  // Monotonic run-id to prevent stale-verdict race conditions
+  let _runId = 0;
+  function _nextRunId() { return ++_runId; }
+
+  async function clearVerdict() {
+    if (!customOut) return;
+    customOut.style.color = '#94a3b8';
+    customOut.textContent = 'Verifying...';
+  }
+
   async function runCustomOfflineVerify(rawText) {
+    const id = _nextRunId();
     if (!customOut) return;
     const text = (rawText || '').trim();
     if (!text) {
+      if (_runId !== id) return;
       customOut.style.color = '#fbbf24';
       customOut.textContent = 'Paste a JSON Evidence Pack or choose a .json file first.';
       return;
@@ -608,12 +620,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     try {
       parsed = JSON.parse(text);
     } catch (err) {
+      if (_runId !== id) return;
       customOut.style.color = '#f87171';
       customOut.textContent = 'Invalid JSON: ' + err.message;
       return;
     }
     try {
       const res = await verifyEvidencePackOffline(parsed);
+      if (_runId !== id) return;
       customOut.style.color = res.valid ? '#34d399' : '#f87171';
       const header = res.valid ? 'PASS: Evidence Pack verified offline (untampered)' : 'FAIL: Tamper or scope issue detected offline';
       const lines = [
@@ -625,9 +639,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       for (const c of res.checks) lines.push('  - ' + c);
       customOut.textContent = lines.join('\n');
     } catch (err) {
+      if (_runId !== id) return;
       customOut.style.color = '#f87171';
       customOut.textContent = 'Offline verify error: ' + err.message;
     }
+  }
+
+  // Input listener: clear verdict immediately when user types/pastes, reset counter
+  if (pasteInput) {
+    pasteInput.addEventListener('input', () => { _nextRunId(); if (customOut) { customOut.style.color = '#94a3b8'; customOut.textContent = 'Verifying...'; } });
   }
 
   const verifyPastedBtn = document.getElementById('verify-pasted-btn');
