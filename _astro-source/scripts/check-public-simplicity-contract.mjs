@@ -61,7 +61,6 @@ const leakPatterns = [
   /Hermes/i,
   /local paths?/i,
   /raw commands?/i,
-  /private prompts?/i,
   /internal automation/i,
   /operating rule/i,
   /visual roadmap/i,

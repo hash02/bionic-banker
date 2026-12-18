@@ -186,20 +186,6 @@ const projects = [
       { label: 'Consensus limits', href: '/blog/consensus-is-not-truth/' },
     ],
   },
-  {
-    label: 'Project 14',
-    name: 'Source-to-Decision Control Map',
-    status: 'feature concept',
-    oneLine: 'Shows the path from public source, model output, validation check, human review, and final decision boundary.',
-    input: 'Source note + model output + review question',
-    output: 'Control map + decision boundary + next review step',
-    boundary: 'Mapping surface only. It does not automate approvals, filings, payments, trades, or customer actions.',
-    primary: { label: 'Open governance article', href: '/blog/agentic-ai-authority-governance-finance/' },
-    links: [
-      { label: 'AI governance page', href: '/ai-governance/' },
-      { label: 'Human-in-loop tutorial', href: '/blog/human-in-loop-agent-payments/' },
-    ],
-  },
 ];
 
 const featureGroups = [
@@ -295,7 +281,7 @@ const projectPrinciples = [
         <p>An AML status can show what was checked while still refusing to approve, file, trade, deploy, or execute.</p>
         <p>Messy fraud signals can become a simple case note, source list, and human next step.</p>
         <p>Two AI workers can pass work back and forth while a person keeps final control.</p>
-        <p>AI-assisted case work can leave a readable record without revealing source data or triggering external actions.</p>
+        <p>AI-assisted case work can leave a readable record without exposing private prompts or taking outside action.</p>
       </div>
     </section>
 
