@@ -1,0 +1,308 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bionic Banker · AI Finance System Map</title>
+<meta name="description" content="AI-assisted finance risk workflows. Auditable AI for crypto AML detection, fraud patterns, and source-backed research. No trading calls, no hype.">
+<link rel="stylesheet" href="pink-blue.css">
+<style>
+  header {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.06em;
+  }
+  .logo i {
+    display: inline-block;
+    border: 2px solid rgba(255,255,255,.7);
+    width: 14px;
+    height: 17px;
+    border-radius: 50%;
+    transform: skew(-20deg);
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  h1 {
+    font: normal clamp(42px,5.5vw,80px)/1.05 Georgia,serif;
+    letter-spacing: -.05em;
+    margin: 20px 0 16px;
+    color: var(--paper);
+  }
+  h1 i {
+    background: linear-gradient(110deg, #96e6ff, #bebeff 47%, #ff9cce 85%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .hero-text {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: #e6e3ed !important;
+    max-width: 520px;
+    margin: 0 auto 24px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .eyebrow-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 99px;
+    border: 1px solid rgba(86,204,255,.3);
+    background: rgba(86,204,255,.08);
+    color: var(--cyan) !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    margin-bottom: 16px;
+  }
+  .eyebrow-badge .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ice);
+    display: inline-block;
+    box-shadow: 0 0 6px var(--ice);
+  }
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+  }
+  .section-header h2 {
+    margin: 0;
+    font-size: clamp(26px,3vw,36px);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    color: var(--paper);
+  }
+  .section-header a {
+    color: var(--ice) !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  footer .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 5vw;
+  }
+  footer .footer-brand p {
+    color: #9a94a8;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  footer h4 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-weight: 600;
+    color: var(--violet) !important;
+    margin-bottom: 12px;
+  }
+  footer nav {
+    flex-direction: column;
+    gap: 8px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    backdrop-filter: none;
+  }
+  footer nav a {
+    font-size: 14px;
+    color: #9a94a8 !important;
+    border: none;
+    padding: 2px 0;
+  }
+  .hero-banner {
+    text-align: center;
+    padding: clamp(60px,10vw,120px) 5vw;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .hero-art {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 1;
+    margin-top: 40px;
+    background: radial-gradient(ellipse closest-side, rgba(151,80,240,.3), transparent);
+  }
+  .hero-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 70% 35%, rgba(255,101,177,.15), transparent 40%),
+      radial-gradient(circle at 30% 65%, rgba(86,204,255,.15), transparent 40%);
+    border-radius: 50%;
+  }
+  .hero-mobile-strip {
+    background: rgba(255,255,255,.03);
+    border-top: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .trust-bar {
+    background: rgba(255,255,255,.02);
+    text-align: center;
+    padding: 40px 5vw;
+  }
+  @media (max-width: 760px) {
+    .footer-grid { grid-template-columns: 1fr !important; gap: 30px; }
+    footer nav { flex-direction: row !important; flex-wrap: wrap; justify-content: center; background: rgba(255,255,255,.05); border-radius: 99px; padding: 8px; }
+  }
+</style>
+</head><body>
+<!-- NAV -->
+<header>
+<div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+  <a href="/" class="logo"><i></i>Bionic Banker</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/reports/">AML Report</a>
+    <a href="/articles/index.html">Articles</a>
+    <a href="/projects/">Projects</a>
+    <a href="/start-here/">Start Here</a>
+  </nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero-banner" style="border-bottom:1px solid rgba(255,255,255,.08);">
+<div class="container" style="text-align:center;">
+  <div class="eyebrow-badge"><span class="dot"></span>AI Finance Research · Source-Backed</div>
+  <h1>How AI finds risk<br>before it becomes <i>loss.</i></h1>
+  <p class="hero-text">Agents prepare. Humans decide. Auditable workflows for finance risk, crypto AML detection, and fraud pattern analysis without trading calls, no hype.</p>
+  <div class="hero-actions">
+    <a href="/reports/" class="btn-primary">Run Live AML Check <span style="font-size:18px;">→</span></a>
+    <a href="/articles/index.html" class="btn-secondary">Read the Articles</a>
+    <a href="/projects/" class="btn-secondary">Explore Projects</a>
+  </div>
+  <div class="hero-art"></div>
+</div>
+</section>
+
+<!-- WHAT THIS IS -->
+<section style="text-align:center;padding:80px 5vw;">
+<div class="container">
+  <div class="eyebrow" style="margin-bottom:12px;">What This Is</div>
+  <h2 style="font-size:clamp(24px,3vw,34px);max-width:600px;margin:0 auto 20px;color:var(--paper) !important;">A research site that studies AI for finance safety.</h2>
+  <p class="hero-text" style="text-align:center;">It examines how AI can help banks and crypto companies catch fraud, check risky wallets, and review money movement while keeping humans in charge. It tests AI finance workflows, explains fraud patterns in plain language, and shows what AI must never decide alone.</p>
+</div>
+</section>
+
+<!-- WHAT YOU CAN INSPECT -->
+<section class="hero-mobile-strip">
+<div class="container" style="padding:60px 5vw;">
+  <div class="section-header"><h2>What You Can Inspect</h2><span></span></div>
+  <div class="grid-auto">
+    <div class="card"><h3>Fraud Detection Patterns</h3><p>How AI flags unusual transactions, from dust sweeps to coordinated layering, using real-world wallet analysis.</p></div>
+    <div class="card"><h3>Risk Evidence Trails</h3><p>Source-backed analysis of wallet risk, proxy patterns, and chain signals that lead to loss or prevent it.</p></div>
+    <div class="card" style="text-decoration:none;"><a href="/articles/index.html" style="color:inherit;display:block;"><h3>Source-Backed Research</h3><p>Published notes with links to primary sources, SEC filings, academic papers, and on-chain data.</p></a></div>
+  </div>
+</div>
+</section>
+
+<!-- WHAT IT CANNOT DO -->
+<section style="text-align:center;padding:80px 5vw;">
+<div class="container" style="max-width:600px;margin:0 auto;">
+  <div class="eyebrow" style="margin-bottom:12px;">What It Cannot Do</div>
+  <h2 style="font-size:clamp(24px,3vw,34px);color:var(--paper) !important;">This site does not predict prices, recommend trades, or provide financial advice.</h2>
+  <p class="hero-text" style="text-align:center;margin-top:16px;">It studies how AI systems can identify risk and flag patterns while keeping every decision in human hands. You are always the final authority.</p>
+</div>
+</section>
+
+<!-- EXPLORATION PATHS -->
+<section class="hero-mobile-strip">
+<div class="container" style="padding:60px 5vw;">
+  <div class="section-header"><h2 style="text-align:center;">Four Clear Paths</h2></div>
+  <p style="text-align:center;color:#9a94a8;font-size:15px;margin-bottom:32px;">Navigate Bionic Banker through these primary routes.</p>
+  <div class="grid-auto">
+    <div class="card" style="text-decoration:none;"><a href="/articles/index.html" style="color:inherit;display:block;"><h3>Articles</h3><p>Source-backed notes on AI, finance, crypto, and the boundaries of what AI should decide.</p></a></div>
+    <div class="card" style="text-decoration:none;"><a href="/ai-models/index.html" style="color:inherit;display:block;"><h3>AI Models</h3><p>Model explainers, agent control frameworks, and prompt-injection literacy guides.</p></a></div>
+    <div class="card" style="text-decoration:none;"><a href="/projects/" style="color:inherit;display:block;"><h3>Projects</h3><p>Bionic Banker source code, working demos, and research prototypes.</p></a></div>
+    <div class="card" style="text-decoration:none;"><a href="/start-here/" style="color:inherit;display:block;"><h3>Start Here</h3><p>A guided introduction to Bionic Banker, its mission, and how to use it.</p></a></div>
+  </div>
+</div>
+</section>
+
+<!-- EVIDENCE & AUDIT -->
+<section style="padding:80px 5vw;">
+<div class="container">
+  <div class="section-header" style="text-align:center;"><h2>Evidence & Audit Trail</h2></div>
+  <p style="text-align:center;color:#9a94a8;font-size:15px;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;">Auditable evidence before any action. Chain signals become records. Records inform decisions. Humans make them.</p>
+  <div class="grid-auto">
+    <div class="card" style="text-decoration:none;"><a href="/reports/" style="color:inherit;display:block;"><h3>AML Report</h3><p>Live AML compliance report with real-time wallet screening and risk assessment evidence.</p></a></div>
+    <div class="card" style="text-decoration:none;"><a href="/projects/" style="color:inherit;display:block;"><h3>Risk Evidence</h3><p>Walk-throughs of how on-chain data reveals risk before it becomes a loss event.</p></a></div>
+  </div>
+</div>
+</section>
+
+<!-- TRUST BOUNDARY -->
+<section class="trust-bar">
+<div class="container" style="max-width:560px;">
+  <div class="eyebrow" style="margin-bottom:10px;">Trust Boundary</div>
+  <p style="font-size:14px;color:#9a94a8;line-height:1.7;text-align:center;margin:0;">Agent chess showcase: every AI workflow runs behind the scenes. All content is educational only. No trading, advisory, legal, tax, compliance, or payment authority is implied by any AI answer. Human review required for all decisions.</p>
+</div>
+</section>
+
+<!-- LATEST ARTICLES -->
+<section style="padding:80px 5vw;">
+<div class="container" style="max-width:900px;margin:0 auto;">
+  <div class="section-header"><h2>Latest From the Blog</h2><a href="/articles/index.html">View all posts →</a></div>
+  <div class="grid-auto">
+    <div class="card" style="text-decoration:none;"><a href="#" style="color:inherit;display:block;"><h3>Reading 24/7 On-Chain Risk</h3><p>Why mark-oracle divergence matters more than headlines for compliance teams tracking perpetual markets.</p></a></div>
+    <div class="card" style="text-decoration:none;"><a href="#" style="color:inherit;display:block;"><h3>Banks vs Personal AI Agents</h3><p>How banks are blocking personal AI agents that sign in with passwords, and what tools like Wealthsimple's Penny do differently.</p></a></div>
+    <div class="card" style="text-decoration:none;"><a href="#" style="color:inherit;display:block;"><h3>Black October: How AI Found a Flaw</h3><p>The October 2026 PHP flaws found by AI models across nearly 7 in 10 websites, and what individuals can do about it.</p></a></div>
+  </div>
+</div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="hero-mobile-strip" style="padding:60px 5vw;">
+<div class="container" style="max-width:500px;text-align:center;margin:0 auto;">
+  <h2 style="font-size:clamp(24px,3vw,34px);color:var(--paper) !important;margin-bottom:16px;">Stay With the Records</h2>
+  <p class="hero-text" style="text-align:center;font-size:15px;">Get source notes and system records when Bionic Banker publishes. No trading calls, no hype.</p>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-grid">
+  <div class="footer-brand">
+    <a href="/" class="logo"><i></i>Bionic Banker</a>
+    <p>AI finance research on models, crypto, risk, and source-backed systems.</p>
+  </div>
+  <nav>
+    <h4>Explore</h4>
+    <a href="/reports/">AML Report</a>
+    <a href="/articles/index.html">Articles</a>
+    <a href="/projects/">Projects</a>
+    <a href="/start-here/">Start Here</a>
+  </nav>
+  <nav>
+    <h4>Connect</h4>
+    <a href="https://t.me/BionicBanker" target="_blank" rel="noopener">Telegram</a>
+    <a href="https://linkedin.com/in/himanshu-h-a357684a" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/hash02" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</div>
+<div class="container" style="text-align:center;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);color:#6a6578;font-size:13px;margin-top:30px;">© 2026 Bionic Banker. All rights reserved.</div>
+</footer>
+</body></html>
